@@ -11,7 +11,7 @@
     1584,
     858
    ],
-   "source": "art/gen/face/A_i2i_s63001.png"
+   "source": "art/gen/face/A2_i2i_s64002.png"
   },
   "mouth_E": {
    "file": "hero_mouth_E.png",
@@ -19,7 +19,7 @@
     1584,
     858
    ],
-   "source": "art/gen/face/E_i2i_s63001.png"
+   "source": "art/gen/face/E2_i2i_s64002.png"
   },
   "mouth_O": {
    "file": "hero_mouth_O.png",
@@ -27,7 +27,7 @@
     1584,
     858
    ],
-   "source": "art/gen/face/O_i2i_s63001.png"
+   "source": "art/gen/face/O2_i2i_s64002.png"
   },
   "mouth_U": {
    "file": "hero_mouth_U.png",
@@ -35,7 +35,7 @@
     1584,
     858
    ],
-   "source": "art/gen/face/U_i2i_s63001.png"
+   "source": "art/gen/face/O2_i2i_s64001.png"
   },
   "eyes_closed": {
    "file": "hero_eyes_closed.png",

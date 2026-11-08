@@ -124,7 +124,8 @@ def clean_closed(v, key):
     return out
 
 
-PICK = {'mouth_A': 'A_i2i_s63001', 'mouth_E': 'E_i2i_s63001', 'mouth_O': 'O_i2i_s63001', 'mouth_U': 'U_i2i_s63001',
+MOUTH_GAIN = 1.9
+PICK = {'mouth_A': 'A2_i2i_s64002', 'mouth_E': 'E2_i2i_s64002', 'mouth_O': 'O2_i2i_s64002', 'mouth_U': 'O2_i2i_s64001',
         'eyes_closed': 'closed_i2i_s63001', 'eyes_half': 'half_i2i_s63001', 'eyes_wink': 'closed_i2i_s63001'}
 
 if __name__ == '__main__':
@@ -144,6 +145,38 @@ if __name__ == '__main__':
         v = np.roll(np.roll(v, best[2], 0), best[1], 1)
         v = np.clip(v + (crop[ring] - v[ring]).mean(0), 0, 255)
         v = clean_closed(v, key)
+        if key.startswith('mouth'):  # paint the inside like an anime mouth: deep rose on top, tongue pink below
+            skin = np.median(crop[ring & (L > 200)], 0)
+            vl = 0.3 * v[..., 0] + 0.59 * v[..., 1] + 0.11 * v[..., 2]
+            outline = ((vl < np.dot(skin, [0.3, 0.59, 0.11]) - 45) & (m > 0.3)).astype(np.uint8)
+            closed = cv2.morphologyEx(outline, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+            ff = closed.copy() * 255
+            h_, w_ = ff.shape
+            msk = np.zeros((h_ + 2, w_ + 2), np.uint8)
+            cv2.floodFill(ff, msk, (0, 0), 128)
+            dm = np.abs(v - skin).sum(2)
+            blob = ((dm > 24) | (closed > 0)) & (m > 0.3)
+            blob = cv2.morphologyEx(blob.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+            cnts, _ = cv2.findContours(blob, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+            filled = np.zeros_like(blob)
+            if cnts:
+                cv2.drawContours(filled, [max(cnts, key=cv2.contourArea)], -1, 1, -1)
+            inside = (((ff == 0) | (filled > 0)) & (m > 0.3) & ~outline.astype(bool))
+            if inside.sum() > 30:
+                yy, xx = np.nonzero(inside)
+                # position along the face's "down" axis (perpendicular to the eye line)
+                dn = np.array([math.sin(math.radians(-ANG)), math.cos(math.radians(-ANG))])
+                proj = (xx - xx.mean()) * dn[0] + (yy - yy.mean()) * dn[1]
+                u = (proj - proj.min()) / max(proj.max() - proj.min(), 1)
+                top_c, tng_c = np.array([186, 84, 102], float), np.array([238, 150, 162], float)
+                t_ = np.clip((u - 0.42) / 0.30, 0, 1)[:, None]
+                col = top_c * (1 - t_) + tng_c * t_
+                shade = np.clip(vl[yy, xx] / max(np.median(vl[yy, xx]), 1), 0.9, 1.04)[:, None]  # V5's shading, no pale rim
+                a_ = cv2.GaussianBlur(inside.astype(np.float32), (0, 0), 0.7)[yy, xx][:, None]
+                v[yy, xx] = v[yy, xx] * (1 - a_) + np.clip(col * shade, 0, 255) * a_
+            # firm up the outline a little
+            ol = cv2.GaussianBlur(outline.astype(np.float32), (0, 0), 0.6)[..., None]
+            v = v * (1 - 0.5 * ol) + np.array([120, 46, 60], float) * 0.5 * ol
         ys, xs = np.where(m > 0.004)
         x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
         rgba = np.dstack([v[y0:y1, x0:x1], m[y0:y1, x0:x1] * 255]).clip(0, 255).astype(np.uint8)

@@ -31,20 +31,26 @@ ReazonSpeech/Whisper token times on the separated vocal. Syllable times are in `
   hug 抱きしめたい (`pose_hug`), shh (`pose_shh_crop`). Each one was retouched for consistency with the hero:
   plush repainted to the hero plush (blue bone eyes, pink cheeks, nose dot, light-blue ears), pin through the clip
   removed, hair hue matched to the hero, the shh pose's cat-ear headphone shell cropped out, cyan cast fixed.
-- Face variants (owner approved Anlas spend): mouths A / E / O / U plus closed and half-closed eyes, made with NAI V5
-  img2img (strength 0.32-0.45, seed 63001) on the 2x face crop. The starting image is a clean drawn guide
-  (`art/gen/face/*_guide.png`); V5 redraws it in the illustration's own line and colour. `face_patches.py` then
-  transplants only the mouth or eye region (best-shift aligned, colour-matched, feathered) onto the plate.
-  Inside the eye regions, only lashes, iris and skin may change: the brows and the hair strands crossing the eyes are
-  always copied back from the owner's drawing, so nothing above the lids moves on a blink. The upper closed lid is
-  one smooth tapered stroke along the generated lid's fitted arc.
-  Lip-sync uses one vowel per syllable, gated by the vocal envelope (quiet syllables open less). Blinks are seeded,
-  every 2.1-4.2 s: 2 frames half, 5 closed, 3 half. A wink lands on the final 「の」.
+- Face variants (owner approved Anlas spend), all on the original plate:
+  - Eyes (half-closed, closed, wink): NAI V5 img2img (strength 0.42-0.45, seed 63001) from drawn guides. Inside the
+    eye regions only lashes, iris and skin may change. The brows and the hair strands crossing the eyes are always
+    copied back from the owner's drawing, so nothing above the lids moves on a blink. The upper closed lid is one
+    smooth tapered stroke along the generated lid's fitted arc.
+  - Mouths (A, E, O, U): designed from pixivision features on cat mouths (猫口), smug faces (ドヤ顔), fangs (八重歯) and
+    singing characters (歌うキャラクター). Non-sexualised conventions only; no "brat" framing, per the OC brief.
+    Each mouth is compact and centred under the nose, about a third of the eye spacing wide, with the corners up,
+    a thin darker upper edge and a rounded bottom. No fang, since it isn't in her design. Built from rough guides
+    with NAI V5 img2img at strength 0.50-0.52 (seeds 64001/64002), then the inside is repainted deep rose to tongue
+    pink so it reads under the PV's white wash. The closed mouth is her original smile line.
+  - `face_patches.py` transplants only the mouth or eye region onto the plate, aligned, colour-matched and feathered.
+  - Lip-sync uses one vowel per syllable, gated by the vocal envelope (quiet syllables open less). Blinks are seeded,
+    every 2.1-4.2 s: 2 frames half, 5 closed, 3 half. A wink lands on the final 「の」.
 - Rejected in review and removed: the first V5 img2img mouth (dark-rimmed "hole"), procedural lid-warp blinks
-  ("creepy"), hand-drawn mouths, and the V5-cleaned plate (split smile, brows moving between blink states).
+  ("creepy"), hand-drawn mouths, the V5-cleaned plate (split smile, brows moving between blink states), and
+  low-strength mouths that copied my long diagonal guide line (read as a crooked lip).
 - NovelAI inpainting (V5 and V4.5) returned flat grey fills on this account in Nov 2026, even with single-channel
   masks. Those outputs were deleted; the calls stay in `art/gen/face/manifest.jsonl`.
-- Spend this session: 656 Anlas over 55 calls. 449 went to failed V5 inpainting and 207 to usable images.
+- Spend this session: 797 Anlas over 64 calls. 449 went to failed V5 inpainting and 348 to usable images.
   Every call (prompt, seed, Anlas before/after) is in `art/gen/manifest.jsonl` and `art/gen/face/manifest.jsonl`.
 
 ## Rebuild
