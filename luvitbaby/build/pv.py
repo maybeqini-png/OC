@@ -1004,8 +1004,8 @@ def s15_checker(t):
         Layer(Tex.solid(12, 12, (110, 146, 236)), x=x, y=y, z=-1).draw(cv, cam)
     Layer(text_tex('きみとなら', 'roundb', 64, WHITE, stroke=3, stroke_color=(110, 146, 236), pad=6), x=fw / 2 - 210, y=fh / 2 - 70, z=-10,
           s=ent).draw(cv, cam)
-    if lt < 0.3:
-        fill_rect(cv, W * (1 - lt / 0.3), 0, W, H, (246, 186, 220), 1.0)
+    if lt < 0.3:  # pink panel wipes off to the right, revealing the frame
+        fill_rect(cv, W * out_expo(lt / 0.3), 0, W, H, (246, 186, 220), 1.0)
     return cv, dict()
 
 
