@@ -12,6 +12,13 @@
 | 4x master of the sheet, rig layers (`pv2/rig/`) | Real-ESRGAN x4plus-anime via the `ncnn` PyPI wheel; LaMa ONNX (github.com/CloudyTabzy/LaMa-OxiONNX) | Real-ESRGAN BSD-3-Clause; LaMa Apache-2.0 (verify the ONNX export) | Puppet rig experiment, not used in v2 |
 | Reference MV storyboards (analysis only) | YouTube storyboard thumbnails via yt-dlp | Owners' copyright; not stored in the repo, not used in the video | See `docs/reference_breakdown.md` |
 | Analysis models (not shipped in the video) | UVR MDX-Net Voc_FT, rembg isnet-anime, Whisper-small and ReazonSpeech via sherpa-onnx | Various open licenses (verify before redistribution) | Used for analysis and cutouts only |
+| XIYIN "Luv It Baby" PV v15 (`luvitbaby/`) | Song: はてなぷれいりすと feat. Nqsi 「Luv It Baby」 (owner's v14 audio, not committed) | Third-party song; fan PV - check the label's terms before any monetised use | Lyrics verified against BV1afKY6YEat; only timing data is stored |
+| v15 hero plate (`luvitbaby/art/final/hero_plate.png`) | Owner's illustration from v14, NovelAI V5 img2img 0.30 clean-up, Real-ESRGAN x2 | Owner's / NovelAI terms (verify) | Design unchanged, not mirrored |
+| v15 poses (`luvitbaby/art/gen`, `art/final/pose_*`) | NovelAI V5 txt2img + manual retouch (plush, hair hue, crop) | NovelAI terms (verify) | Prompts/seeds/Anlas in `luvitbaby/art/gen/manifest.jsonl` |
+| v15 mouth shapes | Drawn procedurally from the plate's smile line | Owner's | No AI |
+| Fonts in v15 | DotGothic16, Bebas Neue, Noto Sans CJK, Inter, JetBrains Mono (Ubuntu font packages); M PLUS Rounded 1c | SIL OFL 1.1 (all) | |
+| Real-ESRGAN animevideov3 / x4plus-anime (ncnn) | github.com/xinntao/Real-ESRGAN v0.2.5.0 | BSD-3-Clause | Upscaling only |
+| Reference PVs (BV1PzhqzgEwZ, BV1zuWqzVEVJ, BV1z9igBXESQ), AE tutorial BV1Hy2fBnEyk, pixivision features | Bilibili / pixivision | Owners' copyright | Analysis only; not stored in the repo, nothing copied into the video |
 
 ## Known deviations from the OC design (to review)
 - 「めっ」 wink close-up (`e5`): the source shows a light-blue bow instead of the navy tie; the PV crops it out of frame.

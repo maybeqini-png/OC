@@ -1,0 +1,65 @@
+{
+ "plate": "hero_plate.png",
+ "size": [
+  2560,
+  1536
+ ],
+ "patches": {
+  "mouth_A": {
+   "file": "hero_mouth_A.png",
+   "xy": [
+    1584,
+    858
+   ],
+   "source": "art/gen/face/A_i2i_s63001.png"
+  },
+  "mouth_E": {
+   "file": "hero_mouth_E.png",
+   "xy": [
+    1584,
+    858
+   ],
+   "source": "art/gen/face/E_i2i_s63001.png"
+  },
+  "mouth_O": {
+   "file": "hero_mouth_O.png",
+   "xy": [
+    1584,
+    858
+   ],
+   "source": "art/gen/face/O_i2i_s63001.png"
+  },
+  "mouth_U": {
+   "file": "hero_mouth_U.png",
+   "xy": [
+    1584,
+    858
+   ],
+   "source": "art/gen/face/U_i2i_s63001.png"
+  },
+  "eyes_closed": {
+   "file": "hero_eyes_closed.png",
+   "xy": [
+    1188,
+    476
+   ],
+   "source": "art/gen/face/closed_i2i_s63001.png"
+  },
+  "eyes_half": {
+   "file": "hero_eyes_half.png",
+   "xy": [
+    1188,
+    476
+   ],
+   "source": "art/gen/face/half_i2i_s63001.png"
+  },
+  "eyes_wink": {
+   "file": "hero_eyes_wink.png",
+   "xy": [
+    1639,
+    476
+   ],
+   "source": "art/gen/face/closed_i2i_s63001.png"
+  }
+ }
+}
