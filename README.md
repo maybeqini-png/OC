@@ -140,3 +140,18 @@ a cost quote + explicit owner OK before every paid call, and a manifest log of p
 Never send or write keys: the proxy injects auth headers for the allowed hosts. 4. Assistant: image-model test (NAI V5 vs OpenAI),
 then generate the asset list. 5. Assistant: fal video bake-off. 6. Assistant: cue sheet (frame-exact captions +
 shot list), 2.5D compositing, final edit of PV + 3 Shorts.
+
+## 9. PV v4 — XIYIN "LAST SONG" (current work, 2026-11-11)
+The OC is named **XIYIN**. The earlier song MV plot (acts cool, slips, "that doesn't count", boop) is retired.
+- Direction, benchmark-to-method table, floor plan, music brief, 36-shot outline, budget and limits:
+  `docs/last_song_direction.md`. Earlier research lives in the Claude Doc "Plan v2: Nine Lives".
+- Method: 3D layout (`pv4/layout/arcade_layout.py`, Blender via `pip install bpy`, Cycles CPU, ~1.5 min a view)
+  -> background art and character key frames painted over the layout by an image-edit model with the reference
+  sheet -> image-to-video in-betweens -> code compositing. No puppet, sticker or deformation rigs.
+- `tools/fal.py`: queue client (submit, poll, download, manifest). The proxy injects the key for `*.fal.run`
+  only; `*.fal.ai` REST calls answer 401, so local images go inline as data URIs. The model catalogue and prices
+  are readable without a key at `https://fal.ai/api/models?keywords=...`.
+- NovelAI: 3 Anlas left on 2026-11-11, so Precise Reference (5 Anlas) cannot run; normal-size V5 is still 0 Anlas.
+- Reachable for research from this environment: cgworld.jp, Wikipedia, Steam, bilibili, the fal catalogue.
+  Blocked: Famitsu, 4Gamer, Impress, Automaton, CEDiL, official game sites, YouTube downloads.
+- Standing rule unchanged: quote the cost and get the owner's OK before any paid batch.

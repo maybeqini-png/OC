@@ -12,6 +12,8 @@
 | 4x master of the sheet, rig layers (`pv2/rig/`) | Real-ESRGAN x4plus-anime via the `ncnn` PyPI wheel; LaMa ONNX (github.com/CloudyTabzy/LaMa-OxiONNX) | Real-ESRGAN BSD-3-Clause; LaMa Apache-2.0 (verify the ONNX export) | Puppet rig experiment, not used in v2 |
 | Reference MV storyboards (analysis only) | YouTube storyboard thumbnails via yt-dlp | Owners' copyright; not stored in the repo, not used in the video | See `docs/reference_breakdown.md` |
 | Analysis models (not shipped in the video) | UVR MDX-Net Voc_FT, rembg isnet-anime, Whisper-small and ReazonSpeech via sherpa-onnx | Various open licenses (verify before redistribution) | Used for analysis and cutouts only |
+| LAST SONG arcade style plates (`art/generated/lastsong/plates/`) | NovelAI V5 (nai-diffusion-5-full), text prompt only, 0 Anlas | NovelAI terms (verify) | Prompts and seeds in `manifest.jsonl` there; AI-generated, disclose |
+| LAST SONG 3D layout renders (`pv4/layout/renders/`) | Made here with Blender 5.3 (`bpy` wheel), own geometry | Blender is GPL; renders are the project's own | Layout guides, not final pictures |
 
 ## Known deviations from the OC design (to review)
 - 「めっ」 wink close-up (`e5`): the source shows a light-blue bow instead of the navy tie; the PV crops it out of frame.
