@@ -97,3 +97,21 @@ https://dic.pixiv.net/a/Vsinger , https://x.com/Nogi_utau/status/202406150868317
 Chinese (only for items with no English or Japanese coverage): http://www.news.cn/20260902/a0872fdc0cd644819e4a6c7ef9fe1345/c.html ,
 https://www.guancha.cn/politics/2026_02_12_806868.shtml , https://vcpedia.cn/%E6%B4%9B%E5%A4%A9%E4%BE%9D2026%E3%80%8C%E6%97%A0%E9%99%90%E5%85%B1%E9%B8%A3%C2%B7%E7%BA%AF%E8%93%9D%E5%B9%BB%E4%B9%90%E3%80%8D%E5%85%A8%E5%9B%BD%E5%B7%A1%E5%9B%9E%E6%BC%94%E5%94%B1%E4%BC%9A ,
 https://zh.moegirl.org.cn/%E5%90%AC%E6%88%91%E8%AF%B4 , https://baike.baidu.com/item/ACE%20Studio/67335132 , https://www.zhihu.com/question/343630845
+
+## Trending songs and AI imitation check (2026-11-20)
+Method: YouTube search pages (views, upload age) plus search-engine snapshots of Bilibili pages. Bilibili search and
+API calls and the weekly chart pages (Moegirl / VCPedia) could not be read from this environment. "No AI version found"
+means none turned up in titles on YouTube (queries: AI翻唱 / AI cover / suno) or Bilibili; it is not proof there are none.
+「洛天依AI」 is her official ACE / XS voicebank, not an imitation.
+
+| Song | Who / when | Popularity seen | AI imitations found |
+|---|---|---|---|
+| 「9999」 | 煮ル果実 (JP), official, Bilibili 2026-08-16 | Bilibili 1M+ (VOCALOID legend, per VCPedia), YouTube 140k in 2 months | none (dance covers, translations only) |
+| 「猫耳クラッシャー」 | 辻诗音 & HINATAspring, tuning 周小蚕, official video 2026-11-20 | brand new | none (too new) |
+| 「譬如我（枕头下发霉的梦）」 | 洛天依 & 姜洄, about 2026-11-13; credits unclear | 4+ YouTube re-uploads in a week, Vietnamese-subtitled copy 7.9k in 4 days | none |
+| 「风之子」 | 瞿子千, official 14th-birthday song, 2026-07-12 | Bilibili about 570k (snapshot) | none |
+| 「POOL」 | Natrium (JP), Vocaduo2026 | YouTube 26.8k in 4 weeks | none |
+| 「人是猫」 | 张卡斯 | YouTube 467k, Bilibili about 1.1M | **many**: DeepSeek / Gemini / Doubao AI covers, top about 2.17M; a "Claude娘" version |
+| 「反乌托邦 Pt.2」 | 乌托邦P × 亚细亚旷世奇才 | YouTube 135k | yes: AI-tagged spin-offs (incl. an AI 東雪蓮 mashup with 「拼接遗憾」) |
+| 「花骨朵」 | 亚细亚旷世奇才, official, Sept 2026 | YouTube 16.5k | one Suno re-lyric version (about 1.7k) |
+Any PV for these needs the producer's permission (and Vsinger's for commercial use); never clone her voice.
