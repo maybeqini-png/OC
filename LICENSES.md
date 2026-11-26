@@ -14,6 +14,11 @@
 | Analysis models (not shipped in the video) | UVR MDX-Net Voc_FT, rembg isnet-anime, Whisper-small and ReazonSpeech via sherpa-onnx | Various open licenses (verify before redistribution) | Used for analysis and cutouts only |
 | LAST SONG arcade style plates (`art/generated/lastsong/plates/`) | NovelAI V5 (nai-diffusion-5-full), text prompt only, 0 Anlas | NovelAI terms (verify) | Prompts and seeds in `manifest.jsonl` there; AI-generated, disclose |
 | LAST SONG 3D layout renders (`pv4/layout/renders/`) | Made here with Blender 5.3 (`bpy` wheel), own geometry | Blender is GPL; renders are the project's own | Layout guides, not final pictures |
+| Luo Tianyi PV: approved rain-street background, Luo Tianyi turnaround T04, Gemini storyboards (`lty_pv/`) | Provided by the owner | Owner's; Luo Tianyi is a third-party character (rights holder believed to be Shanghai Henian / Vsinger — **unverified**; check fan-work guidelines before publishing) | Originals read-only, SHA256 in `lty_pv/S01_layout/00_originals_readonly/` |
+| Luo Tianyi PV: S01 drawings (`lty_pv/S01_still/gen/`) | fal: Nano Banana Pro edit, GPT Image 2.5 edit | Vendor terms (verify) | Prompts, request ids and prices in `manifest.jsonl`; AI-generated, disclose |
+| Luo Tianyi PV: S01 blockout, projection background, passes (`lty_pv/S01_layout/`, `lty_pv/S01_still/project/`) | Made here with Blender 5.3 (`bpy` wheel), own geometry; background projected from the owner's approved image | Blender is GPL; renders are the project's own | Layout guides and composite layers |
+| Luo Tianyi PV: Real-ESRGAN x4plus anime 6B weights (used by `anime_denoise.py`) | github.com/xinntao/Real-ESRGAN release v0.2.2.4 | BSD-3-Clause | Downloaded per session, not stored in the repo |
+| Luo Tianyi PV: anime reference clips (Bilibili re-uploads) | See `lty_pv/S01_layout/README_S01.md` | Owners' copyright | Analysis only; not stored in the repo, not used in the video |
 
 ## Known deviations from the OC design (to review)
 - 「めっ」 wink close-up (`e5`): the source shows a light-blue bow instead of the navy tie; the PV crops it out of frame.

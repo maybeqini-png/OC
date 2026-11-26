@@ -155,3 +155,8 @@ The OC is named **XIYIN**. The earlier song MV plot (acts cool, slips, "that doe
 - Reachable for research from this environment: cgworld.jp, Wikipedia, Steam, bilibili, the fal catalogue.
   Blocked: Famitsu, 4Gamer, Impress, Automaton, CEDiL, official game sites, YouTube downloads.
 - Standing rule unchanged: quote the cost and get the owner's OK before any paid batch.
+
+## 10. Luo Tianyi PV 「若夏日终将完结」 (separate project, 2026-11-26)
+Fan PV for 【洛天依原创】若夏日终将完结 (Henry_28, BV1X3gd6BES2), Japanese TV-anime style. Everything lives in
+`lty_pv/`; its handoff is `lty_pv/README.md` (Chinese). Not connected to the XIYIN / OC PVs above.
+Owner's rule: the first session is the project's main window; each separate task runs in a new session.

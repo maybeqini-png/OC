@@ -1,0 +1,416 @@
+{
+ "solve": {
+  "f_px": 1600.0,
+  "focal_mm_36": 37.5,
+  "camera_height_above_road": 1.05,
+  "horizon_row": 440.0,
+  "road_angle_to_image_plane_deg": 26.33768816608743,
+  "evidence": "road VP fit (39 ground segments, median residual 0.09 deg); f from 4 tile joints (mean 90.0 deg); height from 0.146 m edge line (std. 0.15 m) and 3-course block wall (0.62 m)"
+ },
+ "plate_camera": {
+  "height": 1.05,
+  "yaw_deg": 26.33768816608743,
+  "pitch_deg": 0.0,
+  "lens_mm": 37.5,
+  "shift_y": 0.005208333333333333
+ },
+ "street": {
+  "curb_h": 0.05,
+  "near_curb_face_Y": 4.94,
+  "white_line_Y": [
+   5.458,
+   5.604
+  ],
+  "far_curb_face_Y": 11.69,
+  "wall_front_Y": 12.35,
+  "wall_h": 0.62,
+  "post_h": 0.68,
+  "post_X": [
+   1.04,
+   3.68,
+   6.3,
+   8.44,
+   10.14,
+   12.7,
+   14.96
+  ],
+  "pole_XY": [
+   14.32,
+   12.0
+  ],
+  "pole_h": 3.27,
+  "tile": {
+   "x0": 1.8,
+   "pitch": 1.25,
+   "rows_Y": [
+    4.04,
+    2.79,
+    1.54,
+    0.29,
+    -0.96
+   ]
+  }
+ },
+ "houses": [
+  {
+   "name": "house_A",
+   "x0": -9.0,
+   "x1": 9.216071871127633,
+   "y0": 18.5,
+   "y1": 26.5,
+   "eave_z": 4.05474657908808,
+   "ridge_z": 5.2198523954691725,
+   "windows": [
+    [
+     1.5885077720207248,
+     3.109095558546433,
+     1.3791988733265137,
+     2.619181296189715
+    ],
+    [
+     -0.33063054187192115,
+     0.9433350318471342,
+     1.3643104820705407,
+     2.548213297869577
+    ],
+    [
+     7.546320191158901,
+     8.758785276073619,
+     2.503130380239257,
+     3.3497367756829988
+    ]
+   ],
+   "porch": [
+    8.019313779407272,
+    9.697006984126984,
+    17.3,
+    2.53200563540915
+   ]
+  },
+  {
+   "name": "house_B",
+   "x0": 9.836236024844721,
+   "x1": 21.999806351665377,
+   "y0": 19.5,
+   "y1": 26.5,
+   "eave_z": 3.247624911125645,
+   "ridge_z": 4.081206773966407,
+   "windows": [
+    [
+     11.741767741935481,
+     13.27062458471761,
+     1.5958153374037551,
+     2.4576290280412634
+    ],
+    [
+     18.714281524926687,
+     20.42452075471698,
+     1.605533434782691,
+     2.5205296803071233
+    ]
+   ]
+  }
+ ],
+ "far_buildings": [
+  [
+   24.0,
+   34.0,
+   23.0,
+   30.0,
+   0.0,
+   5.6
+  ],
+  [
+   -30.0,
+   -12.0,
+   24.0,
+   32.0,
+   0.0,
+   6.0
+  ]
+ ],
+ "trees": [
+  {
+   "name": "tree_L",
+   "x": 0.86,
+   "y": 14.0,
+   "trunk_r": 0.26,
+   "trunk_top": 3.4,
+   "branches": [
+    [
+     -0.6,
+     14.0,
+     4.2
+    ],
+    [
+     2.6,
+     14.0,
+     4.3
+    ],
+    [
+     0.9,
+     14.4,
+     5.0
+    ]
+   ],
+   "canopy": [
+    [
+     -0.6,
+     14.0,
+     4.7,
+     1.6
+    ],
+    [
+     1.8,
+     14.0,
+     4.2,
+     1.7
+    ],
+    [
+     3.7,
+     14.1,
+     4.4,
+     1.3
+    ],
+    [
+     0.6,
+     13.9,
+     5.8,
+     1.5
+    ],
+    [
+     2.7,
+     14.2,
+     5.6,
+     1.3
+    ],
+    [
+     -2.2,
+     14.0,
+     5.6,
+     1.4
+    ]
+   ]
+  },
+  {
+   "name": "tree_R",
+   "x": 13.34,
+   "y": 17.0,
+   "trunk_r": 0.17,
+   "trunk_top": 3.3,
+   "branches": [
+    [
+     12.0,
+     17.0,
+     4.4
+    ],
+    [
+     14.8,
+     17.0,
+     4.5
+    ]
+   ],
+   "canopy": [
+    [
+     11.6,
+     17.0,
+     3.8,
+     1.2
+    ],
+    [
+     13.4,
+     17.0,
+     4.4,
+     1.5
+    ],
+    [
+     15.5,
+     17.0,
+     3.9000000000000004,
+     1.3
+    ],
+    [
+     13.1,
+     17.3,
+     5.2,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "hedges": [
+  [
+   -14.0,
+   6.6,
+   1.15
+  ],
+  [
+   8.2,
+   30.0,
+   1.2
+  ]
+ ],
+ "fg_bush": [
+  [
+   0.05,
+   3.9,
+   0.2,
+   0.28
+  ],
+  [
+   0.38,
+   3.82,
+   0.12,
+   0.2
+  ],
+  [
+   -0.3,
+   3.95,
+   0.24,
+   0.3
+  ]
+ ],
+ "light": {
+  "sun_energy": 1.6,
+  "sun_angle_deg": 40,
+  "sun_tilt_deg": 42,
+  "sun_azimuth_deg": 63
+ },
+ "umbrella": {
+  "rib_radius": 0.62,
+  "canopy_depth": 0.29,
+  "grip_to_apex": 0.9,
+  "scallop": 0.03,
+  "runner_drop": 0.2,
+  "canopy_alpha": 0.38,
+  "assume": "large vinyl umbrella, 70 cm ribs (open chord ~1.2 m), grip-to-top 0.90 m"
+ },
+ "character": {
+  "height_m": 1.56,
+  "source": "T04 turnaround (uploaded 2026-11-26): 873 px skull-to-sole = 156 cm; head 25 cm (6.2 heads); eyes 1.39 m; hair loops to ~1.68 m",
+  "feet_XY": [
+   1.544,
+   7.874
+  ],
+  "facing_yaw_deg": 0.0,
+  "pose_euler_deg": {
+   "spine": [
+    0,
+    2,
+    0
+   ],
+   "chest": [
+    0,
+    3,
+    0
+   ],
+   "neck": [
+    -2,
+    8,
+    0
+   ],
+   "head": [
+    -4,
+    18,
+    0
+   ],
+   "upper_arm.L": [
+    0,
+    0,
+    4
+   ],
+   "forearm.L": [
+    -10,
+    0,
+    0
+   ],
+   "thigh.L": [
+    0,
+    0,
+    1
+   ],
+   "thigh.R": [
+    0,
+    0,
+    -1
+   ]
+  },
+  "grip_local": [
+   -0.15,
+   -0.16,
+   1.18
+  ],
+  "apex_local": [
+   -0.21,
+   0.0,
+   2.06
+  ],
+  "umbrella_roll_deg": 11.25,
+  "elbow_pole_local": [
+   -0.2,
+   0.15,
+   0.55
+  ],
+  "pole_angle_deg": 120,
+  "placement_note": "feet inside the road patch the owner marked on the plate (plate x146-338, y607-701, matched at 0.991); chosen spot plate (332,657): head in front of plain wall right of the left window, hair loops below the window top line, body square to the road (shoulder/hip/feet lines parallel to the road -> road vanishing point)",
+  "hold_note": "v5 natural hold (anime references: Tenki no Ko 01:43.5 / 02:05, BV1X7411R7c4 00:52-00:53): right hand at chest height in front of the body, elbow down near the waist, shaft near-vertical 11 cm outside the right cheek, canopy over the head tilted ~10 deg back; tools/search_umbrella4.py: no umbrella line over the face/eyes or in front of the hair loops"
+ },
+ "shot_cameras": {
+  "CAM_S01_GEMINI_LITERAL": {
+   "loc": [
+    0.509,
+    5.078,
+    1.3
+   ],
+   "rot_deg": [
+    96.5,
+    0,
+    -25.159999999999997
+   ],
+   "lens_mm": 80,
+   "res": [
+    1920,
+    1080
+   ]
+  },
+  "CAM_S01": {
+   "loc": [
+    -0.1064978157827563,
+    3.386341209701331,
+    1.3
+   ],
+   "rot_deg": [
+    93.7,
+    0,
+    -25.15662015617741
+   ],
+   "lens_mm": 80,
+   "res": [
+    1920,
+    1080
+   ]
+  },
+  "CAM_S01_EXTENDED": {
+   "loc": [
+    -0.1064978157827563,
+    3.386341209701331,
+    1.3
+   ],
+   "rot_deg": [
+    93.7,
+    0,
+    -25.15662015617741
+   ],
+   "lens_mm": 80,
+   "res": [
+    2880,
+    2160
+   ],
+   "sensor": 54.0,
+   "shift": [
+    0.0,
+    -0.1667
+   ]
+  }
+ }
+}

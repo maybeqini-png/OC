@@ -1,0 +1,43 @@
+{
+ "white_line_centre_err_mean_px": -0.5,
+ "white_line_centre_err_max_px": 1.5,
+ "columns_checked": 32,
+ "far_curb_err_px": [
+  -1.0,
+  -1.0,
+  -1.0,
+  -1.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "post_centres_render_px": [
+  136.5,
+  493.5,
+  788.0,
+  994.0,
+  1140.0,
+  1334.5,
+  1486.5
+ ],
+ "post_centres_plate_px": [
+  136,
+  496,
+  791,
+  993,
+  1141,
+  1336,
+  1495
+ ],
+ "char_lowest_row_px": 658,
+ "char_feet_u_px": 321,
+ "ids_directly_below_soles": [
+  1
+ ],
+ "id_legend": {
+  "1": "road asphalt",
+  "2": "white line",
+  "3": "curb/sidewalk",
+  "5": "wall post"
+ }
+}
