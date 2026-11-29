@@ -1,0 +1,182 @@
+{
+ "A_open": {
+  "figure_x_px1536": [
+   286.8,
+   381.9
+  ],
+  "figure_top_row": 308.5,
+  "sole_row": 659.4,
+  "figure_height_pct_frame": 40.6,
+  "umbrella_top_row": 201.1,
+  "headroom_umbrella_pct": 23.3,
+  "umbrella_x": [
+   233.5,
+   503.1
+  ],
+  "loops_top_row": 308.5,
+  "face_centre": [
+   344.2,
+   363.8
+  ],
+  "face_x_pct": 22.4,
+  "space_right_of_face_pct": 77.1,
+  "shaft_x": [
+   368.7,
+   373.8
+  ],
+  "horizon_row": 440.0,
+  "horizon_pct": 50.9,
+  "wall_top_row_at_her": 496.5,
+  "post_x": {
+   "1.04": 136.96448224112055,
+   "3.68": 493.21605477346566,
+   "6.3": 787.2530482926361
+  },
+  "house_A_windows": [
+   {
+    "x0": 140.0,
+    "x1": 285.0,
+    "top": 294.7,
+    "bottom": 409.5
+   },
+   {
+    "x0": -60.0,
+    "x1": 75.0,
+    "top": 294.1,
+    "bottom": 409.4
+   },
+   {
+    "x0": 652.0,
+    "x1": 740.0,
+    "top": 255.4,
+    "bottom": 323.3
+   }
+  ],
+  "eave_row": [
+   153.9,
+   168.2
+  ],
+  "tangents": [
+   {
+    "pair": "loops top vs window top",
+    "distance_px1536": 13.8,
+    "tangent": false
+   },
+   {
+    "pair": "umbrella top vs eave line",
+    "distance_px1536": 32.9,
+    "tangent": false
+   },
+   {
+    "pair": "shaft vs nearest post",
+    "distance_px1536": 122.0,
+    "tangent": false
+   },
+   {
+    "pair": "figure edge vs nearest post",
+    "distance_px1536": 111.3,
+    "tangent": false
+   },
+   {
+    "pair": "shaft vs window edges",
+    "distance_px1536": 86.2,
+    "tangent": false
+   },
+   {
+    "pair": "umbrella rim ends vs window edges",
+    "distance_px1536": 51.5,
+    "tangent": false
+   }
+  ]
+ },
+ "B": {
+  "figure_x_px1536": [
+   286.8,
+   387.1
+  ],
+  "figure_top_row": 310.2,
+  "sole_row": 659.4,
+  "figure_height_pct_frame": 40.4,
+  "umbrella_top_row": 210.1,
+  "headroom_umbrella_pct": 24.3,
+  "umbrella_x": [
+   230.3,
+   496.4
+  ],
+  "loops_top_row": 310.2,
+  "face_centre": [
+   342.7,
+   362.1
+  ],
+  "face_x_pct": 22.3,
+  "space_right_of_face_pct": 77.2,
+  "shaft_x": [
+   361.2,
+   373.3
+  ],
+  "horizon_row": 440.0,
+  "horizon_pct": 50.9,
+  "wall_top_row_at_her": 496.5,
+  "post_x": {
+   "1.04": 136.96448224112055,
+   "3.68": 493.21605477346566,
+   "6.3": 787.2530482926361
+  },
+  "house_A_windows": [
+   {
+    "x0": 140.0,
+    "x1": 285.0,
+    "top": 294.7,
+    "bottom": 409.5
+   },
+   {
+    "x0": -60.0,
+    "x1": 75.0,
+    "top": 294.1,
+    "bottom": 409.4
+   },
+   {
+    "x0": 652.0,
+    "x1": 740.0,
+    "top": 255.4,
+    "bottom": 323.3
+   }
+  ],
+  "eave_row": [
+   153.9,
+   168.2
+  ],
+  "tangents": [
+   {
+    "pair": "loops top vs window top",
+    "distance_px1536": 15.5,
+    "tangent": false
+   },
+   {
+    "pair": "umbrella top vs eave line",
+    "distance_px1536": 41.9,
+    "tangent": false
+   },
+   {
+    "pair": "shaft vs nearest post",
+    "distance_px1536": 126.0,
+    "tangent": false
+   },
+   {
+    "pair": "figure edge vs nearest post",
+    "distance_px1536": 106.1,
+    "tangent": false
+   },
+   {
+    "pair": "shaft vs window edges",
+    "distance_px1536": 82.2,
+    "tangent": false
+   },
+   {
+    "pair": "umbrella rim ends vs window edges",
+    "distance_px1536": 54.7,
+    "tangent": false
+   }
+  ]
+ }
+}

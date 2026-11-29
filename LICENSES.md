@@ -19,6 +19,8 @@
 | Luo Tianyi PV: S01 blockout, projection background, passes (`lty_pv/S01_layout/`, `lty_pv/S01_still/project/`) | Made here with Blender 5.3 (`bpy` wheel), own geometry; background projected from the owner's approved image | Blender is GPL; renders are the project's own | Layout guides and composite layers |
 | Luo Tianyi PV: Real-ESRGAN x4plus anime 6B weights (used by `anime_denoise.py`) | github.com/xinntao/Real-ESRGAN release v0.2.2.4 | BSD-3-Clause | Downloaded per session, not stored in the repo |
 | Luo Tianyi PV: anime reference clips (Bilibili re-uploads) | See `lty_pv/S01_layout/README_S01.md` | Owners' copyright | Analysis only; not stored in the repo, not used in the video |
+| Luo Tianyi PV: original song 【洛天依原创】若夏日终将完结 (MP3 + LRC) | Henry_28, Bilibili BV1X3gd6BES2; file supplied by the owner | The owner states the author allows fan works (二创); **credit the original author and work when publishing** | MP3 kept out of git (`lty_pv/audio_private/`, gitignored); used for timing and the T1 preview mix |
+| Luo Tianyi PV: S01 T1 white-model composite test (`lty_pv/S01_T1/`) | Made here: Blender 5.3 (`bpy` wheel) layers, own numpy/OpenCV compositor over the owner's approved background R01; no generative model used | Blender is GPL; renders are the project's own | Placeholder doll in T04 colours; marked 占位 in the frame |
 
 ## Known deviations from the OC design (to review)
 - 「めっ」 wink close-up (`e5`): the source shows a light-blue bow instead of the navy tie; the PV crops it out of frame.

@@ -1,0 +1,295 @@
+{
+ "soles": {
+  "per_state": {
+   "A_open": {
+    "min_z_m": 0.0002,
+    "sole_row_px1536": 658,
+    "sole_row_proj": 659.35,
+    "skull_m": 1.5582,
+    "height_px1080": 402.6,
+    "plate_id_under_soles": [
+     1
+    ]
+   },
+   "A_half": {
+    "min_z_m": 0.0002,
+    "sole_row_px1536": 658,
+    "sole_row_proj": 659.35,
+    "skull_m": 1.5582,
+    "height_px1080": 402.6,
+    "plate_id_under_soles": [
+     1
+    ]
+   },
+   "A_closed": {
+    "min_z_m": 0.0002,
+    "sole_row_px1536": 658,
+    "sole_row_proj": 659.35,
+    "skull_m": 1.5582,
+    "height_px1080": 402.6,
+    "plate_id_under_soles": [
+     1
+    ]
+   },
+   "D1": {
+    "min_z_m": 0.0002,
+    "sole_row_px1536": 658,
+    "sole_row_proj": 659.35,
+    "skull_m": 1.5577,
+    "height_px1080": 402.4,
+    "plate_id_under_soles": [
+     1
+    ]
+   },
+   "D2": {
+    "min_z_m": 0.0002,
+    "sole_row_px1536": 658,
+    "sole_row_proj": 659.35,
+    "skull_m": 1.5563,
+    "height_px1080": 402.0,
+    "plate_id_under_soles": [
+     1
+    ]
+   },
+   "D3": {
+    "min_z_m": 0.0002,
+    "sole_row_px1536": 658,
+    "sole_row_proj": 659.35,
+    "skull_m": 1.5554,
+    "height_px1080": 401.9,
+    "plate_id_under_soles": [
+     1
+    ]
+   },
+   "B": {
+    "min_z_m": 0.0002,
+    "sole_row_px1536": 658,
+    "sole_row_proj": 659.35,
+    "skull_m": 1.555,
+    "height_px1080": 401.8,
+    "plate_id_under_soles": [
+     1
+    ]
+   }
+  },
+  "feet_alpha_max_change_between_drawings": 0.0,
+  "sole_px_1080": [
+   824.2
+  ],
+  "expected_sole_px_1080": [
+   415,
+   821
+  ],
+  "height_m_model": 1.56,
+  "height_err_pct": 0.12,
+  "height_px1080_expected": 403.0,
+  "subpixel_edge_vs_ground_contact": {
+   "A_open": {
+    "cols": 50,
+    "mean_px1536": 0.521,
+    "max_abs_px1080": 1.723
+   },
+   "A_half": {
+    "cols": 50,
+    "mean_px1536": 0.521,
+    "max_abs_px1080": 1.723
+   },
+   "A_closed": {
+    "cols": 50,
+    "mean_px1536": 0.521,
+    "max_abs_px1080": 1.723
+   },
+   "D1": {
+    "cols": 50,
+    "mean_px1536": 0.521,
+    "max_abs_px1080": 1.723
+   },
+   "D2": {
+    "cols": 50,
+    "mean_px1536": 0.521,
+    "max_abs_px1080": 1.723
+   },
+   "D3": {
+    "cols": 50,
+    "mean_px1536": 0.521,
+    "max_abs_px1080": 1.723
+   },
+   "B": {
+    "cols": 50,
+    "mean_px1536": 0.521,
+    "max_abs_px1080": 1.723
+   }
+  }
+ },
+ "umbrella": {
+  "A_open": {
+   "canopy_to_loops_cm": 28.9,
+   "canopy_to_hair_cm": 37.9,
+   "shaft_to_face_cm": 17.5,
+   "shaft_to_loops_cm": 38.4,
+   "umbrella_line_px_on_face": 0,
+   "umbrella_film_px_on_face": 0,
+   "shaft_px_on_face": 0,
+   "hand_px_visible": 228,
+   "hand_touches_handle": true
+  },
+  "A_half": {
+   "canopy_to_loops_cm": 28.9,
+   "canopy_to_hair_cm": 37.9,
+   "shaft_to_face_cm": 17.5,
+   "shaft_to_loops_cm": 38.4,
+   "umbrella_line_px_on_face": 0,
+   "umbrella_film_px_on_face": 0,
+   "shaft_px_on_face": 0,
+   "hand_px_visible": 228,
+   "hand_touches_handle": true
+  },
+  "A_closed": {
+   "canopy_to_loops_cm": 28.9,
+   "canopy_to_hair_cm": 37.9,
+   "shaft_to_face_cm": 17.5,
+   "shaft_to_loops_cm": 38.4,
+   "umbrella_line_px_on_face": 0,
+   "umbrella_film_px_on_face": 0,
+   "shaft_px_on_face": 0,
+   "hand_px_visible": 228,
+   "hand_touches_handle": true
+  },
+  "D1": {
+   "canopy_to_loops_cm": 28.4,
+   "canopy_to_hair_cm": 37.6,
+   "shaft_to_face_cm": 17.5,
+   "shaft_to_loops_cm": 38.6,
+   "umbrella_line_px_on_face": 0,
+   "umbrella_film_px_on_face": 0,
+   "shaft_px_on_face": 0,
+   "hand_px_visible": 230,
+   "hand_touches_handle": true
+  },
+  "D2": {
+   "canopy_to_loops_cm": 27.5,
+   "canopy_to_hair_cm": 36.2,
+   "shaft_to_face_cm": 17.5,
+   "shaft_to_loops_cm": 39.0,
+   "umbrella_line_px_on_face": 0,
+   "umbrella_film_px_on_face": 0,
+   "shaft_px_on_face": 0,
+   "hand_px_visible": 241,
+   "hand_touches_handle": true
+  },
+  "D3": {
+   "canopy_to_loops_cm": 26.7,
+   "canopy_to_hair_cm": 34.8,
+   "shaft_to_face_cm": 17.5,
+   "shaft_to_loops_cm": 39.4,
+   "umbrella_line_px_on_face": 0,
+   "umbrella_film_px_on_face": 0,
+   "shaft_px_on_face": 0,
+   "hand_px_visible": 240,
+   "hand_touches_handle": true
+  },
+  "B": {
+   "canopy_to_loops_cm": 26.5,
+   "canopy_to_hair_cm": 34.3,
+   "shaft_to_face_cm": 17.5,
+   "shaft_to_loops_cm": 39.6,
+   "umbrella_line_px_on_face": 0,
+   "umbrella_film_px_on_face": 0,
+   "shaft_px_on_face": 0,
+   "hand_px_visible": 243,
+   "hand_touches_handle": true
+  }
+ },
+ "integration": {
+  "F0030": {
+   "state": "A_open",
+   "her_edge_10_90_px": 2.891408083971883,
+   "her_edge_samples": 186,
+   "plate_edge_10_90_px": 3.284912586212158,
+   "her_luma_mean": 0.633,
+   "bg_luma_mean": 0.51,
+   "her_luma_p95": 0.738,
+   "bg_luma_p95": 0.742,
+   "her_luma_p5": 0.38,
+   "bg_luma_p5": 0.318,
+   "her_contrast_p95_p5": 0.358,
+   "bg_contrast_p95_p5": 0.423,
+   "her_sat_p95": 0.306,
+   "bg_sat_p95": 0.341,
+   "brighter_pct_p95": -0.5,
+   "deeper_pct_p5": -16.3,
+   "contrast_pct": -15.4,
+   "sat_pct": -10.3,
+   "sharper_pct": 13.6
+  },
+  "F0100": {
+   "state": "B",
+   "her_edge_10_90_px": 3.081641268910197,
+   "her_edge_samples": 197,
+   "plate_edge_10_90_px": 3.284912586212158,
+   "her_luma_mean": 0.637,
+   "bg_luma_mean": 0.51,
+   "her_luma_p95": 0.738,
+   "bg_luma_p95": 0.742,
+   "her_luma_p5": 0.383,
+   "bg_luma_p5": 0.318,
+   "her_contrast_p95_p5": 0.355,
+   "bg_contrast_p95_p5": 0.423,
+   "her_sat_p95": 0.306,
+   "bg_sat_p95": 0.341,
+   "brighter_pct_p95": -0.5,
+   "deeper_pct_p5": -17.0,
+   "contrast_pct": -16.1,
+   "sat_pct": -10.3,
+   "sharper_pct": 6.6
+  }
+ },
+ "reflection": {
+  "k_used": 0.182,
+  "plate_post_k": [
+   0.479,
+   0.16,
+   -0.094,
+   0.205,
+   0.14,
+   -0.014,
+   -0.11
+  ],
+  "her_reflection_mean_delta_luma": 0.0323,
+  "her_direct_vs_background_mean_delta_luma": 0.1839,
+  "effective_k": 0.175
+ },
+ "cut": {
+  "head_shift_px1536": 0.0,
+  "head_shift_pct_width": 0.0,
+  "head_height_px": [
+   248.0,
+   248.0
+  ],
+  "head_size_diff_pct": 0.0,
+  "note": "head_height_px = height of the hair+face mask (IDs 21,25) in the 1536 grid"
+ },
+ "plate_static": {
+  "frames": "F0001-F0114",
+  "max_change_outside_her_layers": 0.0007571636379677948,
+  "max_change_inside": 0.431,
+  "plate_vs_R01_max_outside": 0.0009169775489948906
+ },
+ "rain": {
+  "near_rain_px_on_face_max": 0,
+  "sampled_frames": 29,
+  "rule": "drops below the canopy surface inside the canopy radius are removed; drops above it stop on it"
+ },
+ "phone": {
+  "size": "390x219",
+  "umbrella_px": 1037,
+  "umbrella_px_differing_from_plate_by_8_levels": 1101
+ },
+ "plate_static_8bit": {
+  "frames": "F0001-F0114",
+  "output": "1920x1080 rain-off, no burn-in",
+  "excluded": "her, umbrella, reflection, shadow layers dilated 4 px",
+  "max_level_change": 0,
+  "max_pixels_changed_between_two_frames": 0
+ }
+}

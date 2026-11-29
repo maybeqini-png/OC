@@ -1,0 +1,7 @@
+done out/S01_T1_norain_cutF0115.mp4 cut 115 rain False sat_scale {'A_open': 1.0, 'A_half': 1.0, 'A_closed': 1.0, 'D1': 1.0, 'D2': 1.0, 'D3': 1.0, 'B': 1.0}
+done out/S01_T1_cutF0117.mp4 cut 117 rain True sat_scale {'A_open': 1.0, 'A_half': 1.0, 'A_closed': 1.0, 'D1': 1.0, 'D2': 1.0, 'D3': 1.0, 'B': 1.0}
+done out/S01_T1_main_cutF0115.mp4 cut 115 rain True sat_scale {'A_open': 1.0, 'A_half': 1.0, 'A_closed': 1.0, 'D1': 1.0, 'D2': 1.0, 'D3': 1.0, 'B': 1.0}
+done out/S01_T1_cutF0113.mp4 cut 113 rain True sat_scale {'A_open': 1.0, 'A_half': 1.0, 'A_closed': 1.0, 'D1': 1.0, 'D2': 1.0, 'D3': 1.0, 'B': 1.0}
+done out/S01_T1_phone_640x360_cutF0115.mp4 cut 115 rain True sat_scale {'A_open': 1.0, 'A_half': 1.0, 'A_closed': 1.0, 'D1': 1.0, 'D2': 1.0, 'D3': 1.0, 'B': 1.0}
+done out/S01_T1_cutF0121.mp4 cut 121 rain True sat_scale {'A_open': 1.0, 'A_half': 1.0, 'A_closed': 1.0, 'D1': 1.0, 'D2': 1.0, 'D3': 1.0, 'B': 1.0}
+done out/S01_T1_cutF0140.mp4 cut 140 rain True sat_scale {'A_open': 1.0, 'A_half': 1.0, 'A_closed': 1.0, 'D1': 1.0, 'D2': 1.0, 'D3': 1.0, 'B': 1.0}

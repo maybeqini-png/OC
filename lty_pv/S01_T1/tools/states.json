@@ -1,0 +1,124 @@
+{
+ "hold_from": "checks/umbrella_search_plate.json best_per_hand.L",
+ "states": {
+  "A_open": {
+   "hand": "L",
+   "grip_local": [
+    0.15,
+    -0.2,
+    1.22
+   ],
+   "apex_local": [
+    0.15,
+    -0.16,
+    2.1
+   ],
+   "roll_deg": 0,
+   "eyes": "open",
+   "tilt_deg": 0.0,
+   "head_pitch_add_deg": 0.0
+  },
+  "A_half": {
+   "hand": "L",
+   "grip_local": [
+    0.15,
+    -0.2,
+    1.22
+   ],
+   "apex_local": [
+    0.15,
+    -0.16,
+    2.1
+   ],
+   "roll_deg": 0,
+   "eyes": "half",
+   "tilt_deg": 0.0,
+   "head_pitch_add_deg": 0.0
+  },
+  "A_closed": {
+   "hand": "L",
+   "grip_local": [
+    0.15,
+    -0.2,
+    1.22
+   ],
+   "apex_local": [
+    0.15,
+    -0.16,
+    2.1
+   ],
+   "roll_deg": 0,
+   "eyes": "closed",
+   "tilt_deg": 0.0,
+   "head_pitch_add_deg": 0.0
+  },
+  "D1": {
+   "hand": "L",
+   "grip_local": [
+    0.15,
+    -0.2,
+    1.22
+   ],
+   "apex_local": [
+    0.15,
+    -0.16,
+    2.1
+   ],
+   "roll_deg": 0,
+   "eyes": "open",
+   "tilt_deg": 1.5,
+   "head_pitch_add_deg": -0.9
+  },
+  "D2": {
+   "hand": "L",
+   "grip_local": [
+    0.15,
+    -0.2,
+    1.22
+   ],
+   "apex_local": [
+    0.15,
+    -0.16,
+    2.1
+   ],
+   "roll_deg": 0,
+   "eyes": "open",
+   "tilt_deg": 5.0,
+   "head_pitch_add_deg": -3.0
+  },
+  "D3": {
+   "hand": "L",
+   "grip_local": [
+    0.15,
+    -0.2,
+    1.22
+   ],
+   "apex_local": [
+    0.15,
+    -0.16,
+    2.1
+   ],
+   "roll_deg": 0,
+   "eyes": "open",
+   "tilt_deg": 8.5,
+   "head_pitch_add_deg": -5.1
+  },
+  "B": {
+   "hand": "L",
+   "grip_local": [
+    0.15,
+    -0.2,
+    1.22
+   ],
+   "apex_local": [
+    0.15,
+    -0.16,
+    2.1
+   ],
+   "roll_deg": 0,
+   "eyes": "open",
+   "tilt_deg": 10.0,
+   "head_pitch_add_deg": -6.0
+  }
+ }
+}

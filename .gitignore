@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+lty_pv/audio_private/
+lty_pv/S01_T1/layers/*.blend1

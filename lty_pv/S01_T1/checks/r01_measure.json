@@ -1,0 +1,73 @@
+{
+ "post_reflections": [
+  {
+   "X": 1.04,
+   "post_minus_wall": 0.1047,
+   "refl_contrast": 0.0493,
+   "k": 0.479
+  },
+  {
+   "X": 3.68,
+   "post_minus_wall": 0.1234,
+   "refl_contrast": 0.0198,
+   "k": 0.16
+  },
+  {
+   "X": 6.3,
+   "post_minus_wall": 0.1123,
+   "refl_contrast": -0.0103,
+   "k": -0.094
+  },
+  {
+   "X": 8.44,
+   "post_minus_wall": 0.0961,
+   "refl_contrast": 0.0227,
+   "k": 0.205
+  },
+  {
+   "X": 10.14,
+   "post_minus_wall": 0.0907,
+   "refl_contrast": 0.0145,
+   "k": 0.14
+  },
+  {
+   "X": 12.7,
+   "post_minus_wall": 0.0916,
+   "refl_contrast": 0.0004,
+   "k": -0.014
+  },
+  {
+   "X": 14.96,
+   "post_minus_wall": -0.1226,
+   "refl_contrast": 0.0145,
+   "k": -0.11
+  }
+ ],
+ "reflection_k_median": 0.182,
+ "plate_white_p99_srgb": [
+  0.725,
+  0.749,
+  0.773
+ ],
+ "plate_white_p995_luma_lin": 0.5172,
+ "plate_dark_p1_srgb": [
+  0.192,
+  0.255,
+  0.271
+ ],
+ "plate_dark_p1_luma_lin": 0.0498,
+ "plate_sat_p95_band": 0.353,
+ "plate_sat_median_band": 0.176,
+ "road_at_feet_srgb_mean": [
+  0.372,
+  0.453,
+  0.517
+ ],
+ "air_srgb_sky_mean": [
+  0.624,
+  0.723,
+  0.804
+ ],
+ "edge_10_90_px_median": 3.284912586212158,
+ "edge_samples": 138
+}
