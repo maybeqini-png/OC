@@ -1,0 +1,147 @@
+[
+ {
+  "log": "_render_part1.log",
+  "mode": "id",
+  "frames": 684,
+  "seconds": 49
+ },
+ {
+  "log": "_render_part1.log",
+  "mode": "beauty",
+  "frames": 684,
+  "seconds": 5137
+ },
+ {
+  "log": "_render_part1.log",
+  "mode": "id",
+  "frames": 4,
+  "seconds": 1
+ },
+ {
+  "log": "_render_fixup.log",
+  "mode": "beauty",
+  "frames": 25,
+  "seconds": 136
+ },
+ {
+  "log": "_render_fixup.log",
+  "mode": "id",
+  "frames": 25,
+  "seconds": 2
+ },
+ {
+  "log": "_render_part2.log",
+  "mode": "beauty",
+  "frames": 53,
+  "seconds": 2262
+ },
+ {
+  "log": "_render_part2.log",
+  "mode": "id",
+  "frames": 53,
+  "seconds": 21
+ },
+ {
+  "log": "_render_part2.log",
+  "mode": "depth",
+  "frames": 53,
+  "seconds": 33
+ },
+ {
+  "log": "_render_part2.log",
+  "mode": "line",
+  "frames": 53,
+  "seconds": 129
+ },
+ {
+  "log": "_render_wrapup_run1.log",
+  "mode": "id",
+  "frames": 684,
+  "seconds": 54
+ },
+ {
+  "log": "_render_wrapup_run1.log",
+  "mode": "char",
+  "frames": 41,
+  "seconds": 1262,
+  "interrupted": true
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "char",
+  "frames": 56,
+  "seconds": 328
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "fx",
+  "frames": 56,
+  "seconds": 891
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "bg",
+  "frames": 56,
+  "seconds": 1262
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "id",
+  "frames": 4,
+  "seconds": 2
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "char",
+  "frames": 492,
+  "seconds": 3230
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "bg",
+  "frames": 72,
+  "seconds": 505
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "id",
+  "frames": 72,
+  "seconds": 12
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "beauty",
+  "frames": 684,
+  "seconds": 5181
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "id",
+  "frames": 4,
+  "seconds": 1
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "beauty",
+  "frames": 56,
+  "seconds": 2381
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "id",
+  "frames": 56,
+  "seconds": 24
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "depth",
+  "frames": 56,
+  "seconds": 37
+ },
+ {
+  "log": "_render_wrapup.log",
+  "mode": "line",
+  "frames": 56,
+  "seconds": 145
+ }
+]

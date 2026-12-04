@@ -1,0 +1,721 @@
+frame,time_s,timecode,cut,segment,beat,sample_frame,time,space,events,sound,focal_mm,clean_slice
+0,0.0000,00:00+00,C01,Seg1 Trigger+Domain/起・領域展開,2,0,RUN,plaza,sound[env]:guard break,env:guard break,24,clean_seg01
+1,0.0417,00:00+01,C01,Seg1 Trigger+Domain/起・領域展開,2,0,RUN,plaza,,,24,clean_seg01
+2,0.0833,00:00+02,C01,Seg1 Trigger+Domain/起・領域展開,2,2,RUN,plaza,,,24,clean_seg01
+3,0.1250,00:00+03,C01,Seg1 Trigger+Domain/起・領域展開,2,2,RUN,plaza,,,24,clean_seg01
+4,0.1667,00:00+04,C01,Seg1 Trigger+Domain/起・領域展開,2,4,RUN,plaza,,,24,clean_seg01
+5,0.2083,00:00+05,C01,Seg1 Trigger+Domain/起・領域展開,2,4,RUN,plaza,,,24,clean_seg01
+6,0.2500,00:00+06,C01,Seg1 Trigger+Domain/起・領域展開,2,6,RUN,plaza,,,24,clean_seg01
+7,0.2917,00:00+07,C01,Seg1 Trigger+Domain/起・領域展開,2,6,RUN,plaza,,,24,clean_seg01
+8,0.3333,00:00+08,C01,Seg1 Trigger+Domain/起・領域展開,2,8,RUN,plaza,,,24,clean_seg01
+9,0.3750,00:00+09,C01,Seg1 Trigger+Domain/起・領域展開,2,8,RUN,plaza,,,24,clean_seg01
+10,0.4167,00:00+10,C01,Seg1 Trigger+Domain/起・領域展開,2,10,RUN,plaza,,,24,clean_seg01
+11,0.4583,00:00+11,C01,Seg1 Trigger+Domain/起・領域展開,2,10,RUN,plaza,,,24,clean_seg01
+12,0.5000,00:00+12,C01,Seg1 Trigger+Domain/起・領域展開,2,12,RUN,plaza,,,24,clean_seg01
+13,0.5417,00:00+13,C01,Seg1 Trigger+Domain/起・領域展開,2,12,RUN,plaza,,,24,clean_seg01
+14,0.5833,00:00+14,C01,Seg1 Trigger+Domain/起・領域展開,2,14,RUN,plaza,sound[env]:knee hits ground,env:knee hits ground,24,clean_seg01
+15,0.6250,00:00+15,C01,Seg1 Trigger+Domain/起・領域展開,2,14,RUN,plaza,,,24,clean_seg01
+16,0.6667,00:00+16,C01,Seg1 Trigger+Domain/起・領域展開,2,16,RUN,plaza,,,24,clean_seg01
+17,0.7083,00:00+17,C01,Seg1 Trigger+Domain/起・領域展開,2,16,RUN,plaza,,,24,clean_seg01
+18,0.7500,00:00+18,C01,Seg1 Trigger+Domain/起・領域展開,2,18,RUN,plaza,,,24,clean_seg01
+19,0.7917,00:00+19,C01,Seg1 Trigger+Domain/起・領域展開,2,18,RUN,plaza,,,24,clean_seg01
+20,0.8333,00:00+20,C01,Seg1 Trigger+Domain/起・領域展開,2,20,RUN,plaza,,,24,clean_seg01
+21,0.8750,00:00+21,C01,Seg1 Trigger+Domain/起・領域展開,2,20,RUN,plaza,,,24,clean_seg01
+22,0.9167,00:00+22,C01,Seg1 Trigger+Domain/起・領域展開,2,22,RUN,plaza,,,24,clean_seg01
+23,0.9583,00:00+23,C01,Seg1 Trigger+Domain/起・領域展開,2,22,RUN,plaza,,,24,clean_seg01
+24,1.0000,00:01+00,C01,Seg1 Trigger+Domain/起・領域展開,2,24,RUN,plaza,,,24,clean_seg01
+25,1.0417,00:01+01,C01,Seg1 Trigger+Domain/起・領域展開,2,24,RUN,plaza,,,24,clean_seg01
+26,1.0833,00:01+02,C01,Seg1 Trigger+Domain/起・領域展開,2,26,RUN,plaza,,,24,clean_seg01
+27,1.1250,00:01+03,C01,Seg1 Trigger+Domain/起・領域展開,2,26,RUN,plaza,,,24,clean_seg01
+28,1.1667,00:01+04,C01,Seg1 Trigger+Domain/起・領域展開,2,28,RUN,plaza,,,24,clean_seg01
+29,1.2083,00:01+05,C01,Seg1 Trigger+Domain/起・領域展開,2,28,RUN,plaza,,,24,clean_seg01
+30,1.2500,00:01+06,C01,Seg1 Trigger+Domain/起・領域展開,2,30,RUN,plaza,sound[env]:axe lands;contact:axe lands,env:axe lands,24,clean_seg01
+31,1.2917,00:01+07,C01,Seg1 Trigger+Domain/起・領域展開,2,30,RUN,plaza,,,24,clean_seg01
+32,1.3333,00:01+08,C01,Seg1 Trigger+Domain/起・領域展開,2,32,RUN,plaza,,,24,clean_seg01
+33,1.3750,00:01+09,C01,Seg1 Trigger+Domain/起・領域展開,2,32,RUN,plaza,,,24,clean_seg01
+34,1.4167,00:01+10,C01,Seg1 Trigger+Domain/起・領域展開,2,34,RUN,plaza,,,24,clean_seg01
+35,1.4583,00:01+11,C01,Seg1 Trigger+Domain/起・領域展開,2,34,RUN,plaza,,,24,clean_seg01
+36,1.5000,00:01+12,C02,Seg1 Trigger+Domain/起・領域展開,3,36,RUN,plaza,,,85,clean_seg01
+37,1.5417,00:01+13,C02,Seg1 Trigger+Domain/起・領域展開,3,36,RUN,plaza,,,85,clean_seg01
+38,1.5833,00:01+14,C02,Seg1 Trigger+Domain/起・領域展開,3,36,RUN,plaza,,,85,clean_seg01
+39,1.6250,00:01+15,C02,Seg1 Trigger+Domain/起・領域展開,3,39,RUN,plaza,,,85,clean_seg01
+40,1.6667,00:01+16,C02,Seg1 Trigger+Domain/起・領域展開,3,39,RUN,plaza,,,85,clean_seg01
+41,1.7083,00:01+17,C02,Seg1 Trigger+Domain/起・領域展開,3,39,RUN,plaza,,,85,clean_seg01
+42,1.7500,00:01+18,C02,Seg1 Trigger+Domain/起・領域展開,3,42,RUN,plaza,,,85,clean_seg01
+43,1.7917,00:01+19,C02,Seg1 Trigger+Domain/起・領域展開,3,42,RUN,plaza,,,85,clean_seg01
+44,1.8333,00:01+20,C02,Seg1 Trigger+Domain/起・領域展開,3,42,RUN,plaza,,,85,clean_seg01
+45,1.8750,00:01+21,C02,Seg1 Trigger+Domain/起・領域展開,3,45,RUN,plaza,,,85,clean_seg01
+46,1.9167,00:01+22,C02,Seg1 Trigger+Domain/起・領域展開,3,45,RUN,plaza,,,85,clean_seg01
+47,1.9583,00:01+23,C02,Seg1 Trigger+Domain/起・領域展開,3,45,RUN,plaza,,,85,clean_seg01
+48,2.0000,00:02+00,C02,Seg1 Trigger+Domain/起・領域展開,3,48,RUN,plaza,,,85,clean_seg01
+49,2.0417,00:02+01,C02,Seg1 Trigger+Domain/起・領域展開,3,48,RUN,plaza,,,85,clean_seg01
+50,2.0833,00:02+02,C02,Seg1 Trigger+Domain/起・領域展開,3,48,RUN,plaza,,,85,clean_seg01
+51,2.1250,00:02+03,C02,Seg1 Trigger+Domain/起・領域展開,3,51,RUN,plaza,,,85,clean_seg01
+52,2.1667,00:02+04,C02,Seg1 Trigger+Domain/起・領域展開,3,51,RUN,plaza,,,85,clean_seg01
+53,2.2083,00:02+05,C02,Seg1 Trigger+Domain/起・領域展開,3,51,RUN,plaza,,,85,clean_seg01
+54,2.2500,00:02+06,C02,Seg1 Trigger+Domain/起・領域展開,3,54,RUN,plaza,,,85,clean_seg01
+55,2.2917,00:02+07,C02,Seg1 Trigger+Domain/起・領域展開,3,54,RUN,plaza,,,85,clean_seg01
+56,2.3333,00:02+08,C02,Seg1 Trigger+Domain/起・領域展開,3,54,RUN,plaza,,,85,clean_seg01
+57,2.3750,00:02+09,C02,Seg1 Trigger+Domain/起・領域展開,3,57,RUN,plaza,,,85,clean_seg01
+58,2.4167,00:02+10,C02,Seg1 Trigger+Domain/起・領域展開,3,57,RUN,plaza,,,85,clean_seg01
+59,2.4583,00:02+11,C02,Seg1 Trigger+Domain/起・領域展開,3,57,RUN,plaza,,,85,clean_seg01
+60,2.5000,00:02+12,C03,Seg1 Trigger+Domain/起・領域展開,card,60,RUN,plaza,card,,,clean_seg01
+61,2.5417,00:02+13,C03,Seg1 Trigger+Domain/起・領域展開,card,61,RUN,plaza,card,,,clean_seg01
+62,2.5833,00:02+14,C03,Seg1 Trigger+Domain/起・領域展開,card,62,RUN,plaza,card,,,clean_seg01
+63,2.6250,00:02+15,C03,Seg1 Trigger+Domain/起・領域展開,card,63,RUN,plaza,card,,,clean_seg01
+64,2.6667,00:02+16,C03,Seg1 Trigger+Domain/起・領域展開,card,64,RUN,plaza,card,,,clean_seg01
+65,2.7083,00:02+17,C03,Seg1 Trigger+Domain/起・領域展開,card,65,RUN,plaza,card,,,clean_seg01
+66,2.7500,00:02+18,C03,Seg1 Trigger+Domain/起・領域展開,card,66,RUN,plaza,card,,,clean_seg01
+67,2.7917,00:02+19,C03,Seg1 Trigger+Domain/起・領域展開,card,67,RUN,plaza,card,,,clean_seg01
+68,2.8333,00:02+20,C03,Seg1 Trigger+Domain/起・領域展開,card,68,RUN,plaza,card,,,clean_seg01
+69,2.8750,00:02+21,C03,Seg1 Trigger+Domain/起・領域展開,card,69,RUN,plaza,card,,,clean_seg01
+70,2.9167,00:02+22,C03,Seg1 Trigger+Domain/起・領域展開,card,70,RUN,plaza,card,,,clean_seg01
+71,2.9583,00:02+23,C03,Seg1 Trigger+Domain/起・領域展開,card,71,RUN,plaza,card,,,clean_seg01
+72,3.0000,00:03+00,C04,Seg1 Trigger+Domain/起・領域展開,3,72,RUN,plaza,,,50,clean_seg01
+73,3.0417,00:03+01,C04,Seg1 Trigger+Domain/起・領域展開,3,72,RUN,plaza,,,50,clean_seg01
+74,3.0833,00:03+02,C04,Seg1 Trigger+Domain/起・領域展開,3,72,RUN,plaza,,,50,clean_seg01
+75,3.1250,00:03+03,C04,Seg1 Trigger+Domain/起・領域展開,3,75,RUN,plaza,mote drips from blade tip,,50,clean_seg01
+76,3.1667,00:03+04,C04,Seg1 Trigger+Domain/起・領域展開,3,75,RUN,plaza,,,50,clean_seg01
+77,3.2083,00:03+05,C04,Seg1 Trigger+Domain/起・領域展開,3,75,RUN,plaza,,,50,clean_seg01
+78,3.2500,00:03+06,C04,Seg1 Trigger+Domain/起・領域展開,3,78,RUN,plaza,,,50,clean_seg01
+79,3.2917,00:03+07,C04,Seg1 Trigger+Domain/起・領域展開,3,78,RUN,plaza,,,50,clean_seg01
+80,3.3333,00:03+08,C04,Seg1 Trigger+Domain/起・領域展開,3,78,RUN,plaza,,,50,clean_seg01
+81,3.3750,00:03+09,C04,Seg1 Trigger+Domain/起・領域展開,3,81,RUN,plaza,,,50,clean_seg01
+82,3.4167,00:03+10,C04,Seg1 Trigger+Domain/起・領域展開,3,81,RUN,plaza,,,50,clean_seg01
+83,3.4583,00:03+11,C04,Seg1 Trigger+Domain/起・領域展開,3,81,RUN,plaza,,,50,clean_seg01
+84,3.5000,00:03+12,C04,Seg1 Trigger+Domain/起・領域展開,3,84,RUN,plaza,sound[soft]:mote lands;contact:mote lands,soft:mote lands,50,clean_seg01
+85,3.5417,00:03+13,C04,Seg1 Trigger+Domain/起・領域展開,3,84,RUN,plaza,,,50,clean_seg01
+86,3.5833,00:03+14,C04,Seg1 Trigger+Domain/起・領域展開,3,84,RUN,plaza,,,50,clean_seg01
+87,3.6250,00:03+15,C04,Seg1 Trigger+Domain/起・領域展開,3,87,RUN,plaza,,,50,clean_seg01
+88,3.6667,00:03+16,C04,Seg1 Trigger+Domain/起・領域展開,3,87,RUN,plaza,,,50,clean_seg01
+89,3.7083,00:03+17,C04,Seg1 Trigger+Domain/起・領域展開,3,87,RUN,plaza,,,50,clean_seg01
+90,3.7500,00:03+18,C04,Seg1 Trigger+Domain/起・領域展開,3,90,RUN,plaza,,,50,clean_seg01
+91,3.7917,00:03+19,C04,Seg1 Trigger+Domain/起・領域展開,3,90,RUN,plaza,,,50,clean_seg01
+92,3.8333,00:03+20,C04,Seg1 Trigger+Domain/起・領域展開,3,90,RUN,plaza,,,50,clean_seg01
+93,3.8750,00:03+21,C04,Seg1 Trigger+Domain/起・領域展開,3,93,RUN,plaza,,,50,clean_seg01
+94,3.9167,00:03+22,C04,Seg1 Trigger+Domain/起・領域展開,3,93,RUN,plaza,,,50,clean_seg01
+95,3.9583,00:03+23,C04,Seg1 Trigger+Domain/起・領域展開,3,93,RUN,plaza,,,50,clean_seg01
+96,4.0000,00:04+00,C04,Seg1 Trigger+Domain/起・領域展開,3,96,RUN,plaza,first circle stroke closed,,50,clean_seg01
+97,4.0417,00:04+01,C04,Seg1 Trigger+Domain/起・領域展開,3,96,RUN,plaza,,,50,clean_seg01
+98,4.0833,00:04+02,C04,Seg1 Trigger+Domain/起・領域展開,3,96,RUN,plaza,,,50,clean_seg01
+99,4.1250,00:04+03,C04,Seg1 Trigger+Domain/起・領域展開,3,99,RUN,plaza,,,50,clean_seg01
+100,4.1667,00:04+04,C04,Seg1 Trigger+Domain/起・領域展開,3,99,RUN,plaza,,,50,clean_seg01
+101,4.2083,00:04+05,C04,Seg1 Trigger+Domain/起・領域展開,3,99,RUN,plaza,,,50,clean_seg01
+102,4.2500,00:04+06,C04,Seg1 Trigger+Domain/起・領域展開,3,102,RUN,plaza,,,50,clean_seg01
+103,4.2917,00:04+07,C04,Seg1 Trigger+Domain/起・領域展開,3,102,RUN,plaza,,,50,clean_seg01
+104,4.3333,00:04+08,C04,Seg1 Trigger+Domain/起・領域展開,3,102,RUN,plaza,,,50,clean_seg01
+105,4.3750,00:04+09,C04,Seg1 Trigger+Domain/起・領域展開,3,105,RUN,plaza,,,50,clean_seg01
+106,4.4167,00:04+10,C04,Seg1 Trigger+Domain/起・領域展開,3,105,RUN,plaza,,,50,clean_seg01
+107,4.4583,00:04+11,C04,Seg1 Trigger+Domain/起・領域展開,3,105,RUN,plaza,,,50,clean_seg01
+108,4.5000,00:04+12,C04,Seg1 Trigger+Domain/起・領域展開,3,108,STOP,plaza,sound[cut]:TIME STOP: all sound cut;TIME STOP,cut:TIME STOP: all sound cut,50,clean_seg01
+109,4.5417,00:04+13,C04,Seg1 Trigger+Domain/起・領域展開,3,108,STOP,plaza,,,50,clean_seg01
+110,4.5833,00:04+14,C04,Seg1 Trigger+Domain/起・領域展開,3,108,STOP,plaza,,,50,clean_seg01
+111,4.6250,00:04+15,C04,Seg1 Trigger+Domain/起・領域展開,3,111,STOP,plaza,,,50,clean_seg01
+112,4.6667,00:04+16,C04,Seg1 Trigger+Domain/起・領域展開,3,111,STOP,plaza,,,50,clean_seg01
+113,4.7083,00:04+17,C04,Seg1 Trigger+Domain/起・領域展開,3,111,STOP,plaza,,,50,clean_seg01
+114,4.7500,00:04+18,C04,Seg1 Trigger+Domain/起・領域展開,3,114,STOP,plaza,,,50,clean_seg01
+115,4.7917,00:04+19,C04,Seg1 Trigger+Domain/起・領域展開,3,114,STOP,plaza,,,50,clean_seg01
+116,4.8333,00:04+20,C04,Seg1 Trigger+Domain/起・領域展開,3,114,STOP,plaza,,,50,clean_seg01
+117,4.8750,00:04+21,C04,Seg1 Trigger+Domain/起・領域展開,3,117,STOP,plaza,,,50,clean_seg01
+118,4.9167,00:04+22,C04,Seg1 Trigger+Domain/起・領域展開,3,117,STOP,plaza,,,50,clean_seg01
+119,4.9583,00:04+23,C04,Seg1 Trigger+Domain/起・領域展開,3,117,STOP,plaza,,,50,clean_seg01
+120,5.0000,00:05+00,C05,Seg1 Trigger+Domain/起・領域展開,3,120,STOP,plaza,,,24,clean_seg01
+121,5.0417,00:05+01,C05,Seg1 Trigger+Domain/起・領域展開,3,120,STOP,plaza,,,24,clean_seg01
+122,5.0833,00:05+02,C05,Seg1 Trigger+Domain/起・領域展開,3,120,STOP,plaza,,,24,clean_seg01
+123,5.1250,00:05+03,C05,Seg1 Trigger+Domain/起・領域展開,3,123,STOP,plaza,,,24,clean_seg01
+124,5.1667,00:05+04,C05,Seg1 Trigger+Domain/起・領域展開,3,123,STOP,plaza,,,24,clean_seg01
+125,5.2083,00:05+05,C05,Seg1 Trigger+Domain/起・領域展開,3,123,STOP,plaza,,,24,clean_seg01
+126,5.2500,00:05+06,C05,Seg1 Trigger+Domain/起・領域展開,3,126,STOP,plaza,,,24,clean_seg01
+127,5.2917,00:05+07,C05,Seg1 Trigger+Domain/起・領域展開,3,126,STOP,transition,,,24,clean_seg01
+128,5.3333,00:05+08,C05,Seg1 Trigger+Domain/起・領域展開,3,126,STOP,transition,,,24,clean_seg01
+129,5.3750,00:05+09,C05,Seg1 Trigger+Domain/起・領域展開,3,129,STOP,transition,,,24,clean_seg01
+130,5.4167,00:05+10,C05,Seg1 Trigger+Domain/起・領域展開,3,129,STOP,transition,,,24,clean_seg01
+131,5.4583,00:05+11,C05,Seg1 Trigger+Domain/起・領域展開,3,129,STOP,transition,,,24,clean_seg01
+132,5.5000,00:05+12,C05,Seg1 Trigger+Domain/起・領域展開,3,132,STOP,transition,,,24,clean_seg01
+133,5.5417,00:05+13,C05,Seg1 Trigger+Domain/起・領域展開,3,132,STOP,transition,,,24,clean_seg01
+134,5.5833,00:05+14,C05,Seg1 Trigger+Domain/起・領域展開,3,132,STOP,transition,,,24,clean_seg01
+135,5.6250,00:05+15,C05,Seg1 Trigger+Domain/起・領域展開,3,135,STOP,transition,,,24,clean_seg01
+136,5.6667,00:05+16,C05,Seg1 Trigger+Domain/起・領域展開,3,135,STOP,transition,,,24,clean_seg01
+137,5.7083,00:05+17,C05,Seg1 Trigger+Domain/起・領域展開,3,135,STOP,transition,,,24,clean_seg01
+138,5.7500,00:05+18,C05,Seg1 Trigger+Domain/起・領域展開,3,138,STOP,transition,,,24,clean_seg01
+139,5.7917,00:05+19,C05,Seg1 Trigger+Domain/起・領域展開,3,138,STOP,transition,,,24,clean_seg01
+140,5.8333,00:05+20,C05,Seg1 Trigger+Domain/起・領域展開,3,138,STOP,transition,,,24,clean_seg01
+141,5.8750,00:05+21,C05,Seg1 Trigger+Domain/起・領域展開,3,141,STOP,transition,,,24,clean_seg01
+142,5.9167,00:05+22,C05,Seg1 Trigger+Domain/起・領域展開,3,141,STOP,transition,,,24,clean_seg01
+143,5.9583,00:05+23,C05,Seg1 Trigger+Domain/起・領域展開,3,141,STOP,transition,,,24,clean_seg01
+144,6.0000,00:06+00,C05,Seg1 Trigger+Domain/起・領域展開,3,144,STOP,transition,,,24,clean_seg01
+145,6.0417,00:06+01,C05,Seg1 Trigger+Domain/起・領域展開,3,144,STOP,transition,,,24,clean_seg01
+146,6.0833,00:06+02,C05,Seg1 Trigger+Domain/起・領域展開,3,144,STOP,transition,,,24,clean_seg01
+147,6.1250,00:06+03,C05,Seg1 Trigger+Domain/起・領域展開,3,147,STOP,transition,,,24,clean_seg01
+148,6.1667,00:06+04,C05,Seg1 Trigger+Domain/起・領域展開,3,147,STOP,transition,,,24,clean_seg01
+149,6.2083,00:06+05,C05,Seg1 Trigger+Domain/起・領域展開,3,147,STOP,transition,,,24,clean_seg01
+150,6.2500,00:06+06,C05,Seg1 Trigger+Domain/起・領域展開,3,150,STOP,transition,,,24,clean_seg01
+151,6.2917,00:06+07,C05,Seg1 Trigger+Domain/起・領域展開,3,150,STOP,transition,,,24,clean_seg01
+152,6.3333,00:06+08,C05,Seg1 Trigger+Domain/起・領域展開,3,150,STOP,transition,,,24,clean_seg01
+153,6.3750,00:06+09,C05,Seg1 Trigger+Domain/起・領域展開,3,153,STOP,transition,,,24,clean_seg01
+154,6.4167,00:06+10,C05,Seg1 Trigger+Domain/起・領域展開,3,153,STOP,transition,,,24,clean_seg01
+155,6.4583,00:06+11,C05,Seg1 Trigger+Domain/起・領域展開,3,153,STOP,transition,,,24,clean_seg01
+156,6.5000,00:06+12,C05,Seg1 Trigger+Domain/起・領域展開,3,156,STOP,transition,,,24,clean_seg01
+157,6.5417,00:06+13,C05,Seg1 Trigger+Domain/起・領域展開,3,156,STOP,transition,,,24,clean_seg01
+158,6.5833,00:06+14,C05,Seg1 Trigger+Domain/起・領域展開,3,156,STOP,transition,,,24,clean_seg01
+159,6.6250,00:06+15,C05,Seg1 Trigger+Domain/起・領域展開,3,159,STOP,transition,,,24,clean_seg01
+160,6.6667,00:06+16,C05,Seg1 Trigger+Domain/起・領域展開,3,159,STOP,transition,,,24,clean_seg01
+161,6.7083,00:06+17,C05,Seg1 Trigger+Domain/起・領域展開,3,159,STOP,transition,,,24,clean_seg01
+162,6.7500,00:06+18,C05,Seg1 Trigger+Domain/起・領域展開,3,162,STOP,transition,,,24,clean_seg01
+163,6.7917,00:06+19,C05,Seg1 Trigger+Domain/起・領域展開,3,162,STOP,transition,,,24,clean_seg01
+164,6.8333,00:06+20,C05,Seg1 Trigger+Domain/起・領域展開,3,162,STOP,transition,,,24,clean_seg01
+165,6.8750,00:06+21,C05,Seg1 Trigger+Domain/起・領域展開,3,165,STOP,transition,,,24,clean_seg01
+166,6.9167,00:06+22,C05,Seg1 Trigger+Domain/起・領域展開,3,165,STOP,transition,,,24,clean_seg01
+167,6.9583,00:06+23,C05,Seg1 Trigger+Domain/起・領域展開,3,165,STOP,transition,,,24,clean_seg01
+168,7.0000,00:07+00,C05,Seg1 Trigger+Domain/起・領域展開,3,168,STOP,transition,,,24,clean_seg01
+169,7.0417,00:07+01,C05,Seg1 Trigger+Domain/起・領域展開,3,168,STOP,transition,,,24,clean_seg01
+170,7.0833,00:07+02,C05,Seg1 Trigger+Domain/起・領域展開,3,168,STOP,domain,,,24,clean_seg01
+171,7.1250,00:07+03,C05,Seg1 Trigger+Domain/起・領域展開,3,171,STOP,domain,,,24,clean_seg01
+172,7.1667,00:07+04,C05,Seg1 Trigger+Domain/起・領域展開,3,171,STOP,domain,,,24,clean_seg01
+173,7.2083,00:07+05,C05,Seg1 Trigger+Domain/起・領域展開,3,171,STOP,domain,,,24,clean_seg01
+174,7.2500,00:07+06,C05,Seg1 Trigger+Domain/起・領域展開,3,174,STOP,domain,,,24,clean_seg01
+175,7.2917,00:07+07,C05,Seg1 Trigger+Domain/起・領域展開,3,174,STOP,domain,,,24,clean_seg01
+176,7.3333,00:07+08,C05,Seg1 Trigger+Domain/起・領域展開,3,174,STOP,domain,,,24,clean_seg01
+177,7.3750,00:07+09,C05,Seg1 Trigger+Domain/起・領域展開,3,177,STOP,domain,,,24,clean_seg01
+178,7.4167,00:07+10,C05,Seg1 Trigger+Domain/起・領域展開,3,177,STOP,domain,,,24,clean_seg01
+179,7.4583,00:07+11,C05,Seg1 Trigger+Domain/起・領域展開,3,177,STOP,domain,,,24,clean_seg01
+180,7.5000,00:07+12,C05,Seg1 Trigger+Domain/起・領域展開,3,180,STOP,domain,,,24,clean_seg01
+181,7.5417,00:07+13,C05,Seg1 Trigger+Domain/起・領域展開,3,180,STOP,domain,,,24,clean_seg01
+182,7.5833,00:07+14,C05,Seg1 Trigger+Domain/起・領域展開,3,180,STOP,domain,,,24,clean_seg01
+183,7.6250,00:07+15,C05,Seg1 Trigger+Domain/起・領域展開,3,183,STOP,domain,,,24,clean_seg01
+184,7.6667,00:07+16,C05,Seg1 Trigger+Domain/起・領域展開,3,183,STOP,domain,,,24,clean_seg01
+185,7.7083,00:07+17,C05,Seg1 Trigger+Domain/起・領域展開,3,183,STOP,domain,,,24,clean_seg01
+186,7.7500,00:07+18,C05,Seg1 Trigger+Domain/起・領域展開,3,186,STOP,domain,,,24,clean_seg01
+187,7.7917,00:07+19,C05,Seg1 Trigger+Domain/起・領域展開,3,186,STOP,domain,,,24,clean_seg01
+188,7.8333,00:07+20,C05,Seg1 Trigger+Domain/起・領域展開,3,186,STOP,domain,,,24,clean_seg01
+189,7.8750,00:07+21,C05,Seg1 Trigger+Domain/起・領域展開,3,189,STOP,domain,,,24,clean_seg01
+190,7.9167,00:07+22,C05,Seg1 Trigger+Domain/起・領域展開,3,189,STOP,domain,,,24,clean_seg01
+191,7.9583,00:07+23,C05,Seg1 Trigger+Domain/起・領域展開,3,189,STOP,domain,,,24,clean_seg01
+192,8.0000,00:08+00,C06,Seg1 Trigger+Domain/起・領域展開,3,192,STOP,domain,,,26,clean_seg01
+193,8.0417,00:08+01,C06,Seg1 Trigger+Domain/起・領域展開,3,192,STOP,domain,,,26,clean_seg01
+194,8.0833,00:08+02,C06,Seg1 Trigger+Domain/起・領域展開,3,192,STOP,domain,,,26,clean_seg01
+195,8.1250,00:08+03,C06,Seg1 Trigger+Domain/起・領域展開,3,195,STOP,domain,,,26,clean_seg01
+196,8.1667,00:08+04,C06,Seg1 Trigger+Domain/起・領域展開,3,195,STOP,domain,,,26,clean_seg01
+197,8.2083,00:08+05,C06,Seg1 Trigger+Domain/起・領域展開,3,195,STOP,domain,,,26,clean_seg01
+198,8.2500,00:08+06,C06,Seg1 Trigger+Domain/起・領域展開,3,198,STOP,domain,,,26,clean_seg01
+199,8.2917,00:08+07,C06,Seg1 Trigger+Domain/起・領域展開,3,198,STOP,domain,,,26,clean_seg01
+200,8.3333,00:08+08,C06,Seg1 Trigger+Domain/起・領域展開,3,198,STOP,domain,,,26,clean_seg01
+201,8.3750,00:08+09,C06,Seg1 Trigger+Domain/起・領域展開,3,201,STOP,domain,,,26,clean_seg01
+202,8.4167,00:08+10,C06,Seg1 Trigger+Domain/起・領域展開,3,201,STOP,domain,,,26,clean_seg01
+203,8.4583,00:08+11,C06,Seg1 Trigger+Domain/起・領域展開,3,201,STOP,domain,,,26,clean_seg01
+204,8.5000,00:08+12,C06,Seg1 Trigger+Domain/起・領域展開,3,204,STOP,domain,,,26,clean_seg01
+205,8.5417,00:08+13,C06,Seg1 Trigger+Domain/起・領域展開,3,204,STOP,domain,,,26,clean_seg01
+206,8.5833,00:08+14,C06,Seg1 Trigger+Domain/起・領域展開,3,204,STOP,domain,,,26,clean_seg01
+207,8.6250,00:08+15,C06,Seg1 Trigger+Domain/起・領域展開,3,207,STOP,domain,,,26,clean_seg01
+208,8.6667,00:08+16,C06,Seg1 Trigger+Domain/起・領域展開,3,207,STOP,domain,,,26,clean_seg01
+209,8.7083,00:08+17,C06,Seg1 Trigger+Domain/起・領域展開,3,207,STOP,domain,,,26,clean_seg01
+210,8.7500,00:08+18,C06,Seg1 Trigger+Domain/起・領域展開,3,210,STOP,domain,,,26,clean_seg01
+211,8.7917,00:08+19,C06,Seg1 Trigger+Domain/起・領域展開,3,210,STOP,domain,,,26,clean_seg01
+212,8.8333,00:08+20,C06,Seg1 Trigger+Domain/起・領域展開,3,210,STOP,domain,,,26,clean_seg01
+213,8.8750,00:08+21,C06,Seg1 Trigger+Domain/起・領域展開,3,213,STOP,domain,,,26,clean_seg01
+214,8.9167,00:08+22,C06,Seg1 Trigger+Domain/起・領域展開,3,213,STOP,domain,,,26,clean_seg01
+215,8.9583,00:08+23,C06,Seg1 Trigger+Domain/起・領域展開,3,213,STOP,domain,,,26,clean_seg01
+216,9.0000,00:09+00,C06,Seg1 Trigger+Domain/起・領域展開,3,216,STOP,domain,,,26,clean_seg01
+217,9.0417,00:09+01,C06,Seg1 Trigger+Domain/起・領域展開,3,216,STOP,domain,,,26,clean_seg01
+218,9.0833,00:09+02,C06,Seg1 Trigger+Domain/起・領域展開,3,216,STOP,domain,,,26,clean_seg01
+219,9.1250,00:09+03,C06,Seg1 Trigger+Domain/起・領域展開,3,219,STOP,domain,,,26,clean_seg01
+220,9.1667,00:09+04,C06,Seg1 Trigger+Domain/起・領域展開,3,219,STOP,domain,,,26,clean_seg01
+221,9.2083,00:09+05,C06,Seg1 Trigger+Domain/起・領域展開,3,219,STOP,domain,,,26,clean_seg01
+222,9.2500,00:09+06,C06,Seg1 Trigger+Domain/起・領域展開,3,222,STOP,domain,,,26,clean_seg01
+223,9.2917,00:09+07,C06,Seg1 Trigger+Domain/起・領域展開,3,222,STOP,domain,,,26,clean_seg01
+224,9.3333,00:09+08,C06,Seg1 Trigger+Domain/起・領域展開,3,222,STOP,domain,sound[hardwood]:hyoshigi 1;hyoshigi 1,hardwood:hyoshigi 1,26,clean_seg01
+225,9.3750,00:09+09,C06,Seg1 Trigger+Domain/起・領域展開,3,225,STOP,domain,,,26,clean_seg01
+226,9.4167,00:09+10,C06,Seg1 Trigger+Domain/起・領域展開,3,225,STOP,domain,,,26,clean_seg01
+227,9.4583,00:09+11,C06,Seg1 Trigger+Domain/起・領域展開,3,225,STOP,domain,,,26,clean_seg01
+228,9.5000,00:09+12,C06,Seg1 Trigger+Domain/起・領域展開,3,228,STOP,domain,sound[hardwood]:hyoshigi 2 = halo stops;halo rotation stops; mirror freezes,hardwood:hyoshigi 2 = halo stops,26,clean_seg01
+229,9.5417,00:09+13,C06,Seg1 Trigger+Domain/起・領域展開,3,228,STOP,domain,,,26,clean_seg01
+230,9.5833,00:09+14,C06,Seg1 Trigger+Domain/起・領域展開,3,228,STOP,domain,,,26,clean_seg01
+231,9.6250,00:09+15,C06,Seg1 Trigger+Domain/起・領域展開,3,231,STOP,domain,,,26,clean_seg01
+232,9.6667,00:09+16,C06,Seg1 Trigger+Domain/起・領域展開,3,231,STOP,domain,,,26,clean_seg01
+233,9.7083,00:09+17,C06,Seg1 Trigger+Domain/起・領域展開,3,231,STOP,domain,,,26,clean_seg01
+234,9.7500,00:09+18,C06,Seg1 Trigger+Domain/起・領域展開,3,234,STOP,domain,,,26,clean_seg01
+235,9.7917,00:09+19,C06,Seg1 Trigger+Domain/起・領域展開,3,234,STOP,domain,,,26,clean_seg01
+236,9.8333,00:09+20,C06,Seg1 Trigger+Domain/起・領域展開,3,234,STOP,domain,,,26,clean_seg01
+237,9.8750,00:09+21,C06,Seg1 Trigger+Domain/起・領域展開,3,237,STOP,domain,,,26,clean_seg01
+238,9.9167,00:09+22,C06,Seg1 Trigger+Domain/起・領域展開,3,237,STOP,domain,,,26,clean_seg01
+239,9.9583,00:09+23,C06,Seg1 Trigger+Domain/起・領域展開,3,237,STOP,domain,,,26,clean_seg01
+240,10.0000,00:10+00,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,240,STOP,domain,sound[sharp]:tak (thumb on tsuba);tak (thumb),sharp:tak (thumb on tsuba),60,clean_seg02
+241,10.0417,00:10+01,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,240,STOP,domain,,,60,clean_seg02
+242,10.0833,00:10+02,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,240,STOP,domain,,,60,clean_seg02
+243,10.1250,00:10+03,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,243,STOP,domain,,,60,clean_seg02
+244,10.1667,00:10+04,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,243,STOP,domain,,,60,clean_seg02
+245,10.2083,00:10+05,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,243,STOP,domain,,,60,clean_seg02
+246,10.2500,00:10+06,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,246,STOP,domain,,,60,clean_seg02
+247,10.2917,00:10+07,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,246,STOP,domain,,,60,clean_seg02
+248,10.3333,00:10+08,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,246,STOP,domain,,,60,clean_seg02
+249,10.3750,00:10+09,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,249,STOP,domain,,,60,clean_seg02
+250,10.4167,00:10+10,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,249,STOP,domain,,,60,clean_seg02
+251,10.4583,00:10+11,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,249,STOP,domain,,,60,clean_seg02
+252,10.5000,00:10+12,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,252,STOP,domain,,,60,clean_seg02
+253,10.5417,00:10+13,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,252,STOP,domain,,,60,clean_seg02
+254,10.5833,00:10+14,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,252,STOP,domain,,,60,clean_seg02
+255,10.6250,00:10+15,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,255,STOP,domain,,,60,clean_seg02
+256,10.6667,00:10+16,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,255,STOP,domain,,,60,clean_seg02
+257,10.7083,00:10+17,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,255,STOP,domain,,,60,clean_seg02
+258,10.7500,00:10+18,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,258,STOP,domain,,,60,clean_seg02
+259,10.7917,00:10+19,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,258,STOP,domain,,,60,clean_seg02
+260,10.8333,00:10+20,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,258,STOP,domain,,,60,clean_seg02
+261,10.8750,00:10+21,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,261,STOP,domain,,,60,clean_seg02
+262,10.9167,00:10+22,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,261,STOP,domain,,,60,clean_seg02
+263,10.9583,00:10+23,C07,Seg2 Strikes in stopped time/停止の中の斬撃,3,261,STOP,domain,,,60,clean_seg02
+264,11.0000,00:11+00,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,264,STOP,domain,anticipation,,38,clean_seg02
+265,11.0417,00:11+01,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,265,STOP,domain,,,38,clean_seg02
+266,11.0833,00:11+02,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,266,STOP,domain,traverse (dust parts),,38,clean_seg02
+267,11.1250,00:11+03,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,267,STOP,domain,,,38,clean_seg02
+268,11.1667,00:11+04,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,268,STOP,domain,,,38,clean_seg02
+269,11.2083,00:11+05,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,269,STOP,domain,,,38,clean_seg02
+270,11.2500,00:11+06,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,270,STOP,domain,,,38,clean_seg02
+271,11.2917,00:11+07,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,271,STOP,domain,,,38,clean_seg02
+272,11.3333,00:11+08,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,272,STOP,domain,whip pan,,38,clean_seg02
+273,11.3750,00:11+09,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,273,STOP,domain,,,38,clean_seg02
+274,11.4167,00:11+10,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,274,STOP,domain,,,38,clean_seg02
+275,11.4583,00:11+11,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,275,STOP,domain,,,38,clean_seg02
+276,11.5000,00:11+12,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,276,STOP,domain,,,38,clean_seg02
+277,11.5417,00:11+13,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,277,STOP,domain,,,38,clean_seg02
+278,11.5833,00:11+14,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,278,STOP,domain,,,38,clean_seg02
+279,11.6250,00:11+15,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,279,STOP,domain,,,38,clean_seg02
+280,11.6667,00:11+16,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,280,STOP,domain,,,38,clean_seg02
+281,11.7083,00:11+17,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,281,STOP,domain,,,38,clean_seg02
+282,11.7500,00:11+18,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,282,STOP,domain,,,38,clean_seg02
+283,11.7917,00:11+19,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,283,STOP,domain,,,38,clean_seg02
+284,11.8333,00:11+20,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,284,STOP,domain,,,38,clean_seg02
+285,11.8750,00:11+21,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,285,STOP,domain,,,38,clean_seg02
+286,11.9167,00:11+22,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,286,STOP,domain,,,38,clean_seg02
+287,11.9583,00:11+23,C08,Seg2 Strikes in stopped time/停止の中の斬撃,1,287,STOP,domain,,,38,clean_seg02
+288,12.0000,00:12+00,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,288,STOP,domain,,,28,clean_seg02
+289,12.0417,00:12+01,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,289,STOP,domain,,,28,clean_seg02
+290,12.0833,00:12+02,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,290,STOP,domain,,,28,clean_seg02
+291,12.1250,00:12+03,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,291,STOP,domain,,,28,clean_seg02
+292,12.1667,00:12+04,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,292,STOP,domain,,,28,clean_seg02
+293,12.2083,00:12+05,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,293,STOP,domain,,,28,clean_seg02
+294,12.2500,00:12+06,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,294,STOP,domain,,,28,clean_seg02
+295,12.2917,00:12+07,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,295,STOP,domain,,,28,clean_seg02
+296,12.3333,00:12+08,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,296,STOP,domain,,,28,clean_seg02
+297,12.3750,00:12+09,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,297,STOP,domain,,,28,clean_seg02
+298,12.4167,00:12+10,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,298,STOP,domain,,,28,clean_seg02
+299,12.4583,00:12+11,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,299,STOP,domain,,,28,clean_seg02
+300,12.5000,00:12+12,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,300,STOP,domain,hit;sound[dull]:hit 1,dull:hit 1,28,clean_seg02
+301,12.5417,00:12+13,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,300.01,STOP,domain,hitstop(0.01x),,28,clean_seg02
+302,12.5833,00:12+14,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,300.02,STOP,domain,hitstop(0.01x),,28,clean_seg02
+303,12.6250,00:12+15,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,300.03,STOP,domain,hitstop(0.01x),,28,clean_seg02
+304,12.6667,00:12+16,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,304,STOP,domain,,,28,clean_seg02
+305,12.7083,00:12+17,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,305,STOP,domain,,,28,clean_seg02
+306,12.7500,00:12+18,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,306,STOP,domain,,,28,clean_seg02
+307,12.7917,00:12+19,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,307,STOP,domain,,,28,clean_seg02
+308,12.8333,00:12+20,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,308,STOP,domain,,,28,clean_seg02
+309,12.8750,00:12+21,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,309,STOP,domain,,,28,clean_seg02
+310,12.9167,00:12+22,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,310,STOP,domain,,,28,clean_seg02
+311,12.9583,00:12+23,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,311,STOP,domain,,,28,clean_seg02
+312,13.0000,00:13+00,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,312,STOP,domain,hit;sound[dull]:hit 2,dull:hit 2,28,clean_seg02
+313,13.0417,00:13+01,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,312.01,STOP,domain,hitstop(0.01x),,28,clean_seg02
+314,13.0833,00:13+02,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,312.02,STOP,domain,hitstop(0.01x),,28,clean_seg02
+315,13.1250,00:13+03,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,312.03,STOP,domain,hitstop(0.01x),,28,clean_seg02
+316,13.1667,00:13+04,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,316,STOP,domain,,,28,clean_seg02
+317,13.2083,00:13+05,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,317,STOP,domain,,,28,clean_seg02
+318,13.2500,00:13+06,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,318,STOP,domain,,,28,clean_seg02
+319,13.2917,00:13+07,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,319,STOP,domain,,,28,clean_seg02
+320,13.3333,00:13+08,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,320,STOP,domain,,,28,clean_seg02
+321,13.3750,00:13+09,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,321,STOP,domain,,,28,clean_seg02
+322,13.4167,00:13+10,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,322,STOP,domain,,,28,clean_seg02
+323,13.4583,00:13+11,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,323,STOP,domain,,,28,clean_seg02
+324,13.5000,00:13+12,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,324,STOP,domain,hit;sound[dull]:hit 3,dull:hit 3,28,clean_seg02
+325,13.5417,00:13+13,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,324.01,STOP,domain,hitstop(0.01x),,28,clean_seg02
+326,13.5833,00:13+14,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,324.02,STOP,domain,hitstop(0.01x),,28,clean_seg02
+327,13.6250,00:13+15,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,324.03,STOP,domain,hitstop(0.01x),,28,clean_seg02
+328,13.6667,00:13+16,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,328,STOP,domain,,,28,clean_seg02
+329,13.7083,00:13+17,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,329,STOP,domain,,,28,clean_seg02
+330,13.7500,00:13+18,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,330,STOP,domain,,,28,clean_seg02
+331,13.7917,00:13+19,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,331,STOP,domain,,,28,clean_seg02
+332,13.8333,00:13+20,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,332,STOP,domain,,,28,clean_seg02
+333,13.8750,00:13+21,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,333,STOP,domain,,,28,clean_seg02
+334,13.9167,00:13+22,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,334,STOP,domain,,,28,clean_seg02
+335,13.9583,00:13+23,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,335,STOP,domain,,,28,clean_seg02
+336,14.0000,00:14+00,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,336,STOP,domain,hit;sound[dull]:hit 4,dull:hit 4,28,clean_seg02
+337,14.0417,00:14+01,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,336.01,STOP,domain,hitstop(0.01x),,28,clean_seg02
+338,14.0833,00:14+02,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,336.02,STOP,domain,hitstop(0.01x),,28,clean_seg02
+339,14.1250,00:14+03,C09,Seg2 Strikes in stopped time/停止の中の斬撃,slow,336.03,STOP,domain,hitstop(0.01x),,28,clean_seg02
+340,14.1667,00:14+04,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,340,STOP,domain,,,28,clean_seg02
+341,14.2083,00:14+05,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,341,STOP,domain,,,28,clean_seg02
+342,14.2500,00:14+06,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,342,STOP,domain,,,28,clean_seg02
+343,14.2917,00:14+07,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,343,STOP,domain,,,28,clean_seg02
+344,14.3333,00:14+08,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,344,STOP,domain,,,28,clean_seg02
+345,14.3750,00:14+09,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,345,STOP,domain,,,28,clean_seg02
+346,14.4167,00:14+10,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,346,STOP,domain,,,28,clean_seg02
+347,14.4583,00:14+11,C09,Seg2 Strikes in stopped time/停止の中の斬撃,1,347,STOP,domain,,,28,clean_seg02
+348,14.5000,00:14+12,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,348,STOP,domain,dimension collapse start,,32,clean_seg02
+349,14.5417,00:14+13,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,348,STOP,domain,,,32,clean_seg02
+350,14.5833,00:14+14,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,350,STOP,domain,,,32,clean_seg02
+351,14.6250,00:14+15,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,350,STOP,domain,,,32,clean_seg02
+352,14.6667,00:14+16,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,352,STOP,domain,,,32,clean_seg02
+353,14.7083,00:14+17,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,352,STOP,domain,,,32,clean_seg02
+354,14.7500,00:14+18,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,354,STOP,domain,,,32,clean_seg02
+355,14.7917,00:14+19,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,354,STOP,domain,,,32,clean_seg02
+356,14.8333,00:14+20,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,356,STOP,domain,,,32,clean_seg02
+357,14.8750,00:14+21,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,356,STOP,domain,,,32,clean_seg02
+358,14.9167,00:14+22,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,358,STOP,domain,,,32,clean_seg02
+359,14.9583,00:14+23,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,358,STOP,domain,,,32,clean_seg02
+360,15.0000,00:15+00,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,360,STOP,domain,,,32,clean_seg02
+361,15.0417,00:15+01,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,360,STOP,domain,,,32,clean_seg02
+362,15.0833,00:15+02,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,362,STOP,domain,,,32,clean_seg02
+363,15.1250,00:15+03,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,362,STOP,domain,,,32,clean_seg02
+364,15.1667,00:15+04,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,364,STOP,domain,,,32,clean_seg02
+365,15.2083,00:15+05,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,364,STOP,domain,,,32,clean_seg02
+366,15.2500,00:15+06,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,366,STOP,domain,,,32,clean_seg02
+367,15.2917,00:15+07,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,366,STOP,domain,,,32,clean_seg02
+368,15.3333,00:15+08,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,368,STOP,domain,,,32,clean_seg02
+369,15.3750,00:15+09,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,368,STOP,domain,,,32,clean_seg02
+370,15.4167,00:15+10,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,370,STOP,domain,,,32,clean_seg02
+371,15.4583,00:15+11,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,370,STOP,domain,,,32,clean_seg02
+372,15.5000,00:15+12,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,372,STOP,domain,,,32,clean_seg02
+373,15.5417,00:15+13,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,372,STOP,domain,,,32,clean_seg02
+374,15.5833,00:15+14,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,374,STOP,domain,,,32,clean_seg02
+375,15.6250,00:15+15,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,374,STOP,domain,,,32,clean_seg02
+376,15.6667,00:15+16,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,376,STOP,domain,,,32,clean_seg02
+377,15.7083,00:15+17,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,376,STOP,domain,,,32,clean_seg02
+378,15.7500,00:15+18,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,378,STOP,domain,,,32,clean_seg02
+379,15.7917,00:15+19,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,378,STOP,domain,,,32,clean_seg02
+380,15.8333,00:15+20,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,380,STOP,domain,,,32,clean_seg02
+381,15.8750,00:15+21,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,380,STOP,domain,,,32,clean_seg02
+382,15.9167,00:15+22,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,382,STOP,domain,,,32,clean_seg02
+383,15.9583,00:15+23,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,382,STOP,domain,,,32,clean_seg02
+384,16.0000,00:16+00,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,384,STOP,domain,collapse end (5%),,32,clean_seg02
+385,16.0417,00:16+01,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,384,STOP,domain,,,32,clean_seg02
+386,16.0833,00:16+02,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,386,STOP,domain,,,32,clean_seg02
+387,16.1250,00:16+03,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,386,STOP,domain,,,32,clean_seg02
+388,16.1667,00:16+04,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,388,STOP,domain,,,32,clean_seg02
+389,16.2083,00:16+05,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,388,STOP,domain,,,32,clean_seg02
+390,16.2500,00:16+06,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,390,STOP,domain,,,32,clean_seg02
+391,16.2917,00:16+07,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,390,STOP,domain,,,32,clean_seg02
+392,16.3333,00:16+08,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,392,STOP,domain,,,32,clean_seg02
+393,16.3750,00:16+09,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,392,STOP,domain,,,32,clean_seg02
+394,16.4167,00:16+10,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,394,STOP,domain,,,32,clean_seg02
+395,16.4583,00:16+11,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,394,STOP,domain,,,32,clean_seg02
+396,16.5000,00:16+12,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,396,STOP,domain,,,32,clean_seg02
+397,16.5417,00:16+13,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,396,STOP,domain,,,32,clean_seg02
+398,16.5833,00:16+14,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,398,STOP,domain,,,32,clean_seg02
+399,16.6250,00:16+15,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,398,STOP,domain,,,32,clean_seg02
+400,16.6667,00:16+16,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,400,STOP,domain,,,32,clean_seg02
+401,16.7083,00:16+17,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,400,STOP,domain,,,32,clean_seg02
+402,16.7500,00:16+18,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,402,STOP,domain,,,32,clean_seg02
+403,16.7917,00:16+19,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,402,STOP,domain,,,32,clean_seg02
+404,16.8333,00:16+20,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,404,STOP,domain,,,32,clean_seg02
+405,16.8750,00:16+21,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,404,STOP,domain,,,32,clean_seg02
+406,16.9167,00:16+22,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,406,STOP,domain,,,32,clean_seg02
+407,16.9583,00:16+23,C10,Seg2 Strikes in stopped time/停止の中の斬撃,2,406,STOP,domain,,,32,clean_seg02
+408,17.0000,00:17+00,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.0,STOP,domain,apex hold(0.01x);apex hold (0.01x),,32,clean_seg02
+409,17.0417,00:17+01,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.01,STOP,domain,apex hold(0.01x),,32,clean_seg02
+410,17.0833,00:17+02,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.02,STOP,domain,hitstop(0.01x),,32,clean_seg02
+411,17.1250,00:17+03,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.03,STOP,domain,hitstop(0.01x),,32,clean_seg02
+412,17.1667,00:17+04,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.04,STOP,domain,hitstop(0.01x),,32,clean_seg02
+413,17.2083,00:17+05,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.05,STOP,domain,hitstop(0.01x),,32,clean_seg02
+414,17.2500,00:17+06,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.06,STOP,domain,hitstop(0.01x),,32,clean_seg02
+415,17.2917,00:17+07,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.07,STOP,domain,hitstop(0.01x),,32,clean_seg02
+416,17.3333,00:17+08,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,408.08,STOP,domain,hitstop(0.01x),,32,clean_seg02
+417,17.3750,00:17+09,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,417,STOP,domain,,,32,clean_seg02
+418,17.4167,00:17+10,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,418,STOP,domain,,,32,clean_seg02
+419,17.4583,00:17+11,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,419,STOP,domain,,,32,clean_seg02
+420,17.5000,00:17+12,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,420,STOP,domain,hit;sound[dull]:cut,dull:cut,32,clean_seg02
+421,17.5417,00:17+13,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,420.01,STOP,domain,impact;hitstop(0.01x),,32,clean_seg02
+422,17.5833,00:17+14,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,420.02,STOP,domain,impact;hitstop(0.01x),,32,clean_seg02
+423,17.6250,00:17+15,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,420.03,STOP,domain,impact;hitstop(0.01x),,32,clean_seg02
+424,17.6667,00:17+16,C11,Seg2 Strikes in stopped time/停止の中の斬撃,slow,420.04,STOP,domain,impact;hitstop(0.01x),,32,clean_seg02
+425,17.7083,00:17+17,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,425,STOP,domain,,,32,clean_seg02
+426,17.7500,00:17+18,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,426,STOP,domain,,,32,clean_seg02
+427,17.7917,00:17+19,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,427,STOP,domain,,,32,clean_seg02
+428,17.8333,00:17+20,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,428,STOP,domain,,,32,clean_seg02
+429,17.8750,00:17+21,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,429,STOP,domain,,,32,clean_seg02
+430,17.9167,00:17+22,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,430,STOP,domain,,,32,clean_seg02
+431,17.9583,00:17+23,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,431,STOP,domain,,,32,clean_seg02
+432,18.0000,00:18+00,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,432,STOP,domain,,,32,clean_seg02
+433,18.0417,00:18+01,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,433,STOP,domain,,,32,clean_seg02
+434,18.0833,00:18+02,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,434,STOP,domain,,,32,clean_seg02
+435,18.1250,00:18+03,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,435,STOP,domain,,,32,clean_seg02
+436,18.1667,00:18+04,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,436,STOP,domain,,,32,clean_seg02
+437,18.2083,00:18+05,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,437,STOP,domain,,,32,clean_seg02
+438,18.2500,00:18+06,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,438,STOP,domain,,,32,clean_seg02
+439,18.2917,00:18+07,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,439,STOP,domain,,,32,clean_seg02
+440,18.3333,00:18+08,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,440,STOP,domain,,,32,clean_seg02
+441,18.3750,00:18+09,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,441,STOP,domain,,,32,clean_seg02
+442,18.4167,00:18+10,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,442,STOP,domain,contact:hero lands,,32,clean_seg02
+443,18.4583,00:18+11,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,443,STOP,domain,,,32,clean_seg02
+444,18.5000,00:18+12,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,444,STOP,domain,,,32,clean_seg02
+445,18.5417,00:18+13,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,445,STOP,domain,,,32,clean_seg02
+446,18.5833,00:18+14,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,446,STOP,domain,,,32,clean_seg02
+447,18.6250,00:18+15,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,447,STOP,domain,,,32,clean_seg02
+448,18.6667,00:18+16,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,448,STOP,domain,,,32,clean_seg02
+449,18.7083,00:18+17,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,449,STOP,domain,,,32,clean_seg02
+450,18.7500,00:18+18,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,450,STOP,domain,,,32,clean_seg02
+451,18.7917,00:18+19,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,451,STOP,domain,,,32,clean_seg02
+452,18.8333,00:18+20,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,452,STOP,domain,,,32,clean_seg02
+453,18.8750,00:18+21,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,453,STOP,domain,,,32,clean_seg02
+454,18.9167,00:18+22,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,454,STOP,domain,,,32,clean_seg02
+455,18.9583,00:18+23,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,455,STOP,domain,,,32,clean_seg02
+456,19.0000,00:19+00,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,456,STOP,domain,,,32,clean_seg02
+457,19.0417,00:19+01,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,457,STOP,domain,,,32,clean_seg02
+458,19.0833,00:19+02,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,458,STOP,domain,,,32,clean_seg02
+459,19.1250,00:19+03,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,459,STOP,domain,,,32,clean_seg02
+460,19.1667,00:19+04,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,460,STOP,domain,,,32,clean_seg02
+461,19.2083,00:19+05,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,461,STOP,domain,,,32,clean_seg02
+462,19.2500,00:19+06,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,462,STOP,domain,,,32,clean_seg02
+463,19.2917,00:19+07,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,463,STOP,domain,,,32,clean_seg02
+464,19.3333,00:19+08,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,464,STOP,domain,,,32,clean_seg02
+465,19.3750,00:19+09,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,465,STOP,domain,,,32,clean_seg02
+466,19.4167,00:19+10,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,466,STOP,domain,,,32,clean_seg02
+467,19.4583,00:19+11,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,467,STOP,domain,,,32,clean_seg02
+468,19.5000,00:19+12,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,468,STOP,domain,,,32,clean_seg02
+469,19.5417,00:19+13,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,469,STOP,domain,,,32,clean_seg02
+470,19.5833,00:19+14,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,470,STOP,domain,,,32,clean_seg02
+471,19.6250,00:19+15,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,471,STOP,domain,,,32,clean_seg02
+472,19.6667,00:19+16,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,472,STOP,domain,,,32,clean_seg02
+473,19.7083,00:19+17,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,473,STOP,domain,,,32,clean_seg02
+474,19.7500,00:19+18,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,474,STOP,domain,,,32,clean_seg02
+475,19.7917,00:19+19,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,475,STOP,domain,,,32,clean_seg02
+476,19.8333,00:19+20,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,476,STOP,domain,,,32,clean_seg02
+477,19.8750,00:19+21,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,477,STOP,domain,,,32,clean_seg02
+478,19.9167,00:19+22,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,478,STOP,domain,,,32,clean_seg02
+479,19.9583,00:19+23,C11,Seg2 Strikes in stopped time/停止の中の斬撃,1,479,STOP,domain,,,32,clean_seg02
+480,20.0000,00:20+00,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold;tome-e hold,,40,clean_seg03
+481,20.0417,00:20+01,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+482,20.0833,00:20+02,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+483,20.1250,00:20+03,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+484,20.1667,00:20+04,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+485,20.2083,00:20+05,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+486,20.2500,00:20+06,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+487,20.2917,00:20+07,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+488,20.3333,00:20+08,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+489,20.3750,00:20+09,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+490,20.4167,00:20+10,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+491,20.4583,00:20+11,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+492,20.5000,00:20+12,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+493,20.5417,00:20+13,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+494,20.5833,00:20+14,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+495,20.6250,00:20+15,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+496,20.6667,00:20+16,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+497,20.7083,00:20+17,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+498,20.7500,00:20+18,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+499,20.7917,00:20+19,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+500,20.8333,00:20+20,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+501,20.8750,00:20+21,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+502,20.9167,00:20+22,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+503,20.9583,00:20+23,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+504,21.0000,00:21+00,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+505,21.0417,00:21+01,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+506,21.0833,00:21+02,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+507,21.1250,00:21+03,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+508,21.1667,00:21+04,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+509,21.2083,00:21+05,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+510,21.2500,00:21+06,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+511,21.2917,00:21+07,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+512,21.3333,00:21+08,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+513,21.3750,00:21+09,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+514,21.4167,00:21+10,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+515,21.4583,00:21+11,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+516,21.5000,00:21+12,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+517,21.5417,00:21+13,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+518,21.5833,00:21+14,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+519,21.6250,00:21+15,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+520,21.6667,00:21+16,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+521,21.7083,00:21+17,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+522,21.7500,00:21+18,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+523,21.7917,00:21+19,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+524,21.8333,00:21+20,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+525,21.8750,00:21+21,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+526,21.9167,00:21+22,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+527,21.9583,00:21+23,C12,Seg3 Stop->Resume->End/止・時間再開・終,hold,480,STOP,domain,hold,,40,clean_seg03
+528,22.0000,00:22+00,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,528,STOP,domain,card,,,clean_seg03
+529,22.0417,00:22+01,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,529,STOP,domain,card,,,clean_seg03
+530,22.0833,00:22+02,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,530,STOP,domain,card,,,clean_seg03
+531,22.1250,00:22+03,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,531,STOP,domain,card,,,clean_seg03
+532,22.1667,00:22+04,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,532,STOP,domain,card,,,clean_seg03
+533,22.2083,00:22+05,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,533,STOP,domain,card,,,clean_seg03
+534,22.2500,00:22+06,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,534,STOP,domain,card,,,clean_seg03
+535,22.2917,00:22+07,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,535,STOP,domain,card,,,clean_seg03
+536,22.3333,00:22+08,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,536,STOP,domain,card,,,clean_seg03
+537,22.3750,00:22+09,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,537,STOP,domain,card,,,clean_seg03
+538,22.4167,00:22+10,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,538,STOP,domain,card,,,clean_seg03
+539,22.4583,00:22+11,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,539,STOP,domain,card,,,clean_seg03
+540,22.5000,00:22+12,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,540,STOP,domain,card,,,clean_seg03
+541,22.5417,00:22+13,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,541,STOP,domain,card,,,clean_seg03
+542,22.5833,00:22+14,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,542,STOP,domain,card,,,clean_seg03
+543,22.6250,00:22+15,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,543,STOP,domain,card,,,clean_seg03
+544,22.6667,00:22+16,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,544,STOP,domain,card,,,clean_seg03
+545,22.7083,00:22+17,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,545,STOP,domain,card,,,clean_seg03
+546,22.7500,00:22+18,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,546,STOP,domain,card,,,clean_seg03
+547,22.7917,00:22+19,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,547,STOP,domain,card,,,clean_seg03
+548,22.8333,00:22+20,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,548,STOP,domain,card,,,clean_seg03
+549,22.8750,00:22+21,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,549,STOP,domain,card,,,clean_seg03
+550,22.9167,00:22+22,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,550,STOP,domain,card,,,clean_seg03
+551,22.9583,00:22+23,C13,Seg3 Stop->Resume->End/止・時間再開・終,card,551,STOP,domain,card,,,clean_seg03
+552,23.0000,00:23+00,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,552,STOP,domain,,,40,clean_seg03
+553,23.0417,00:23+01,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,552,STOP,domain,,,40,clean_seg03
+554,23.0833,00:23+02,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,554,STOP,domain,,,40,clean_seg03
+555,23.1250,00:23+03,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,554,STOP,domain,,,40,clean_seg03
+556,23.1667,00:23+04,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,556,STOP,domain,,,40,clean_seg03
+557,23.2083,00:23+05,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,556,STOP,domain,,,40,clean_seg03
+558,23.2500,00:23+06,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,558,STOP,domain,,,40,clean_seg03
+559,23.2917,00:23+07,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,558,STOP,domain,,,40,clean_seg03
+560,23.3333,00:23+08,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,560,STOP,domain,,,40,clean_seg03
+561,23.3750,00:23+09,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,560,STOP,domain,,,40,clean_seg03
+562,23.4167,00:23+10,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,562,STOP,domain,,,40,clean_seg03
+563,23.4583,00:23+11,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,562,STOP,domain,,,40,clean_seg03
+564,23.5000,00:23+12,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,564,STOP,domain,,,40,clean_seg03
+565,23.5417,00:23+13,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,564,STOP,domain,,,40,clean_seg03
+566,23.5833,00:23+14,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,566,STOP,domain,,,40,clean_seg03
+567,23.6250,00:23+15,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,566,STOP,domain,,,40,clean_seg03
+568,23.6667,00:23+16,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,568,STOP,domain,,,40,clean_seg03
+569,23.7083,00:23+17,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,568,STOP,domain,,,40,clean_seg03
+570,23.7500,00:23+18,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,570,STOP,domain,,,40,clean_seg03
+571,23.7917,00:23+19,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,570,STOP,domain,,,40,clean_seg03
+572,23.8333,00:23+20,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,572,STOP,domain,,,40,clean_seg03
+573,23.8750,00:23+21,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,572,STOP,domain,,,40,clean_seg03
+574,23.9167,00:23+22,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,574,STOP,domain,,,40,clean_seg03
+575,23.9583,00:23+23,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,574,STOP,domain,,,40,clean_seg03
+576,24.0000,00:24+00,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,576,STOP,domain,,,40,clean_seg03
+577,24.0417,00:24+01,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,576,STOP,domain,,,40,clean_seg03
+578,24.0833,00:24+02,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,578,STOP,domain,,,40,clean_seg03
+579,24.1250,00:24+03,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,578,STOP,domain,,,40,clean_seg03
+580,24.1667,00:24+04,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,580,STOP,domain,,,40,clean_seg03
+581,24.2083,00:24+05,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,580,STOP,domain,,,40,clean_seg03
+582,24.2500,00:24+06,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,582,STOP,domain,,,40,clean_seg03
+583,24.2917,00:24+07,C14,Seg3 Stop->Resume->End/止・時間再開・終,2,582,STOP,domain,,,40,clean_seg03
+584,24.3333,00:24+08,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,584,STOP,domain,,,40,clean_seg03
+585,24.3750,00:24+09,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,585,STOP,domain,,,40,clean_seg03
+586,24.4167,00:24+10,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,586,STOP,domain,,,40,clean_seg03
+587,24.4583,00:24+11,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,587,STOP,domain,,,40,clean_seg03
+588,24.5000,00:24+12,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,588,RUN,transition,sound[sharp]:kachin (tsuba/koiguchi) = time resumes;contact:tsuba hits koiguchi (click) = time resumes;TIME RESUMES; right halo shatters; plaza returns 588-599,sharp:kachin (tsuba/koiguchi) = time resumes,40,clean_seg03
+589,24.5417,00:24+13,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,589,RUN,transition,,,40,clean_seg03
+590,24.5833,00:24+14,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,590,RUN,transition,"sound[burst]:all delayed strikes + low boom;all slashes land, armor splits; shake starts",burst:all delayed strikes + low boom,40,clean_seg03
+591,24.6250,00:24+15,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,591,RUN,transition,,,40,clean_seg03
+592,24.6667,00:24+16,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,592,RUN,transition,left halo shatters,,40,clean_seg03
+593,24.7083,00:24+17,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,593,RUN,transition,,,40,clean_seg03
+594,24.7500,00:24+18,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,594,RUN,transition,,,40,clean_seg03
+595,24.7917,00:24+19,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,595,RUN,transition,,,40,clean_seg03
+596,24.8333,00:24+20,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,596,RUN,transition,,,40,clean_seg03
+597,24.8750,00:24+21,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,597,RUN,transition,,,40,clean_seg03
+598,24.9167,00:24+22,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,598,RUN,transition,,,40,clean_seg03
+599,24.9583,00:24+23,C14,Seg3 Stop->Resume->End/止・時間再開・終,1,599,RUN,plaza,,,40,clean_seg03
+600,25.0000,00:25+00,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,600,RUN,plaza,enemy loses support,,32,clean_seg03
+601,25.0417,00:25+01,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,600,RUN,plaza,,,32,clean_seg03
+602,25.0833,00:25+02,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,600,RUN,plaza,,,32,clean_seg03
+603,25.1250,00:25+03,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,603,RUN,plaza,,,32,clean_seg03
+604,25.1667,00:25+04,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,603,RUN,plaza,,,32,clean_seg03
+605,25.2083,00:25+05,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,603,RUN,plaza,,,32,clean_seg03
+606,25.2500,00:25+06,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,606,RUN,plaza,,,32,clean_seg03
+607,25.2917,00:25+07,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,606,RUN,plaza,,,32,clean_seg03
+608,25.3333,00:25+08,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,606,RUN,plaza,,,32,clean_seg03
+609,25.3750,00:25+09,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,609,RUN,plaza,,,32,clean_seg03
+610,25.4167,00:25+10,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,609,RUN,plaza,,,32,clean_seg03
+611,25.4583,00:25+11,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,609,RUN,plaza,,,32,clean_seg03
+612,25.5000,00:25+12,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,612,RUN,plaza,,,32,clean_seg03
+613,25.5417,00:25+13,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,612,RUN,plaza,,,32,clean_seg03
+614,25.5833,00:25+14,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,612,RUN,plaza,,,32,clean_seg03
+615,25.6250,00:25+15,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,615,RUN,plaza,,,32,clean_seg03
+616,25.6667,00:25+16,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,615,RUN,plaza,,,32,clean_seg03
+617,25.7083,00:25+17,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,615,RUN,plaza,,,32,clean_seg03
+618,25.7500,00:25+18,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,618,RUN,plaza,,,32,clean_seg03
+619,25.7917,00:25+19,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,618,RUN,plaza,,,32,clean_seg03
+620,25.8333,00:25+20,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,618,RUN,plaza,,,32,clean_seg03
+621,25.8750,00:25+21,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,621,RUN,plaza,,,32,clean_seg03
+622,25.9167,00:25+22,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,621,RUN,plaza,,,32,clean_seg03
+623,25.9583,00:25+23,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,621,RUN,plaza,,,32,clean_seg03
+624,26.0000,00:26+00,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,624,RUN,plaza,,,32,clean_seg03
+625,26.0417,00:26+01,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,624,RUN,plaza,,,32,clean_seg03
+626,26.0833,00:26+02,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,624,RUN,plaza,,,32,clean_seg03
+627,26.1250,00:26+03,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,627,RUN,plaza,,,32,clean_seg03
+628,26.1667,00:26+04,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,627,RUN,plaza,,,32,clean_seg03
+629,26.2083,00:26+05,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,627,RUN,plaza,,,32,clean_seg03
+630,26.2500,00:26+06,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,630,RUN,plaza,sound[env]:enemy body hits ground;contact:enemy body hits ground;enemy hits ground,env:enemy body hits ground,32,clean_seg03
+631,26.2917,00:26+07,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,630,RUN,plaza,,,32,clean_seg03
+632,26.3333,00:26+08,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,630,RUN,plaza,,,32,clean_seg03
+633,26.3750,00:26+09,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,633,RUN,plaza,,,32,clean_seg03
+634,26.4167,00:26+10,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,633,RUN,plaza,,,32,clean_seg03
+635,26.4583,00:26+11,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,633,RUN,plaza,,,32,clean_seg03
+636,26.5000,00:26+12,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,636,RUN,plaza,,,32,clean_seg03
+637,26.5417,00:26+13,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,636,RUN,plaza,,,32,clean_seg03
+638,26.5833,00:26+14,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,636,RUN,plaza,,,32,clean_seg03
+639,26.6250,00:26+15,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,639,RUN,plaza,,,32,clean_seg03
+640,26.6667,00:26+16,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,639,RUN,plaza,,,32,clean_seg03
+641,26.7083,00:26+17,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,639,RUN,plaza,,,32,clean_seg03
+642,26.7500,00:26+18,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,642,RUN,plaza,,,32,clean_seg03
+643,26.7917,00:26+19,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,642,RUN,plaza,,,32,clean_seg03
+644,26.8333,00:26+20,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,642,RUN,plaza,,,32,clean_seg03
+645,26.8750,00:26+21,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,645,RUN,plaza,,,32,clean_seg03
+646,26.9167,00:26+22,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,645,RUN,plaza,,,32,clean_seg03
+647,26.9583,00:26+23,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,645,RUN,plaza,,,32,clean_seg03
+648,27.0000,00:27+00,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,648,RUN,plaza,,,32,clean_seg03
+649,27.0417,00:27+01,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,648,RUN,plaza,,,32,clean_seg03
+650,27.0833,00:27+02,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,648,RUN,plaza,,,32,clean_seg03
+651,27.1250,00:27+03,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,651,RUN,plaza,,,32,clean_seg03
+652,27.1667,00:27+04,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,651,RUN,plaza,,,32,clean_seg03
+653,27.2083,00:27+05,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,651,RUN,plaza,,,32,clean_seg03
+654,27.2500,00:27+06,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,654,RUN,plaza,,,32,clean_seg03
+655,27.2917,00:27+07,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,654,RUN,plaza,,,32,clean_seg03
+656,27.3333,00:27+08,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,654,RUN,plaza,,,32,clean_seg03
+657,27.3750,00:27+09,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,657,RUN,plaza,,,32,clean_seg03
+658,27.4167,00:27+10,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,657,RUN,plaza,,,32,clean_seg03
+659,27.4583,00:27+11,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,657,RUN,plaza,,,32,clean_seg03
+660,27.5000,00:27+12,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,660,RUN,plaza,,,32,clean_seg03
+661,27.5417,00:27+13,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,660,RUN,plaza,,,32,clean_seg03
+662,27.5833,00:27+14,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,660,RUN,plaza,,,32,clean_seg03
+663,27.6250,00:27+15,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,663,RUN,plaza,,,32,clean_seg03
+664,27.6667,00:27+16,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,663,RUN,plaza,,,32,clean_seg03
+665,27.7083,00:27+17,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,663,RUN,plaza,,,32,clean_seg03
+666,27.7500,00:27+18,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,666,RUN,plaza,,,32,clean_seg03
+667,27.7917,00:27+19,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,666,RUN,plaza,,,32,clean_seg03
+668,27.8333,00:27+20,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,666,RUN,plaza,,,32,clean_seg03
+669,27.8750,00:27+21,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,669,RUN,plaza,,,32,clean_seg03
+670,27.9167,00:27+22,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,669,RUN,plaza,,,32,clean_seg03
+671,27.9583,00:27+23,C15,Seg3 Stop->Resume->End/止・時間再開・終,3,669,RUN,plaza,,,32,clean_seg03
+672,28.0000,00:28+00,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,672,RUN,plaza,dust settled; last light point shrinks,,85,clean_seg03
+673,28.0417,00:28+01,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,672,RUN,plaza,,,85,clean_seg03
+674,28.0833,00:28+02,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,672,RUN,plaza,,,85,clean_seg03
+675,28.1250,00:28+03,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,675,RUN,plaza,,,85,clean_seg03
+676,28.1667,00:28+04,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,675,RUN,plaza,,,85,clean_seg03
+677,28.2083,00:28+05,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,675,RUN,plaza,,,85,clean_seg03
+678,28.2500,00:28+06,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,678,RUN,plaza,,,85,clean_seg03
+679,28.2917,00:28+07,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,678,RUN,plaza,,,85,clean_seg03
+680,28.3333,00:28+08,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,678,RUN,plaza,,,85,clean_seg03
+681,28.3750,00:28+09,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,681,RUN,plaza,,,85,clean_seg03
+682,28.4167,00:28+10,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,681,RUN,plaza,,,85,clean_seg03
+683,28.4583,00:28+11,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,681,RUN,plaza,,,85,clean_seg03
+684,28.5000,00:28+12,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,684,RUN,plaza,,,85,clean_seg03
+685,28.5417,00:28+13,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,684,RUN,plaza,,,85,clean_seg03
+686,28.5833,00:28+14,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,684,RUN,plaza,,,85,clean_seg03
+687,28.6250,00:28+15,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,687,RUN,plaza,,,85,clean_seg03
+688,28.6667,00:28+16,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,687,RUN,plaza,,,85,clean_seg03
+689,28.7083,00:28+17,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,687,RUN,plaza,,,85,clean_seg03
+690,28.7500,00:28+18,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,690,RUN,plaza,,,85,clean_seg03
+691,28.7917,00:28+19,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,690,RUN,plaza,,,85,clean_seg03
+692,28.8333,00:28+20,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,690,RUN,plaza,,,85,clean_seg03
+693,28.8750,00:28+21,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,693,RUN,plaza,,,85,clean_seg03
+694,28.9167,00:28+22,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,693,RUN,plaza,,,85,clean_seg03
+695,28.9583,00:28+23,C16,Seg3 Stop->Resume->End/止・時間再開・終,3,693,RUN,plaza,,,85,clean_seg03
+696,29.0000,00:29+00,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold;sound[soft]:mote vanishes;light gone (0D); final hold,soft:mote vanishes,85,clean_seg03
+697,29.0417,00:29+01,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+698,29.0833,00:29+02,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+699,29.1250,00:29+03,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+700,29.1667,00:29+04,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+701,29.2083,00:29+05,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+702,29.2500,00:29+06,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+703,29.2917,00:29+07,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+704,29.3333,00:29+08,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+705,29.3750,00:29+09,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+706,29.4167,00:29+10,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+707,29.4583,00:29+11,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+708,29.5000,00:29+12,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+709,29.5417,00:29+13,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+710,29.5833,00:29+14,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+711,29.6250,00:29+15,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+712,29.6667,00:29+16,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+713,29.7083,00:29+17,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+714,29.7500,00:29+18,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+715,29.7917,00:29+19,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+716,29.8333,00:29+20,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+717,29.8750,00:29+21,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+718,29.9167,00:29+22,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03
+719,29.9583,00:29+23,C16,Seg3 Stop->Resume->End/止・時間再開・終,hold,696,RUN,plaza,hold,,85,clean_seg03

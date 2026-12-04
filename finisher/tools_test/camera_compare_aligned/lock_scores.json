@@ -1,0 +1,132 @@
+[
+ {
+  "video_frame": 0,
+  "film_frame": 0,
+  "median_px": 2.0,
+  "p90_px": 13.0
+ },
+ {
+  "video_frame": 30,
+  "film_frame": 30,
+  "median_px": 2.0,
+  "p90_px": 13.0
+ },
+ {
+  "video_frame": 60,
+  "film_frame": 60,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 90,
+  "film_frame": 90,
+  "median_px": 2.0,
+  "p90_px": 11.0
+ },
+ {
+  "video_frame": 120,
+  "film_frame": 120,
+  "median_px": 1.0,
+  "p90_px": 8.0
+ },
+ {
+  "video_frame": 150,
+  "film_frame": 150,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 180,
+  "film_frame": 180,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 210,
+  "film_frame": 210,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 240,
+  "film_frame": 240,
+  "median_px": 1.0,
+  "p90_px": 13.0
+ },
+ {
+  "video_frame": 270,
+  "film_frame": 270,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 300,
+  "film_frame": 300,
+  "median_px": 1.0,
+  "p90_px": 9.0
+ },
+ {
+  "video_frame": 330,
+  "film_frame": 330,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 360,
+  "film_frame": 360,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 390,
+  "film_frame": 390,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 420,
+  "film_frame": 420,
+  "median_px": 1.0,
+  "p90_px": 13.0
+ },
+ {
+  "video_frame": 450,
+  "film_frame": 450,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 480,
+  "film_frame": 480,
+  "median_px": 1.0,
+  "p90_px": 13.0
+ },
+ {
+  "video_frame": 510,
+  "film_frame": 510,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 540,
+  "film_frame": 540,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 570,
+  "film_frame": 570,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 600,
+  "film_frame": 600,
+  "median_px": 2.0,
+  "p90_px": 13.0
+ },
+ {
+  "video_frame": 630,
+  "film_frame": 630,
+  "median_px": 2.0,
+  "p90_px": 13.0
+ },
+ {
+  "video_frame": 660,
+  "film_frame": 660,
+  "line_pass": "missing"
+ },
+ {
+  "video_frame": 690,
+  "film_frame": 690,
+  "line_pass": "missing"
+ }
+]

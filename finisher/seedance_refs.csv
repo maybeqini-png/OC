@@ -1,0 +1,10 @@
+cut,ref_in,ref_out,cut_in,cut_out,cut_frames,pre_hold,post_hold,ref_frames,seconds,cut_starts_at_ref_frame,segment,beats,padding,file
+C01,-30,66,0,36,36,30,30,96,4.0,30,1,0-35:2,same camera; first/last cut frame held (no new animation),seedance_refs/C01_ref.mp4
+C04,48,144,72,120,48,24,24,96,4.0,24,1,72-119:3,same camera; first/last cut frame held (no new animation),seedance_refs/C04_ref.mp4
+C05,108,204,120,192,72,12,12,96,4.0,12,1,120-191:3,same camera; first/last cut frame held (no new animation),seedance_refs/C05_ref.mp4
+C08,228,324,264,288,24,36,36,96,4.0,36,2,264-287:1,same camera; first/last cut frame held (no new animation),seedance_refs/C08_ref.mp4
+C09,270,366,288,348,60,18,18,96,4.0,18,2,288-300:1 301-303:slow 304-312:1 313-315:slow 316-324:1 325-327:slow 328-336:1 337-339:slow 340-347:1,same camera; first/last cut frame held (no new animation),seedance_refs/C09_ref.mp4
+C10,330,426,348,408,60,18,18,96,4.0,18,2,348-407:2,same camera; first/last cut frame held (no new animation),seedance_refs/C10_ref.mp4
+C11,396,492,408,480,72,12,12,96,4.0,12,2,408-416:slow 417-420:1 421-424:slow 425-479:1,same camera; first/last cut frame held (no new animation),seedance_refs/C11_ref.mp4
+C14,528,624,552,600,48,24,24,96,4.0,24,3,552-583:2 584-599:1,same camera; first/last cut frame held (no new animation),seedance_refs/C14_ref.mp4
+C15,588,684,600,672,72,12,12,96,4.0,12,3,600-671:3,same camera; first/last cut frame held (no new animation),seedance_refs/C15_ref.mp4

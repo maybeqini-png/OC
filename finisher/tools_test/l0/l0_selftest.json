@@ -1,0 +1,41 @@
+[
+ {
+  "flat_fraction": 0.7766,
+  "flat_hf_rms_before": 0.4155,
+  "flat_hf_rms_after": 0.0627,
+  "edge_grad_before": 62.076,
+  "edge_grad_after": 62.414,
+  "image": "beauty_0246.png",
+  "seconds": 24.2,
+  "lam": 0.001,
+  "kappa": 2.0,
+  "beta_max": 100000.0,
+  "esrgan_step": "skipped (hook downscale_upscale, no upscaler available)"
+ },
+ {
+  "flat_fraction": 0.6964,
+  "flat_hf_rms_before": 0.4313,
+  "flat_hf_rms_after": 0.0511,
+  "edge_grad_before": 86.013,
+  "edge_grad_after": 86.392,
+  "image": "beauty_0420.png",
+  "seconds": 24.3,
+  "lam": 0.001,
+  "kappa": 2.0,
+  "beta_max": 100000.0,
+  "esrgan_step": "skipped (hook downscale_upscale, no upscaler available)"
+ },
+ {
+  "flat_fraction": 0.6076,
+  "flat_hf_rms_before": 0.7608,
+  "flat_hf_rms_after": 0.5516,
+  "edge_grad_before": 25.672,
+  "edge_grad_after": 25.973,
+  "image": "beauty_0630.png",
+  "seconds": 23.1,
+  "lam": 0.001,
+  "kappa": 2.0,
+  "beta_max": 100000.0,
+  "esrgan_step": "skipped (hook downscale_upscale, no upscaler available)"
+ }
+]

@@ -1,0 +1,1243 @@
+{
+ "length": {
+  "frames_in_sheet": 720,
+  "cut_table_equals_v2": true,
+  "video_frame_counts": {
+   "previs_clean_30s.mp4": 720,
+   "previs_review_30s.mp4": 720,
+   "clean_seg01.mp4": 240,
+   "clean_seg02.mp4": 240,
+   "clean_seg03.mp4": 240
+  },
+  "pass": true
+ },
+ "beats": {
+  "ranges": [
+   {
+    "range": [
+     0,
+     36
+    ],
+    "beat": 2,
+    "new_pose_frames": 1,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     36,
+     60
+    ],
+    "beat": 3,
+    "new_pose_frames": 8,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     72,
+     120
+    ],
+    "beat": 3,
+    "new_pose_frames": 9,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     120,
+     192
+    ],
+    "beat": 3,
+    "new_pose_frames": 15,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     192,
+     240
+    ],
+    "beat": 3,
+    "new_pose_frames": 1,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     240,
+     264
+    ],
+    "beat": 3,
+    "new_pose_frames": 7,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     264,
+     288
+    ],
+    "beat": 1,
+    "new_pose_frames": 24,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     288,
+     301
+    ],
+    "beat": 1,
+    "new_pose_frames": 13,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     301,
+     304
+    ],
+    "beat": "slow",
+    "new_pose_frames": 3,
+    "min_change": 0.017251193523406982,
+    "pass": true
+   },
+   {
+    "range": [
+     304,
+     313
+    ],
+    "beat": 1,
+    "new_pose_frames": 9,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     313,
+     316
+    ],
+    "beat": "slow",
+    "new_pose_frames": 3,
+    "min_change": 0.009019732475280762,
+    "pass": true
+   },
+   {
+    "range": [
+     316,
+     325
+    ],
+    "beat": 1,
+    "new_pose_frames": 9,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     325,
+     328
+    ],
+    "beat": "slow",
+    "new_pose_frames": 3,
+    "min_change": 0.008037984371185303,
+    "pass": true
+   },
+   {
+    "range": [
+     328,
+     337
+    ],
+    "beat": 1,
+    "new_pose_frames": 9,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     337,
+     340
+    ],
+    "beat": "slow",
+    "new_pose_frames": 3,
+    "min_change": 0.019298523664474487,
+    "pass": true
+   },
+   {
+    "range": [
+     340,
+     348
+    ],
+    "beat": 1,
+    "new_pose_frames": 8,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     348,
+     408
+    ],
+    "beat": 2,
+    "new_pose_frames": 29,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     408,
+     417
+    ],
+    "beat": "slow",
+    "new_pose_frames": 9,
+    "min_change": 6.16908073425293e-05,
+    "pass": true
+   },
+   {
+    "range": [
+     417,
+     421
+    ],
+    "beat": 1,
+    "new_pose_frames": 4,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     421,
+     425
+    ],
+    "beat": "slow",
+    "new_pose_frames": 4,
+    "min_change": 0.00022737914696335793,
+    "pass": true
+   },
+   {
+    "range": [
+     425,
+     480
+    ],
+    "beat": 1,
+    "new_pose_frames": 55,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     480,
+     528
+    ],
+    "beat": "hold",
+    "new_pose_frames": 1,
+    "max_change_in_hold": 0.0,
+    "pass": true
+   },
+   {
+    "range": [
+     552,
+     584
+    ],
+    "beat": 2,
+    "new_pose_frames": 16,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     584,
+     600
+    ],
+    "beat": 1,
+    "new_pose_frames": 16,
+    "static_frames": [],
+    "pass": true
+   },
+   {
+    "range": [
+     600,
+     672
+    ],
+    "beat": 3,
+    "new_pose_frames": 24,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     672,
+     696
+    ],
+    "beat": 3,
+    "new_pose_frames": 8,
+    "changes_off_grid": [],
+    "pass": true
+   },
+   {
+    "range": [
+     696,
+     720
+    ],
+    "beat": "hold",
+    "new_pose_frames": 1,
+    "max_change_in_hold": 0.0,
+    "pass": true
+   }
+  ],
+  "pixel_frame_diff_static_cuts": {
+   "C06": {
+    "frames_with_pixel_change": [],
+    "off_grid": [],
+    "pass": true
+   },
+   "C07": {
+    "frames_with_pixel_change": [
+     243,
+     246,
+     249,
+     252,
+     255,
+     258
+    ],
+    "off_grid": [],
+    "pass": true
+   }
+  },
+  "hair_note": "hair tips run on 1s by design (v3 C01)",
+  "pass": true
+ },
+ "contact": {
+  "stand_max_foot_height_m": 0.0,
+  "stand_max_slide_m": 0.0079,
+  "walk_planted_foot_max_height_m": 0.0,
+  "landing_f442_foot_height_m": 0.0,
+  "hits": [
+   {
+    "frame": 300,
+    "intersects": [
+     "enemy_chest",
+     "enemy_head",
+     "enemy_plate_r"
+    ],
+    "min_dist_m": 0.0,
+    "pass": true
+   },
+   {
+    "frame": 312,
+    "intersects": [
+     "enemy_chest",
+     "enemy_l_forearm",
+     "enemy_l_upperarm",
+     "enemy_plate_l"
+    ],
+    "min_dist_m": 0.0,
+    "pass": true
+   },
+   {
+    "frame": 324,
+    "intersects": [
+     "enemy_chest"
+    ],
+    "min_dist_m": 0.0,
+    "pass": true
+   },
+   {
+    "frame": 336,
+    "intersects": [
+     "enemy_chest",
+     "enemy_head",
+     "enemy_r_upperarm"
+    ],
+    "min_dist_m": 0.0,
+    "pass": true
+   },
+   {
+    "frame": 420,
+    "intersects": [
+     "enemy_chest",
+     "enemy_plate_r"
+    ],
+    "min_dist_m": 0.0,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "coverage": {
+  "cuts": {
+   "C01": {
+    "min_pct": 17.4,
+    "mean_pct": 19.2,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 4338,
+    "exempt": false,
+    "pass": true
+   },
+   "C02": {
+    "min_pct": 67.7,
+    "mean_pct": 67.8,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 350928,
+    "exempt": false,
+    "pass": true
+   },
+   "C04": {
+    "min_pct": 20.6,
+    "mean_pct": 21.2,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 58041,
+    "exempt": false,
+    "pass": true
+   },
+   "C05": {
+    "min_pct": 2.1,
+    "mean_pct": 3.0,
+    "frames_below_10pct": [
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144,
+     145,
+     146,
+     147,
+     148,
+     149,
+     150,
+     151,
+     152,
+     153,
+     154,
+     155,
+     156,
+     157,
+     158,
+     159,
+     160,
+     161,
+     162,
+     163,
+     164,
+     165,
+     166,
+     167,
+     168,
+     169,
+     170,
+     171,
+     172,
+     173,
+     174,
+     175,
+     176,
+     177,
+     178,
+     179,
+     180,
+     181,
+     182,
+     183,
+     184,
+     185,
+     186,
+     187,
+     188,
+     189,
+     190,
+     191
+    ],
+    "hero_min_px_at_960x540": 4041,
+    "exempt": true,
+    "pass": true
+   },
+   "C06": {
+    "min_pct": 12.3,
+    "mean_pct": 12.3,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 54972,
+    "exempt": false,
+    "pass": true
+   },
+   "C07": {
+    "min_pct": 57.6,
+    "mean_pct": 68.1,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 245781,
+    "exempt": true,
+    "pass": true
+   },
+   "C08": {
+    "min_pct": 15.9,
+    "mean_pct": 27.6,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 37746,
+    "exempt": false,
+    "pass": true
+   },
+   "C09": {
+    "min_pct": 17.6,
+    "mean_pct": 21.7,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 5724,
+    "exempt": false,
+    "pass": true
+   },
+   "C10": {
+    "min_pct": 10.2,
+    "mean_pct": 20.3,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 12852,
+    "exempt": false,
+    "pass": true
+   },
+   "C11": {
+    "min_pct": 10.6,
+    "mean_pct": 17.5,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 15912,
+    "exempt": false,
+    "pass": true
+   },
+   "C12": {
+    "min_pct": 19.9,
+    "mean_pct": 20.8,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 47178,
+    "exempt": false,
+    "pass": true
+   },
+   "C14": {
+    "min_pct": 21.4,
+    "mean_pct": 22.8,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 40545,
+    "exempt": false,
+    "pass": true
+   },
+   "C15": {
+    "min_pct": 12.0,
+    "mean_pct": 20.4,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 43272,
+    "exempt": false,
+    "pass": true
+   },
+   "C16": {
+    "min_pct": 46.5,
+    "mean_pct": 46.7,
+    "frames_below_10pct": [],
+    "hero_min_px_at_960x540": 240921,
+    "exempt": false,
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "clean": {
+  "max_material_saturation": 0.0,
+  "materials": 31,
+  "impact_frames_equal_f420": true,
+  "card_frames_black": true,
+  "note": "clean frames come straight from the renders (no overlay layer exists in that path); time-stop frames desaturated to 15%",
+  "pass_": true
+ },
+ "heights": {
+  "hero_m": 1.5978,
+  "enemy_m": 2.3967,
+  "pass": true
+ },
+ "lights": {
+  "rotation_max_deviation": {
+   "Sun": 0.0,
+   "DomainLight": 0.0
+  },
+  "plaza_frames_domain_light_energy_max": 0.0,
+  "domain_frames_sun_energy_max": 0.0,
+  "pass": true
+ },
+ "time_stop": {
+  "objects": 315,
+  "unexpected_changes": [],
+  "n_unexpected": 0,
+  "allowed_changes": {
+   "collapse_348_384": 5400,
+   "cut_420": 54,
+   "parting_266_271": 17,
+   "spawn": 11
+  },
+  "pass": true
+ },
+ "halo_spin": {
+  "min_omega_before_228_rad": 0.004499869419206215,
+  "max_omega_228_587_rad": 0.0,
+  "omega_223": 0.034999823101675265,
+  "omega_224_after_first_clap": 0.01749991332867662,
+  "pass": true
+ },
+ "space": {
+  "min_camera_distance_192_587_m": 313.42,
+  "return_error_from_599_m": 0.0,
+  "pass": true
+ },
+ "dimension": {
+  "objects": 22,
+  "max_thickness_ratio_at_384": 0.045,
+  "pass": true
+ },
+ "cut": {
+  "pairs_x_frames": 45,
+  "min_sep_m": 0.1,
+  "max_sep_m": 0.1,
+  "pass": true
+ },
+ "v3_1_velocity": {
+  "birds": {
+   "min_speed_1_108_m_per_f": 0.0782621598719511,
+   "max_change_109_587": 0.0,
+   "min_speed_590_599": 0.07972449394076583,
+   "pass": true
+  },
+  "dust": {
+   "min_speed_1_108_m_per_f": 0.004284251305738689,
+   "max_change_109_587": 0.0,
+   "min_speed_590_599": 0.00482816499038264,
+   "pass": true
+  },
+  "embers": {
+   "min_speed_1_108_m_per_f": 0.005385710691608824,
+   "max_change_109_587": 0.0,
+   "min_speed_590_599": 0.0071552215173717685,
+   "pass": true
+  },
+  "pass_": true
+ },
+ "v3_2_mote_arc": {
+  "mote_start_dist_to_blade_tip_m": 0.0,
+  "mote_z_monotonic_nonincreasing": true,
+  "mote_xy_drift_m": 0.0,
+  "landing_z_m": 0.009,
+  "arc_deg_frames_80_109": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   90,
+   90,
+   90,
+   180,
+   180,
+   180,
+   270,
+   270,
+   270,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360,
+   360
+  ],
+  "arc_monotonic": true,
+  "arc_reaches_360": true,
+  "pass": true
+ },
+ "v3_3_mirror": {
+  "min_vertex_speed_121_227_m": 0.0022823000326752663,
+  "max_vertex_speed_228_260_m": 0.0,
+  "frozen_surface_still_identical_f300_f587": true,
+  "half_peak_to_peak_amplitude_m": 0.0307,
+  "pass": true
+ },
+ "v3_4_halo_emit_shatter": {
+  "emission_L_420_599": [
+   1.0
+  ],
+  "emission_R_420_599": [
+   0.0
+  ],
+  "right_shatter_frame": 588,
+  "left_shatter_frame": 595,
+  "pass": true
+ },
+ "v3_5_mote_identity": {
+  "object": "origin_mote",
+  "visible_f80": true,
+  "visible_f680": true,
+  "first_invisible_frame": 696,
+  "n_mote_like_objects": 1,
+  "pass": true
+ },
+ "v3_6_enemy_stages": {
+  "armor_split_frame": 590,
+  "support_loss_start": 600,
+  "ground_contact_frame": 630,
+  "dust_settled_frame": 672,
+  "pass": true
+ },
+ "v3_7_hitstop": {
+  "runs": [
+   {
+    "hit": 300,
+    "frames": 3,
+    "normal_speed_m_per_f": 0.0926,
+    "max_slow_ratio": 0.0116,
+    "min_slow_speed": 0.001070130114732719,
+    "pass": true
+   },
+   {
+    "hit": 312,
+    "frames": 3,
+    "normal_speed_m_per_f": 0.0817,
+    "max_slow_ratio": 0.0111,
+    "min_slow_speed": 0.0009022180157475917,
+    "pass": true
+   },
+   {
+    "hit": 324,
+    "frames": 3,
+    "normal_speed_m_per_f": 0.0864,
+    "max_slow_ratio": 0.0131,
+    "min_slow_speed": 0.0011264942780375752,
+    "pass": true
+   },
+   {
+    "hit": 336,
+    "frames": 3,
+    "normal_speed_m_per_f": 0.0913,
+    "max_slow_ratio": 0.0117,
+    "min_slow_speed": 0.0010595021427514358,
+    "pass": true
+   },
+   {
+    "hit": 420,
+    "frames": 4,
+    "normal_speed_m_per_f": 0.4357,
+    "max_slow_ratio": 0.0003,
+    "min_slow_speed": 0.00011626633649564245,
+    "pass": true
+   }
+  ],
+  "apex_hold_max_speed_m_per_f": 2.0863827418884188e-05,
+  "apex_hold_min_speed": 2.0707267840895232e-05,
+  "pass": true
+ },
+ "v3_8_shake": {
+  "max_shift_108_589": 0.0,
+  "shift_at_590": 0.012000000104308128,
+  "frames_with_shake": [
+   590,
+   591,
+   592,
+   593,
+   594,
+   "..."
+  ],
+  "pass": true
+ },
+ "v3_9_hip_lead": {
+  "slashes": [
+   {
+    "hit": 300,
+    "hip_peak_frame": 298,
+    "tip_peak_frame": 300,
+    "lead_frames": 2,
+    "pass": true
+   },
+   {
+    "hit": 312,
+    "hip_peak_frame": 310,
+    "tip_peak_frame": 312,
+    "lead_frames": 2,
+    "pass": true
+   },
+   {
+    "hit": 324,
+    "hip_peak_frame": 322,
+    "tip_peak_frame": 324,
+    "lead_frames": 2,
+    "pass": true
+   },
+   {
+    "hit": 336,
+    "hip_peak_frame": 334,
+    "tip_peak_frame": 336,
+    "lead_frames": 2,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "v3_10_overlap": {
+  "frames_hero_and_plaza_both_moving": [
+   588,
+   589,
+   590,
+   591,
+   592,
+   593,
+   594,
+   595,
+   596,
+   597,
+   598,
+   599
+  ],
+  "count": 12,
+  "pass": true
+ },
+ "v3_11_sound_sync": {
+  "cues": [
+   {
+    "sound_frame": 0,
+    "kind": "env",
+    "what": "guard break",
+    "measured_key_frame": 0,
+    "pass": true
+   },
+   {
+    "sound_frame": 14,
+    "kind": "env",
+    "what": "knee hits ground",
+    "measured_key_frame": 14,
+    "pass": true
+   },
+   {
+    "sound_frame": 30,
+    "kind": "env",
+    "what": "axe lands",
+    "measured_key_frame": 30,
+    "pass": true
+   },
+   {
+    "sound_frame": 84,
+    "kind": "soft",
+    "what": "mote lands",
+    "measured_key_frame": 84,
+    "pass": true
+   },
+   {
+    "sound_frame": 108,
+    "kind": "cut",
+    "what": "TIME STOP: all sound cut",
+    "measured_key_frame": 108,
+    "pass": true
+   },
+   {
+    "sound_frame": 224,
+    "kind": "hardwood",
+    "what": "hyoshigi 1",
+    "measured_key_frame": 224,
+    "pass": true
+   },
+   {
+    "sound_frame": 228,
+    "kind": "hardwood",
+    "what": "hyoshigi 2 = halo stops",
+    "measured_key_frame": 228,
+    "pass": true
+   },
+   {
+    "sound_frame": 240,
+    "kind": "sharp",
+    "what": "tak (thumb on tsuba)",
+    "measured_key_frame": 240,
+    "pass": true
+   },
+   {
+    "sound_frame": 300,
+    "kind": "dull",
+    "what": "hit 1",
+    "measured_key_frame": 300,
+    "pass": true
+   },
+   {
+    "sound_frame": 312,
+    "kind": "dull",
+    "what": "hit 2",
+    "measured_key_frame": 312,
+    "pass": true
+   },
+   {
+    "sound_frame": 324,
+    "kind": "dull",
+    "what": "hit 3",
+    "measured_key_frame": 324,
+    "pass": true
+   },
+   {
+    "sound_frame": 336,
+    "kind": "dull",
+    "what": "hit 4",
+    "measured_key_frame": 336,
+    "pass": true
+   },
+   {
+    "sound_frame": 420,
+    "kind": "dull",
+    "what": "cut",
+    "measured_key_frame": 420,
+    "pass": true
+   },
+   {
+    "sound_frame": 588,
+    "kind": "sharp",
+    "what": "kachin (tsuba/koiguchi) = time resumes",
+    "measured_key_frame": 588,
+    "pass": true
+   },
+   {
+    "sound_frame": 590,
+    "kind": "burst",
+    "what": "all delayed strikes + low boom",
+    "measured_key_frame": 590,
+    "pass": true
+   },
+   {
+    "sound_frame": 630,
+    "kind": "env",
+    "what": "enemy body hits ground",
+    "measured_key_frame": 630,
+    "pass": true
+   },
+   {
+    "sound_frame": 696,
+    "kind": "soft",
+    "what": "mote vanishes",
+    "measured_key_frame": 696,
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "v3_12_length_cuts": {
+  "pass": true
+ },
+ "G7_frames_578_602": {
+  "rows": [
+   {
+    "frame": 578,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 579,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 580,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 581,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 582,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 583,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 584,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 585,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 586,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 587,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 588,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 589,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 590,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 591,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 592,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 593,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 594,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 595,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 596,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 597,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 598,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 599,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 600,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 601,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   },
+   {
+    "frame": 602,
+    "hero_enemy_overlap": false,
+    "feet_below_ground_m": 0.0,
+    "blade_hits_body": [],
+    "character_jumps_over_25cm": [],
+    "pass": true
+   }
+  ],
+  "pass": true
+ },
+ "clip_blade_scabbard": {
+  "pairs": {},
+  "frames_checked": 684,
+  "note": "left hand / thumb excluded (grip the scabbard)",
+  "pass": true
+ },
+ "c15_scabbard": {
+  "scab_yaw_deg": -30.0,
+  "scab_pitch_deg": 10.0,
+  "length_m": 0.78,
+  "projected_len_frac_of_width_median": 0.126,
+  "projected_len_frac_of_width_max": 0.188,
+  "baseline_v3_median": 0.198,
+  "baseline_v3_max": 0.257,
+  "pass": true
+ },
+ "c07_silhouette": {
+  "min_thumb_free_px": 91,
+  "min_contact_px": 70,
+  "min_tsuba_edge_px": 107,
+  "thresholds": {
+   "thumb_free_px": 30,
+   "contact_px": 5,
+   "tsuba_edge_px": 30,
+   "resolution": [
+    960,
+    540
+   ]
+  },
+  "frames": 24,
+  "pass": true,
+  "tsuba_disc_mm": {
+   "diameter": 96,
+   "thickness": 12
+  }
+ },
+ "keyframe_layers": {
+  "keyframes": 56,
+  "files_expected": 168,
+  "missing": [],
+  "wrong_size": [],
+  "fx_not_rgba": [],
+  "c05_id_missing": [],
+  "afterimages_json": true,
+  "pass": true
+ },
+ "seedance_refs": {
+  "videos": {
+   "C01": 96,
+   "C04": 96,
+   "C05": 96,
+   "C08": 96,
+   "C09": 96,
+   "C10": 96,
+   "C11": 96,
+   "C14": 96,
+   "C15": 96,
+   "C05_bg_ref.mp4": 96,
+   "C05_idmask_ref.mp4": 96
+  },
+  "cuts": [
+   "C01",
+   "C04",
+   "C05",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C14",
+   "C15"
+  ],
+  "middle_ok": true,
+  "pass": true
+ },
+ "ik_residuals": {
+  "max_hero_arm_reach_shortfall_m": 0.109,
+  "frames_arm_short_over_5cm": [
+   270,
+   271,
+   306,
+   307,
+   318,
+   329,
+   330,
+   331,
+   332,
+   333,
+   334,
+   335
+  ],
+  "max_leg_shortfall_m": 0.011
+ }
+}

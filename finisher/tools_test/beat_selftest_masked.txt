@@ -1,0 +1,30 @@
+C01      0-35  expected     2  measured     2  OK  {'off_grid_changes': [], 'floor': 2.343, 'method': 'spikes', 'changed': 8}
+C02     36-59  expected     3  measured  hold  OK  {'off_grid_changes': [], 'floor': 0.396, 'method': 'spikes', 'changed': 0}
+C03     60-71  expected  card  measured  card  OK  {'off_grid_changes': []}
+C04    72-119  expected     3  measured     3  OK  {'off_grid_changes': [], 'floor': 2.444, 'method': 'spikes', 'changed': 5}
+C05   120-191  expected     3  measured     1  DIFF  {'off_grid_changes': [], 'floor': 6.337, 'method': 'contrast', 'contrast': 0.19}
+C06   192-239  expected     3  measured  hold  OK  {'off_grid_changes': [], 'floor': 1.096, 'method': 'spikes', 'changed': 0}
+C07   240-263  expected     3  measured     3  OK  {'off_grid_changes': [], 'floor': 0.014, 'method': 'spikes', 'changed': 6}
+C08   264-287  expected     1  measured     1  OK  {'off_grid_changes': [], 'floor': 3.492, 'method': 'contrast', 'contrast': 0.165}
+C09   288-300  expected     1  measured     1  OK  {'off_grid_changes': [], 'floor': 16.739, 'method': 'contrast', 'contrast': 0.069}
+C09   301-303  expected  slow  measured     1  DIFF  {'off_grid_changes': [], 'floor': 22.443, 'method': 'contrast', 'contrast': 0.0}
+C09   304-312  expected     1  measured     1  OK  {'off_grid_changes': [], 'floor': 31.479, 'method': 'contrast', 'contrast': 0.069}
+C09   313-315  expected  slow  measured     1  DIFF  {'off_grid_changes': [], 'floor': 29.082, 'method': 'contrast', 'contrast': 0.0}
+C09   316-324  expected     1  measured     1  OK  {'off_grid_changes': [], 'floor': 31.287, 'method': 'contrast', 'contrast': 0.144}
+C09   325-327  expected  slow  measured     1  DIFF  {'off_grid_changes': [], 'floor': 27.539, 'method': 'contrast', 'contrast': 0.0}
+C09   328-336  expected     1  measured     1  OK  {'off_grid_changes': [], 'floor': 37.021, 'method': 'contrast', 'contrast': 0.115}
+C09   337-339  expected  slow  measured     1  DIFF  {'off_grid_changes': [], 'floor': 20.885, 'method': 'contrast', 'contrast': 0.0}
+C09   340-347  expected     1  measured     1  OK  {'off_grid_changes': [], 'floor': 17.715, 'method': 'contrast', 'contrast': 0.076}
+C10   348-407  expected     2  measured     2  OK  {'off_grid_changes': [], 'floor': 9.731, 'method': 'contrast', 'contrast': 0.419}
+C11   408-416  expected  slow  measured     1  DIFF  {'off_grid_changes': [], 'floor': 2.06, 'method': 'spikes', 'changed': 3}
+C11   417-420  expected     1  measured     2  DIFF  {'off_grid_changes': [], 'floor': 16.171, 'method': 'contrast', 'contrast': 0.473}
+C11   421-424  expected  slow  measured  hold  OK  {'off_grid_changes': [], 'floor': 0.008, 'method': 'spikes', 'changed': 0}
+C11   425-479  expected     1  measured     1  OK  {'off_grid_changes': [], 'floor': 0.93, 'method': 'spikes', 'changed': 17}
+C12   480-527  expected  hold  measured  hold  OK  {'off_grid_changes': [], 'floor': 0.871, 'method': 'spikes', 'changed': 0}
+C13   528-551  expected  card  measured  card  OK  {'off_grid_changes': []}
+C14   552-583  expected     2  measured     2  OK  {'off_grid_changes': [], 'floor': 0.017, 'method': 'spikes', 'changed': 15}
+C14   584-599  expected     1  measured     1  OK  {'off_grid_changes': [], 'floor': 11.983, 'method': 'contrast', 'contrast': 0.148}
+C15   600-671  expected     3  measured     3  OK  {'off_grid_changes': [], 'floor': 4.722, 'method': 'contrast', 'contrast': 0.559}
+C16   672-695  expected     3  measured     3  OK  {'off_grid_changes': [], 'floor': 0.616, 'method': 'spikes', 'changed': 7}
+C16   696-719  expected  hold  measured  hold  OK  {'off_grid_changes': [], 'floor': 0.001, 'method': 'spikes', 'changed': 0}
+runs matching: 22/29   frames without off-grid change: 1.0 of 375 judged

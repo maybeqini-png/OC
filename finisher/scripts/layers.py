@@ -1,0 +1,153 @@
+"""Wrap-up items 2-3: layered keyframes for the repaint, afterimage list, Seedance reference videos.
+
+python layers.py keyframes [SPP]   ../keyframes_layers/{f:04d}_{cut}_{char|fx|bg}.png at 1920x1080 for every keyframe
+                                   (+ {f:04d}_C05_id.png ID masks for the C05 keyframes) and ../afterimages.json
+python layers.py seedance [SPP]    char-layer frames (960x540) for the 9 Seedance cuts -> ../seedance_refs/{cut}_ref.mp4
+                                   (96 frames = 4.0 s, cut in the middle, same-camera holds before/after),
+                                   C05 also gets a bg plate and an ID-mask reference; writes ../seedance_refs.csv
+python layers.py encode            only re-encode the reference videos from the rendered frames
+python layers.py manifest          only afterimages.json + seedance_refs.csv
+
+Layer definitions live in render.py (modes char / fx / bg).
+"""
+import os
+import sys
+import csv
+import json
+import subprocess
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import bpy  # noqa: F401  (PyPI bpy provides mathutils)
+import common as C
+import keyframes as K
+
+PY = sys.executable
+O = C.OUT
+KL = os.path.join(O, "keyframes_layers")
+SR = os.path.join(O, "seedance_refs")
+SEEDANCE_CUTS = ["C01", "C04", "C05", "C08", "C09", "C10", "C11", "C14", "C15"]
+REF_FRAMES = 96          # 4.0 s at 24 fps (Seedance minimum generation length)
+
+
+def run_render(mode, outdir, frames, w, h, spp, name):
+    env = dict(os.environ, NAME=name)
+    fl = ",".join(str(f) for f in frames)
+    subprocess.run([PY, os.path.join(HERE, "render.py"), mode, outdir, fl, str(w), str(h), str(spp)], check=True, env=env)
+
+
+def cut_row(cid):
+    return [c for c in C.CUTS if c[0] == cid][0]
+
+
+def beat_summary(a, b):
+    """'start-end:beat' runs from the exposure sheet beats that intersect [a, b)."""
+    out = []
+    for s0, s1, bt in C.BEATS:
+        lo, hi = max(a, s0), min(b, s1)
+        if lo < hi:
+            out.append(f"{lo}-{hi - 1}:{bt}")
+    return " ".join(out)
+
+
+def ref_table():
+    rows = []
+    for cid in SEEDANCE_CUTS:
+        c = cut_row(cid)
+        cin, cout = c[1], c[2]
+        n = cout - cin
+        pre = (REF_FRAMES - n) // 2
+        post = REF_FRAMES - n - pre
+        rows.append(dict(cut=cid, ref_in=cin - pre, ref_out=cout + post, cut_in=cin, cut_out=cout, cut_frames=n,
+                         pre_hold=pre, post_hold=post, ref_frames=REF_FRAMES, seconds=REF_FRAMES / C.FPS,
+                         cut_starts_at_ref_frame=pre, segment=c[3], beats=beat_summary(cin, cout),
+                         padding="same camera; first/last cut frame held (no new animation)",
+                         file=f"seedance_refs/{cid}_ref.mp4"))
+    return rows
+
+
+def afterimages():
+    """Afterimages (grey, 33 % alpha) left in the air; mirrors build.py GHOSTS."""
+    import anim
+    kf = K.keyframes()
+    out = []
+    for k, (h, _, _) in enumerate(anim.SLASH_SLOTS):
+        out.append(dict(name=f"fx_ghost{k}", kind="slash", hit_frame=h, pose_copied_from_frame=h, appears_frame=h + 4,
+                        last_visible_frame=593, split_by_cut_at=C.CUT_F,
+                        split_halves=[f"fx_ghost{k}_L", f"fx_ghost{k}_R"], opacity=0.33))
+    for k, f0 in enumerate((267, 269, 271)):
+        out.append(dict(name=f"fx_dashghost{k}", kind="dash (C08 optional item)", hit_frame=None, pose_copied_from_frame=f0,
+                        appears_frame=f0 + 1, last_visible_frame=593, split_by_cut_at=None, split_halves=[], opacity=0.33))
+    for g in out:
+        g["visible_in_keyframes"] = [f for f in sorted(kf) if g["appears_frame"] <= f <= g["last_visible_frame"]]
+    note = ("Afterimages are NOT in the char or fx layers. Composite them by copying the hero from the char layer of "
+            "pose_copied_from_frame (same camera only inside the same cut) at 33 % over the plate; from the cut frame "
+            "(420) the slash afterimages are split into _L/_R halves like the enemy.")
+    return dict(note=note, afterimages=out)
+
+
+def write_manifests():
+    json.dump(afterimages(), open(os.path.join(O, "afterimages.json"), "w"), indent=1)
+    rows = ref_table()
+    with open(os.path.join(O, "seedance_refs.csv"), "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    print("manifests written")
+
+
+def encode(seq_dir, pattern, first, n, pre, post, out):
+    # take exactly the n cut frames, then clone the first / last frame for the same-camera holds
+    vf = f"trim=end_frame={n},setpts=PTS-STARTPTS,tpad=start={pre}:stop={post}:start_mode=clone:stop_mode=clone"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(C.FPS), "-start_number", str(first),
+                    "-i", os.path.join(seq_dir, pattern), "-vf", vf, "-frames:v", str(n + pre + post), "-r", str(C.FPS),
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", out], check=True)
+
+
+def keyframe_layers(spp):
+    kf = sorted(K.keyframes())
+    os.makedirs(KL, exist_ok=True)
+    for mode in ("char", "fx", "bg"):
+        run_render(mode, KL, kf, 1920, 1080, spp, "{f:04d}_{cut}_{mode}.png")
+    c05 = [f for f in kf if C.cut_of(f)[0] == "C05"]
+    run_render("id", KL, c05, 1920, 1080, 1, "{f:04d}_{cut}_{mode}.png")
+    write_manifests()
+
+
+def encode_refs():
+    seq = os.path.join(O, "frames", "seedance_char")
+    rows = ref_table()
+    for r in rows:
+        encode(seq, "char_%04d.png", r["cut_in"], r["cut_frames"], r["pre_hold"], r["post_hold"],
+               os.path.join(SR, f"{r['cut']}_ref.mp4"))
+    r = [x for x in rows if x["cut"] == "C05"][0]
+    encode(os.path.join(O, "frames", "seedance_c05_bg"), "bg_%04d.png", r["cut_in"], r["cut_frames"], r["pre_hold"], r["post_hold"],
+           os.path.join(SR, "C05_bg_ref.mp4"))
+    encode(os.path.join(O, "frames", "seedance_c05_id"), "id_%04d.png", r["cut_in"], r["cut_frames"], r["pre_hold"], r["post_hold"],
+           os.path.join(SR, "C05_idmask_ref.mp4"))
+
+
+def seedance(spp):
+    os.makedirs(SR, exist_ok=True)
+    seq = os.path.join(O, "frames", "seedance_char")
+    rows = ref_table()
+    frames = sorted({f for r in rows for f in range(r["cut_in"], r["cut_out"])})
+    run_render("char", seq, frames, 960, 540, spp, "char_{f:04d}.png")
+    c05 = cut_row("C05")
+    run_render("bg", os.path.join(O, "frames", "seedance_c05_bg"), range(c05[1], c05[2]), 960, 540, spp, "bg_{f:04d}.png")
+    run_render("id", os.path.join(O, "frames", "seedance_c05_id"), range(c05[1], c05[2]), 960, 540, 1, "id_{f:04d}.png")
+    encode_refs()
+    write_manifests()
+
+
+if __name__ == "__main__":
+    what = sys.argv[1]
+    spp = int(sys.argv[2]) if len(sys.argv) > 2 else 12
+    if what == "keyframes":
+        keyframe_layers(spp)
+    elif what == "seedance":
+        seedance(spp)
+    elif what == "encode":
+        encode_refs()
+    else:
+        write_manifests()

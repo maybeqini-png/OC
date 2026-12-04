@@ -1,0 +1,33 @@
+cut,kind,frame,role,content,input
+C01,seedance,0,Seedance 首/尾关键帧,巨人防守被破、身体前倾的瞬间,keyframes_layers/0000_C01_char.png
+C01,seedance,35,Seedance 首/尾关键帧,巨人单膝跪地、巨斧落在地上；她在深处站立,keyframes_layers/0035_C01_char.png
+C02,swap,36,换画原画,眼睛平视前方，嘴闭着,keyframes_layers/0036_C02_char.png
+C02,swap,48,换画原画,嘴唇刚张开、吸气，发梢被风轻轻抬起,keyframes_layers/0048_C02_char.png
+C02,swap,59,换画原画,头歪到 17°，嘴唇微张,keyframes_layers/0059_C02_char.png
+C04,seedance,72,Seedance 首/尾关键帧,持刀垂下，看着刀尖,keyframes_layers/0072_C04_char.png
+C04,seedance,119,Seedance 首/尾关键帧,结印姿势，刀竖在身前，时间已停止,keyframes_layers/0119_C04_char.png
+C05,seedance-bg,120,Seedance 背景板首/尾帧,背景板：广场刚开始剥离（无人物）,keyframes_layers/0120_C05_bg.png
+C05,seedance-bg,191,Seedance 背景板首/尾帧,背景板：领域全貌，镜面地面和地平线（无人物）,keyframes_layers/0191_C05_bg.png
+C05,seedance-bg,160,合成用小人物原画,小人物原画（合成用）：收刀中段，剪影清楚,keyframes_layers/0160_C05_char.png
+C05,seedance-bg,191,合成用小人物原画,小人物原画（合成用）：刀已入鞘，站定,keyframes_layers/0191_C05_char.png
+C06,swap,192,换画原画,持鞘静立，发梢在动,keyframes_layers/0192_C06_char.png
+C06,swap,228,换画原画,光环骤停同帧：发梢落定，姿势不变,keyframes_layers/0228_C06_char.png
+C07,swap,240,换画原画,拇指压在刀镡上（“嗒”），右手还在画外上方,keyframes_layers/0240_C07_char.png
+C07,swap,249,换画原画,刀镡被推出、露出刀根，拇指伸直,keyframes_layers/0249_C07_char.png
+C07,swap,258,换画原画,右手握住刀柄,keyframes_layers/0258_C07_char.png
+C08,seedance,264,Seedance 首/尾关键帧,蓄力压低的起跑姿势,keyframes_layers/0264_C08_char.png
+C08,seedance,287,Seedance 首/尾关键帧,到达第一刀的准备位,keyframes_layers/0287_C08_char.png
+C09,seedance,288,Seedance 首/尾关键帧,第一刀前的准备姿势,keyframes_layers/0288_C09_char.png
+C09,seedance,347,Seedance 首/尾关键帧,第四刀砍完后的随势姿势,keyframes_layers/0347_C09_char.png
+C10,seedance,348,Seedance 首/尾关键帧,下蹲蓄力，敌人还是立体的,keyframes_layers/0348_C10_char.png
+C10,seedance,407,Seedance 首/尾关键帧,她跃到高处，下方敌人已是纸片,keyframes_layers/0407_C10_char.png
+C11,seedance,408,Seedance 首/尾关键帧,最高点举刀,keyframes_layers/0408_C11_char.png
+C11,seedance,479,Seedance 首/尾关键帧,落地后起身，背对切开的敌人,keyframes_layers/0479_C11_char.png
+C12,single,480,止め絵原画,残心姿势的止め絵,keyframes_layers/0480_C12_char.png
+C14,seedance,552,Seedance 首/尾关键帧,残心收势，开始纳刀,keyframes_layers/0552_C14_char.png
+C14,seedance,599,Seedance 首/尾关键帧,刀已入鞘，广场回来、敌人裂开,keyframes_layers/0599_C14_char.png
+C15,seedance,600,Seedance 首/尾关键帧,她开始迈步，敌人跪姿开始失去支撑,keyframes_layers/0600_C15_char.png
+C15,seedance,671,Seedance 首/尾关键帧,她走远，敌人倒在地上、尘土落定,keyframes_layers/0671_C15_char.png
+C16,swap,672,换画原画,脸部特写，嘴微张,keyframes_layers/0672_C16_char.png
+C16,swap,684,换画原画,眼睛正在闭上,keyframes_layers/0684_C16_char.png
+C16,swap,696,换画原画,眼睛闭上、嘴闭上（“吽”），之后停格,keyframes_layers/0696_C16_char.png
