@@ -32,7 +32,7 @@ B12_cracks,,,B12,axe_slab_contact+4,rock-crack1,0.0,onset,2.0,-10,0,12,,impact s
 B13_cord1,,,B13,cord_pull_1,rustling-of-clothes3,0.15,onset,1.0,-20,0,4,,voice/breath left empty
 B13_cord2,,,B13,cord_pull_2,rustling-of-clothes1,0.1,onset,0.6,-22,0,4,,
 B13_cord3,,,B13,cord_tie,rustling-of-clothes3,1.5,onset,0.8,-20,0,4,,
-B14_heart,966,,B14,eyes_fully_open,Heartbeat_after_breathholds,60.0,onset,0.8,-8,0,6,lpf:250,one deep beat
+B14_heart,966,,B14,eyes_fully_open,Heartbeat_after_breathholds,60.0,onset,0.55,-8,0,3,lpf:250,one deep beat; must be silent again by 984 (B15)
 B16_clang,,,B16,kojiri_haft_contact,iron-plate1,0.0,onset,0.84,-3,0,0,,first big metal sound
 B16_clang_layer,,,B16,kojiri_haft_contact,metal1,0.0,onset,0.69,-8,0,0,,
 B16_wind_back,1032,1188,B16-C04,,plants-swaying1,10.0,start,,-30,24,0,,field breaking; wind returns
