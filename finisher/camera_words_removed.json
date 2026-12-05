@@ -1,0 +1,31 @@
+{
+ "rule": "brief v1 2 (擎苍与爱 / ZeteroGeneouZ / 云途归痕): with a grey-model reference the prompt carries content, style and mood only",
+ "scope": "prompt text of prompts/*.md (### sections + repaint rules); the board stays in the file header for people",
+ "before_total": 801,
+ "before_files": 36,
+ "before_by_word": {
+  "镜头": 281,
+  "机位": 201,
+  "mm": 92,
+  "构图": 87,
+  "中景": 22,
+  "大全景": 16,
+  "仰拍": 15,
+  "特写": 14,
+  "跟拍": 9,
+  "环绕": 9,
+  "后拉": 8,
+  "近景": 6,
+  "中近景": 6,
+  "慢推": 6,
+  "大特写": 6,
+  "极特写": 5,
+  "远景": 5,
+  "全景": 4,
+  "俯拍": 3,
+  "甩镜": 3,
+  "仰视": 2,
+  "推镜": 1
+ },
+ "after_total": 0
+}

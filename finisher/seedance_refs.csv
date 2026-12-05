@@ -1,10 +1,28 @@
-cut,ref_in,ref_out,cut_in,cut_out,cut_frames,pre_hold,post_hold,ref_frames,seconds,cut_starts_at_ref_frame,segment,beats,padding,file
-C01,-30,66,0,36,36,30,30,96,4.0,30,1,0-35:2,same camera; first/last cut frame held (no new animation),seedance_refs/C01_ref.mp4
-C04,48,144,72,120,48,24,24,96,4.0,24,1,72-119:3,same camera; first/last cut frame held (no new animation),seedance_refs/C04_ref.mp4
-C05,108,204,120,192,72,12,12,96,4.0,12,1,120-191:3,same camera; first/last cut frame held (no new animation),seedance_refs/C05_ref.mp4
-C08,228,324,264,288,24,36,36,96,4.0,36,2,264-287:1,same camera; first/last cut frame held (no new animation),seedance_refs/C08_ref.mp4
-C09,270,366,288,348,60,18,18,96,4.0,18,2,288-300:1 301-303:slow 304-312:1 313-315:slow 316-324:1 325-327:slow 328-336:1 337-339:slow 340-347:1,same camera; first/last cut frame held (no new animation),seedance_refs/C09_ref.mp4
-C10,330,426,348,408,60,18,18,96,4.0,18,2,348-407:2,same camera; first/last cut frame held (no new animation),seedance_refs/C10_ref.mp4
-C11,396,492,408,480,72,12,12,96,4.0,12,2,408-416:slow 417-420:1 421-424:slow 425-479:1,same camera; first/last cut frame held (no new animation),seedance_refs/C11_ref.mp4
-C14,528,624,552,600,48,24,24,96,4.0,24,3,552-583:2 584-599:1,same camera; first/last cut frame held (no new animation),seedance_refs/C14_ref.mp4
-C15,588,684,600,672,72,12,12,96,4.0,12,3,600-671:3,same camera; first/last cut frame held (no new animation),seedance_refs/C15_ref.mp4
+cut,parent_cut,layer,action,ref_in,ref_out,cut_in,cut_out,cut_frames,pre_hold,post_hold,ref_frames,seconds,cut_starts_at_ref_frame,segment,beats,padding,file
+A03,A03,char,她走上参道,90,186,108,168,60,18,18,96,4.0,18,1,108-167:2,same camera; first/last segment frame held (no new animation),seedance_refs/A03_ref.mp4
+A06,A06,char,MUTE 慢慢站起来,216,312,228,300,72,12,12,96,4.0,12,1,228-299:3,same camera; first/last segment frame held (no new animation),seedance_refs/A06_ref.mp4
+B01,B01,char,MUTE 横扫一斧，她后仰半步让过（一次交手：动作＋反应）,330,426,360,396,36,30,30,96,4.0,30,2,360-395:1,same camera; first/last segment frame held (no new animation),seedance_refs/B01_ref.mp4
+B03a,B03,char,她用带鞘的刀敲它的手腕,403,499,444,457,13,41,42,96,4.0,41,2,444-456:1,same camera; first/last segment frame held (no new animation),seedance_refs/B03a_ref.mp4
+B03b,B03,char,她用带鞘的刀敲它的膝盖,426,522,456,492,36,30,30,96,4.0,30,2,456-467:1 468-491:2,same camera; first/last segment frame held (no new animation),seedance_refs/B03b_ref.mp4
+B04a,B04,char,她踩着斧柄跑上去，用鞘尾点在头盔上,454,550,492,511,19,38,39,96,4.0,38,2,492-509:1 510-510:hold,same camera; first/last segment frame held (no new animation),seedance_refs/B04a_ref.mp4
+B04b,B04,char,她从头盔上翻到它身后落地,477,573,510,540,30,33,33,96,4.0,33,2,510-513:hold 514-539:1,same camera; first/last segment frame held (no new animation),seedance_refs/B04b_ref.mp4
+B08,B08,char,她被打飞，撞上柱子滑落（一个被动的连续动作）,600,696,624,672,48,24,24,96,4.0,24,2,624-647:1 648-671:3,same camera; first/last segment frame held (no new animation),seedance_refs/B08_ref.mp4
+B13a,B13,char,她解下刀绳，叼住一头,829,925,852,901,49,23,24,96,4.0,23,2,852-899:3 900-900:hold,same camera; first/last segment frame held (no new animation),seedance_refs/B13a_ref.mp4
+B13b,B13,char,她把绳子系成襷，袖子束到肘上,876,972,900,948,48,24,24,96,4.0,24,2,900-911:hold 912-947:3,same camera; first/last segment frame held (no new animation),seedance_refs/B13b_ref.mp4
+B16,B16,char,她迎上一步，用鞘尾把挥来的斧头弹开（一次交手：动作＋反应）,984,1080,1008,1056,48,24,24,96,4.0,24,2,1008-1031:2 1032-1038:1 1039-1041:slow 1042-1055:1,same camera; first/last segment frame held (no new animation),seedance_refs/B16_ref.mp4
+C01,C01,char,MUTE 失衡，单膝砸地（斧头落进石板是道具的下落，不是第二个动作）,1050,1146,1080,1116,36,30,30,96,4.0,30,3,1080-1115:2,same camera; first/last segment frame held (no new animation),seedance_refs/C01_ref.mp4
+C04,C04,char,她用鞘尾一笔画円相（光点由 fx 层合成，不生成）,1128,1224,1152,1200,48,24,24,96,4.0,24,3,1152-1175:3 1176-1187:1 1188-1199:3,same camera; first/last segment frame held (no new animation),seedance_refs/C04_ref.mp4
+C05,C05,bg,内陣在空场上铺开（只生成背景板，人物由 char 层合成）,1188,1284,1200,1272,72,12,12,96,4.0,12,3,1200-1271:3,same camera; first/last segment frame held (no new animation),seedance_refs/C05_ref.mp4
+C08,C08,char,她压低身子冲刺到第一刀的位置,1308,1404,1344,1368,24,36,36,96,4.0,36,3,1344-1367:1,same camera; first/last segment frame held (no new animation),seedance_refs/C08_ref.mp4
+C09a,C09,char,第一刀,1327,1423,1368,1381,13,41,42,96,4.0,41,3,1368-1380:1,same camera; first/last segment frame held (no new animation),seedance_refs/C09a_ref.mp4
+C09b,C09,char,第二刀,1339,1435,1380,1393,13,41,42,96,4.0,41,3,1380-1380:1 1381-1383:slow 1384-1392:1,same camera; first/last segment frame held (no new animation),seedance_refs/C09b_ref.mp4
+C09c,C09,char,第三刀,1351,1447,1392,1405,13,41,42,96,4.0,41,3,1392-1392:1 1393-1395:slow 1396-1404:1,same camera; first/last segment frame held (no new animation),seedance_refs/C09c_ref.mp4
+C09d,C09,char,第四刀,1368,1464,1404,1428,24,36,36,96,4.0,36,3,1404-1404:1 1405-1407:slow 1408-1416:1 1417-1419:slow 1420-1427:1,same camera; first/last segment frame held (no new animation),seedance_refs/C09d_ref.mp4
+C10h,C10,hero,她下蹲蓄力，高高跃起,1410,1506,1428,1488,60,18,18,96,4.0,18,3,1428-1487:2,same camera; first/last segment frame held (no new animation),seedance_refs/C10h_ref.mp4
+C10e,C10,enemy,凝固的敌人被压扁进大絵馬,1410,1506,1428,1488,60,18,18,96,4.0,18,3,1428-1487:2,same camera; first/last segment frame held (no new animation),seedance_refs/C10e_ref.mp4
+C11a,C11,char,她从最高点下劈一刀,1447,1543,1488,1501,13,41,42,96,4.0,41,3,1488-1496:slow 1497-1500:1,same camera; first/last segment frame held (no new animation),seedance_refs/C11a_ref.mp4
+C11b,C11,char,她落地、站起,1482,1578,1500,1560,60,18,18,96,4.0,18,3,1500-1500:1 1501-1504:slow 1505-1559:1,same camera; first/last segment frame held (no new animation),seedance_refs/C11b_ref.mp4
+C14a,C14,char,一个小小的血振り,1588,1684,1632,1639,7,44,45,96,4.0,44,3,1632-1638:2,same camera; first/last segment frame held (no new animation),seedance_refs/C14a_ref.mp4
+C14b,C14,char,纳刀,1611,1707,1638,1680,42,27,27,96,4.0,27,3,1638-1663:2 1664-1679:1,same camera; first/last segment frame held (no new animation),seedance_refs/C14b_ref.mp4
+C15h,C15,hero,她走开，不回头,1668,1764,1680,1752,72,12,12,96,4.0,12,3,1680-1751:3,same camera; first/last segment frame held (no new animation),seedance_refs/C15h_ref.mp4
+C15e,C15,enemy,巨人分四段倒下,1668,1764,1680,1752,72,12,12,96,4.0,12,3,1680-1751:3,same camera; first/last segment frame held (no new animation),seedance_refs/C15e_ref.mp4

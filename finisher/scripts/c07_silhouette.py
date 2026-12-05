@@ -1,4 +1,4 @@
-"""Wrap-up item 4 (C07): does 'the left thumb pushes the tsuba' read in silhouette over 240-263?
+"""Wrap-up item 4 (C07): does 'the left thumb pushes the tsuba' read in silhouette over 1320-1343 (finisher 240-263)?
 
 Renders an ID pass of C07 where the left thumb and the tsuba get their own colours, then measures per frame:
   thumb_px        thumb pixels visible
@@ -18,11 +18,12 @@ import bpy
 import numpy as np
 from PIL import Image, ImageDraw
 import common as C
+import timeline as T
 import render as R
 
 W = int(sys.argv[1]) if len(sys.argv) > 2 else 960
 H = int(sys.argv[2]) if len(sys.argv) > 2 else 540
-FR = list(range(240, 264))
+FR = list(range(240 + T.OFF, 264 + T.OFF))          # v4: global frames 1320-1343
 TMP = os.path.join(C.OUT, "frames", "c07_sil")
 MIN_FREE, MIN_CONTACT, MIN_TSUBA = 30, 5, 30     # pixels at 960x540
 
@@ -76,7 +77,7 @@ def main():
     for i, (f, im) in enumerate(tiles):
         x, y = (i % 4) * tw, (i // 4) * (th + 16)
         sheet.paste(im.resize((tw, th)), (x, y))
-        d.text((x + 4, y + th + 2), f"C07 f{f}  (body+thumb black, sword+tsuba grey)", fill=(0, 0, 0))
+        d.text((x + 4, y + th + 2), f"C07 g{f}  (body+thumb black, sword+tsuba grey)", fill=(0, 0, 0))
     sheet.save(os.path.join(C.OUT, "c07_silhouette_strip.png"))
     out = dict(frames=rows, thresholds=dict(thumb_free_px=MIN_FREE, contact_px=MIN_CONTACT, tsuba_edge_px=MIN_TSUBA,
                                             resolution=[W, H]),

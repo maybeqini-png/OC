@@ -1,7 +1,9 @@
-"""Measure the Step A acceptance criteria (brief section 7 + v2 + v3) from the saved .blend and the renders.
+"""Measure the Step A acceptance criteria (v1 section 7 + v2 + v3 + v4 + v4.1) from the saved .blend and the renders.
 
-python checks.py      -> ../checks.json, ../checks.md
+python checks.py      -> ../checks.json (then checks_md.py -> ../checks.md)
 All transform numbers are read back from Blender (frame_set + matrix_world), not from the authoring code.
+v4: the film is 1800 global frames; the v3 finisher checks below run on act 3 (global 1080-1799) and keep their
+local frame numbers (local f = global f - 1080) so they stay comparable with v3. v4 / v4.1 items use global frames.
 """
 import os
 import sys
@@ -18,8 +20,11 @@ from mathutils.bvhtree import BVHTree
 from PIL import Image
 
 import common as C
+import timeline as T
 import rig
 import anim
+import contacts12
+import checks41
 
 O = C.OUT
 R = {}          # results
@@ -45,7 +50,7 @@ for ob in objs:
 
 anim.set_local_verts(LV)
 anim.init_refs()
-HAIR = {"hero_tail1", "hero_tail2", "hero_tail3", "hero_lock_l", "hero_lock_r"}
+HAIR = {n for n in LV if n.startswith(("hero_tail", "hero_hair", "hero_ahoge"))}      # v4 names (secondary motion)
 HERO_BODY = sorted(n for n in LV if (n.startswith("hero_") or n.startswith("sword_")) and n not in HAIR)
 ENEMY = sorted(n for n in LV if n.startswith("enemy_"))
 WORLD = sorted(n for n in LV if n.startswith("enemy_") or n.startswith("fx_p") or n.startswith("fx_bird")
@@ -67,7 +72,7 @@ MIRROR_Z = []
 mirror_idx = None
 dg = bpy.context.evaluated_depsgraph_get()
 for f in range(C.NFRAMES):
-    sc.frame_set(f)
+    sc.frame_set(f + T.OFF)                 # v4: act 3 = global 1080..1799, indexed by the finisher's local frame
     for n in TRACK:
         M[n][f] = np.array(objs[n].matrix_world)
     CAM[f] = np.array(sc.camera.matrix_world)
@@ -112,41 +117,73 @@ def video_frames(p):
 
 
 cut_ok = [(c[0], c[1], c[2]) for c in C.CUTS] == SPEC_CUTS
-vids = {v: video_frames(os.path.join(O, v)) for v in ("previs_clean_30s.mp4", "previs_review_30s.mp4", "clean_seg01.mp4",
-                                                       "clean_seg02.mp4", "clean_seg03.mp4")}
-R["length"] = {"frames_in_sheet": C.NFRAMES, "cut_table_equals_v2": cut_ok, "video_frame_counts": vids,
-               "pass": cut_ok and vids.get("previs_clean_30s.mp4") == 720 and all(vids.get(f"clean_seg0{i}.mp4") == 240 for i in (1, 2, 3))}
+V4_SPEC = [("A01", 0, 72), ("A02", 72, 108), ("A03", 108, 168), ("A04", 168, 204), ("A05", 204, 228), ("A06", 228, 300),
+           ("A07", 300, 360), ("B01", 360, 396), ("B02", 396, 444), ("B03", 444, 492), ("B04", 492, 540), ("B05", 540, 576),
+           ("B06", 576, 600), ("B07", 600, 624), ("B08", 624, 672), ("B09", 672, 720), ("B10", 720, 792), ("B11", 792, 816),
+           ("B12", 816, 852), ("B13", 852, 948), ("B14", 948, 984), ("B15", 984, 1008), ("B16", 1008, 1056), ("B17", 1056, 1080)] + \
+          [(c, a + 1080, b + 1080) for c, a, b in SPEC_CUTS]
+g_cuts = [(c[0], c[1], c[2]) for c in T.CUTS]
+contig = all(g_cuts[i][2] == g_cuts[i + 1][1] for i in range(len(g_cuts) - 1)) and g_cuts[0][1] == 0 and g_cuts[-1][2] == 1800
+vids = {v: video_frames(os.path.join(O, v)) for v in ("previs_clean_75s.mp4", "previs_review_75s.mp4", "clean_act1.mp4",
+                                                       "clean_act2.mp4", "clean_act3.mp4", "previs_review_finisher_30s.mp4")}
+want = {"previs_clean_75s.mp4": 1800, "previs_review_75s.mp4": 1800, "clean_act1.mp4": 360, "clean_act2.mp4": 720,
+        "clean_act3.mp4": 720, "previs_review_finisher_30s.mp4": 720}
+R["length"] = {"frames_in_sheet": T.NFRAMES, "acts": {k: [a, b] for k, (_, a, b) in T.ACTS.items()},
+               "global_cut_table_equals_v4_spec": g_cuts == V4_SPEC, "contiguous_0_1800": contig,
+               "finisher_cut_table_equals_v2_plus_1080": cut_ok, "video_frame_counts": vids,
+               "pass": g_cuts == V4_SPEC and contig and cut_ok and all(vids.get(k) == v for k, v in want.items())}
 
 # ================================================================== 2. beats (hero body, hair excluded = secondary motion on 1s)
 def hero_change(f):
     return max(float(np.max(np.abs(M[n][f] - M[n][f - 1]))) for n in HERO_BODY)
 
 
-chg = [0.0] + [hero_change(f) for f in range(1, C.NFRAMES)]
-beat_rows, beat_ok = [], True
-for a, b, bt in C.BEATS:
-    if bt == "card":
-        continue
-    frames = list(range(a + 1, b))
-    changes = [f for f in frames if chg[f] > 1e-6]
-    row = {"range": [a, b], "beat": bt, "new_pose_frames": len(changes) + 1}
-    if bt in (2, 3):
-        off = [f for f in changes if (f - a) % bt != 0]
-        row["changes_off_grid"] = off
-        good = not off
-    elif bt == 1:
-        static = [f for f in frames if chg[f] <= 1e-6]
-        row["static_frames"] = static
-        good = not static
-    elif bt == "hold":
-        row["max_change_in_hold"] = max([chg[f] for f in frames] or [0])
-        good = row["max_change_in_hold"] <= 1e-6
-    else:   # slow (0.01x): moves every frame, tiny
-        row["min_change"] = min(chg[f] for f in range(a, b))
-        good = row["min_change"] > 0
-    row["pass"] = good
-    beat_ok &= good
-    beat_rows.append(row)
+# v4: beats over the whole film (global), hero and MUTE on their own exposure grids (hair = secondary motion, excluded)
+HB = [n for n in LV if (n.startswith("hero_") or n.startswith("sword_")) and not n.startswith(("hero_hair", "hero_lock"))]
+EB = [n for n in LV if n.startswith("enemy_") and not n.endswith(("_L", "_R"))]
+GM = {n: np.zeros((T.NFRAMES, 4, 4)) for n in HB + EB}
+for g in range(T.NFRAMES):
+    sc.frame_set(g)
+    for n in GM:
+        GM[n][g] = np.array(objs[n].matrix_world)
+
+
+def g_change(names, g):
+    return max(float(np.max(np.abs(GM[n][g] - GM[n][g - 1]))) for n in names)
+
+
+def grid_check(names, table, a_max=T.NFRAMES):
+    rows, ok_ = [], True
+    chg_ = [0.0] + [g_change(names, g) for g in range(1, a_max)]
+    for a, b, bt in table:
+        if bt == "card" or a >= a_max:
+            continue
+        b = min(b, a_max)
+        frames = list(range(a + 1, b))
+        changes = [g for g in frames if chg_[g] > 1e-6]
+        row = {"range": [a, b], "beat": bt, "new_pose_frames": len(changes) + 1}
+        if bt in (2, 3):
+            off = [g for g in changes if (g - a) % bt != 0]
+            row["changes_off_grid"] = off[:8]
+            good = not off
+        elif bt == 1:
+            static = [g for g in frames if chg_[g] <= 1e-6]
+            row["static_frames"] = static[:8]
+            good = not static
+        elif bt == "hold":
+            row["max_change_in_hold"] = max([chg_[g] for g in frames] or [0])
+            good = row["max_change_in_hold"] <= 1e-6
+        else:
+            row["min_change"] = min(chg_[g] for g in range(a, b))
+            good = row["min_change"] > 0
+        row["pass"] = good
+        ok_ &= good
+        rows.append(row)
+    return rows, ok_
+
+
+beat_rows, beat_ok = grid_check(HB, T.BEATS)
+enemy_rows, enemy_ok = grid_check(EB, T.ENEMY_BEATS, a_max=T.OFF)
 
 
 def mask(f):
@@ -155,7 +192,7 @@ def mask(f):
 
 
 pix = {}
-for cid, a, b, bt in (("C06", 192, 240, 3), ("C07", 240, 264, 3)):     # static camera, time stopped -> pure pixel test
+for cid, a, b, bt in (("C06", 1272, 1320, 3), ("C07", 1320, 1344, 3)):     # static camera, time stopped -> pure pixel test (global)
     diffs = []
     for f in range(a + 1, b):
         m0, m1 = mask(f - 1), mask(f)
@@ -164,8 +201,9 @@ for cid, a, b, bt in (("C06", 192, 240, 3), ("C07", 240, 264, 3)):     # static 
         diffs.append((f, int((m0 != m1).sum())))
     off = [f for f, d in diffs if d > 0 and (f - a) % bt != 0]
     pix[cid] = {"frames_with_pixel_change": [f for f, d in diffs if d > 0], "off_grid": off, "pass": not off}
-R["beats"] = {"ranges": beat_rows, "pixel_frame_diff_static_cuts": pix, "hair_note": "hair tips run on 1s by design (v3 C01)",
-              "pass": beat_ok and all(v["pass"] for v in pix.values())}
+R["beats"] = {"ranges": beat_rows, "mute_ranges_acts_1_2": enemy_rows, "pixel_frame_diff_static_cuts": pix,
+              "hair_note": "hair = secondary motion (on 2s while time runs), excluded; v4.1: C04 96-108 on 1s (the enso stroke)",
+              "pass": beat_ok and enemy_ok and all(v["pass"] for v in pix.values())}
 
 # ================================================================== 3. contact
 FOOT = {"l": "hero_l_foot", "r": "hero_r_foot"}
@@ -178,12 +216,13 @@ def foot_bottom(side, f):
     return zmin, low[:, :2].mean(axis=0)
 
 
-STAND = [(0, 60), (72, 240), (240, 266), (442, 480), (480, 528), (552, 600), (672, 720)]   # planted-feet intervals (cut cheats split them)
+STAND = [(0, 60, "lr"), (72, 84, "lr"), (84, 96, "l"), (108, 120, "l"), (120, 240, "lr"), (240, 266, "lr"), (442, 480, "lr"),
+         (480, 528, "lr"), (552, 600, "lr"), (672, 720, "lr")]   # planted-feet intervals; v4.1 C04: right foot lifted 84-120, 96-108 = pivot spin
 for h in (300, 312, 324, 336):
-    STAND.append((h - 4, h + 4))
+    STAND.append((h - 4, h + 4, "lr"))
 heights, slides = [], []
-for a, b in STAND:
-    for side in "lr":
+for a, b, sides in STAND:
+    for side in sides:
         zs, xy = zip(*[foot_bottom(side, f) for f in range(a, b)])
         heights.append(max(abs(z) for z in zs))
         xy = np.array(xy)
@@ -226,7 +265,7 @@ R["contact"] = {"stand_max_foot_height_m": round(max(heights), 4), "stand_max_sl
 
 # ================================================================== 4. coverage (ID masks, FX hidden)
 cov = {}
-for c in C.CUTS:
+for c in T.CUTS:
     if c[5] is None:
         continue
     vals, hero = [], []
@@ -239,7 +278,7 @@ for c in C.CUTS:
         anym = a.max(axis=2) > 100
         vals.append(anym.mean())
         hero.append(int(hm.sum()))
-    exempt = c[0] in ("C05", "C07")
+    exempt = c[0] in ("C05", "C07", "A01", "B10")
     if not vals:
         cov[c[0]] = {"pass": False, "note": "no ID renders"}
         continue
@@ -260,9 +299,12 @@ for m in bpy.data.materials:
 clean_info = {"max_material_saturation": max(sat.values()), "materials": len(sat)}
 cp = os.path.join(O, "frames", "_seq", "clean")
 if os.path.exists(cp):
-    a420 = np.asarray(Image.open(os.path.join(cp, "0420.png"))).astype(int)
-    clean_info["impact_frames_equal_f420"] = all(np.array_equal(a420, np.asarray(Image.open(os.path.join(cp, f"{f:04d}.png"))).astype(int)) for f in C.IMPACT)
-    clean_info["card_frames_black"] = all(np.asarray(Image.open(os.path.join(cp, f"{f:04d}.png"))).max() == 0 for f in C.CARDS)
+    a420 = np.asarray(Image.open(os.path.join(cp, "1500.png"))).astype(int)
+    clean_info["impact_frames_equal_f420"] = all(np.array_equal(a420, np.asarray(Image.open(os.path.join(cp, f"{f + T.OFF:04d}.png"))).astype(int)) for f in C.IMPACT)
+    clean_info["card_frames_black"] = all(np.asarray(Image.open(os.path.join(cp, f"{f:04d}.png"))).max() == 0 for f in T.CARDS)
+    rv = os.path.join(O, "frames", "_seq", "review")
+    clean_info["b07_impact_review_only"] = all(not np.array_equal(np.asarray(Image.open(os.path.join(cp, f"{f:04d}.png"))),
+                                                                   np.asarray(Image.open(os.path.join(rv, f"{f:04d}.png")))) for f in (606, 607))
 R["clean"] = dict(clean_info, note="clean frames come straight from the renders (no overlay layer exists in that path); time-stop frames desaturated to 15%",
                   pass_=clean_info["max_material_saturation"] <= 0.3 and clean_info.get("impact_frames_equal_f420", False) and clean_info.get("card_frames_black", False))
 
@@ -280,7 +322,8 @@ def rest_height(cd, prefix):
 
 
 hh, eh = rest_height(rig.HERO, "hero_"), rest_height(rig.ENEMY, "enemy_")
-R["heights"] = {"hero_m": round(hh, 4), "enemy_m": round(eh, 4), "pass": abs(hh - 1.60) <= 0.01 and abs(eh - 2.40) <= 0.01}
+R["heights"] = {"hero_m": round(hh, 4), "enemy_m": round(eh, 4), "spec": "XIYIN 1.40 m, MUTE 2.40 m (+-1 cm)",
+                "pass": abs(hh - 1.40) <= 0.01 and abs(eh - 2.40) <= 0.01}
 
 # ================================================================== 7. lights
 rot_dev = {ln: float(max(np.max(np.abs(r - LIGHT_ROT[ln][0])) for r in LIGHT_ROT[ln])) for ln in LIGHT_ROT}
@@ -383,17 +426,17 @@ R["v3_1_velocity"] = dict(vel, pass_=all(v["pass"] for v in vel.values()))
 # ================================================================== v3-2 mote trajectory + arc length
 mote = [M["origin_mote"][f][:3, 3] for f in range(C.MOTE["drip"], C.MOTE["land"] + 1)]
 tip = (np.array(objs["sword_blade"].matrix_world) if False else M["sword_blade"][C.MOTE["drip"]])
-tip_pt = (np.array([0, 0, 0.76, 1.0]) @ tip.T)[:3]
+tip_pt = (np.array([0, 0, 0.78, 1.0]) @ tip.T)[:3]          # v4: the kojiri (club mode: scabbard = sword frame)
 z = [p[2] for p in mote]
 xy_drift = max(float(np.linalg.norm(p[:2] - mote[0][:2])) for p in mote)
-arcs = [sum(1 for j in range(anim.N_ARC) if visible(f"fx_arc{j:02d}", f)) * 15 for f in range(80, 110)]
+arcs = [sum(1 for j in range(anim.N_ARC) if visible(f"fx_arc{j:02d}", f)) * 15 for f in range(90, 115)]   # v4.1 enso 96-108
 R["v3_2_mote_arc"] = {"mote_start_dist_to_blade_tip_m": round(float(np.linalg.norm(mote[0] - tip_pt)), 4),
                       "mote_z_monotonic_nonincreasing": all(z[i + 1] <= z[i] + 1e-9 for i in range(len(z) - 1)),
                       "mote_xy_drift_m": round(xy_drift, 4), "landing_z_m": round(float(z[-1]), 4),
-                      "arc_deg_frames_80_109": arcs, "arc_monotonic": all(arcs[i + 1] >= arcs[i] for i in range(len(arcs) - 1)),
-                      "arc_reaches_360": max(arcs) == 360}
+                      "arc_deg_frames_90_114": arcs, "arc_monotonic": all(arcs[i + 1] >= arcs[i] for i in range(len(arcs) - 1)),
+                      "arc_reaches_375": max(arcs) == 375}
 R["v3_2_mote_arc"]["pass"] = (R["v3_2_mote_arc"]["mote_start_dist_to_blade_tip_m"] <= 0.02 and R["v3_2_mote_arc"]["mote_z_monotonic_nonincreasing"]
-                              and xy_drift < 1e-6 and R["v3_2_mote_arc"]["arc_monotonic"] and max(arcs) == 360)
+                              and xy_drift < 1e-6 and R["v3_2_mote_arc"]["arc_monotonic"] and max(arcs) == 375)
 
 # ================================================================== v3-3 mirror undulation stops at 228
 mz = dict(MIRROR_Z)
@@ -440,10 +483,14 @@ pel_z = [M["enemy_pelvis_L"][f][2, 3] for f in range(C.NFRAMES)]
 sag = next(f for f in range(596, 640) if pel_z[f] < pel_z[f - 1] - 1e-4 and f >= 600)
 torso_min = [min(world_verts(n, f)[:, 2].min() for n in ("enemy_chest_L", "enemy_chest_R", "enemy_head_L", "enemy_head_R") if n in LV and visible(n, f))
              for f in range(600, 672)]
-ground = 600 + next(i for i, z in enumerate(torso_min) if z <= 0.05)
+# v4 o-yoroi: the chest comes to rest on the sode / arm plates (~0.12 m), not on the stones -> contact = the torso reaches its
+# resting height (within 2 cm of its lowest), the same rule audio_anchors.py uses for the body-fall sound
+ground = 600 + next(i for i, z in enumerate(torso_min) if z <= min(torso_min) + 0.02)
+enemy_floor = min(min(world_verts(n, ground)[:, 2]) for n in ENEMY if visible(n, ground))
 dust_vis = [f for f in range(600, C.NFRAMES) if any(visible(n, f) for n in WORLD if n.endswith("_falldust"))]
 settled = dust_vis[-1] + 1 if dust_vis else None
-R["v3_6_enemy_stages"] = {"armor_split_frame": crack, "support_loss_start": sag, "ground_contact_frame": ground,
+R["v3_6_enemy_stages"] = {"armor_split_frame": crack, "support_loss_start": sag, "ground_contact_frame": ground, "torso_rest_height_m": round(float(min(torso_min)), 3),
+                          "lowest_enemy_point_at_contact_m": round(float(enemy_floor), 3),
                           "dust_settled_frame": settled,
                           "pass": abs(crack - 590) <= 2 and abs(sag - 600) <= 2 and abs(ground - 630) <= 2 and abs(settled - 672) <= 2}
 
@@ -488,33 +535,67 @@ R["v3_9_hip_lead"] = {"slashes": lead, "pass": all(r["pass"] for r in lead)}
 both = [f for f in range(588, 600) if hero_change(f) > 1e-6 and any(moved(n, f) for n in LAYERS)]
 R["v3_10_overlap"] = {"frames_hero_and_plaza_both_moving": both, "count": len(both), "pass": len(both) >= 8}
 
-# ================================================================== v3-11 sound events vs measured key frames
-def first(pred, rng):
-    return next((f for f in rng if pred(f)), None)
+# ================================================================== v3-11 -> v4.1: real-recording temp track (sfx_mix.py report)
+ap = os.path.join(O, "audio_report.json")
+if os.path.exists(ap):
+    ar = json.load(open(ap))
+    errs = [abs(r["error_ms"]) for r in ar["cues"] if "error_ms" in r]
+    import re as _re
+    gen_hits = []
+    for fn in ("sfx_mix.py", "post.py"):
+        txt = open(os.path.join(O, "scripts", fn)).read()
+        code = "\n".join(l for l in txt.splitlines() if not l.strip().startswith("#"))
+        code = _re.sub(r'"""[\s\S]*?"""', "", code)
+        for pat in (r"np\.sin|np\.cos|math\.sin|math\.cos", r"random", r"anoisesrc|aevalsrc|sine=|\bsine\b|lavfi", r"synth|oscillat|noise\("):
+            if _re.search(pat, code):
+                gen_hits.append(f"{fn}: {pat}")
+    R["audio"] = {"cue_rows": ar["cue_rows"], "control_rows": ar["control_rows"], "rows_with_manifest_source": ar["rows_with_manifest_source"],
+                  "unmatched_rows": ar["unmatched_rows"], "missing_sources": ar["missing_sources"], "instances": ar["n_instances"],
+                  "onset_max_error_ms": max(errs), "onsets_measured": len(errs), "silence": ar["silence"], "edits": ar.get("edits", []),
+                  "generator_code_found": gen_hits,
+                  "pass": max(errs) <= 10.0 and all(v["pass"] for v in ar["silence"].values()) and not ar["unmatched_rows"]
+                  and ar["rows_with_manifest_source"] + ar["control_rows"] == ar["cue_rows"] and not gen_hits}
+else:
+    R["audio"] = {"pass": False, "note": "audio_report.json missing (run audio_anchors.py + sfx_mix.py)"}
+
+# ================================================================== v4: hit-stop camera change <= 2 % of the normal frames
+def cam_delta(f):
+    return float(np.linalg.norm(CAM[f][:3, 3] - CAM[f - 1][:3, 3]) + np.linalg.norm(CAM[f][:3, :3] - CAM[f - 1][:3, :3]))
 
 
-sword_k0 = first(lambda f: np.allclose(M["sword_hilt"][f], M["sword_hilt"][f + 1]) and f >= 584, range(584, 600))
-measured = {
-    14: first(lambda f: world_verts("enemy_r_shin", f)[:, 2].min() <= 0.03, range(0, 36)),
-    30: first(lambda f: np.allclose(M["enemy_axe"][f], M["enemy_axe"][100]), range(0, 60)),
-    84: first(lambda f: np.allclose(M["origin_mote"][f], M["origin_mote"][100]), range(70, 100)),
-    108: first(lambda f: all(not moved(n, f + 1) for n in groups["birds"]), range(100, 120)),
-    224: 224 if w224 < 0.75 * w223 else None,
-    228: first(lambda f: abs(halo_angle(hn[0], f) - halo_angle(hn[0], f - 1)) < 1e-9, range(200, 240)),
-    240: first(lambda f: moved("sword_hilt", f), range(236, 250)),
-    588: first(lambda f: np.linalg.norm(M["sword_hilt"][f][:3, 3] - M["hero_scabbard"][f][:3, 3]) < 1e-4, range(560, 600)),
-    590: crack, 630: ground, 696: gone[0] if gone else None,
-}
-for h in (300, 312, 324, 336, 420):
-    measured[h] = h if any(r["frame"] == h and r["pass"] for r in hit_rows) else None
-sync = []
-for f, kind, txt in C.SOUNDS:
-    m_ = measured.get(f, f)
-    sync.append({"sound_frame": f, "kind": kind, "what": txt, "measured_key_frame": m_, "pass": m_ == f})
-R["v3_11_sound_sync"] = {"cues": sync, "pass": all(s["pass"] for s in sync)}
+hsc = []
+for h, (a, b) in C.HITSTOP.items():
+    stop = [cam_delta(f) for f in range(a, b)]          # the hit-stop frames themselves (b = first frame after the stop)
+    normal = [cam_delta(f) for f in range(a - 6, a - 1)] if h != 420 else [cam_delta(f) for f in range(426, 432)]
+    ref = float(np.mean(normal)) if normal else 0.0
+    hsc.append({"hit": h + T.OFF, "stop_frames": [a + T.OFF, b + T.OFF], "max_change": max(stop), "normal_mean": ref,
+                "ratio": (max(stop) / ref) if ref > 0 else 0.0, "pass": (max(stop) <= 0.02 * ref) if ref > 0 else max(stop) == 0})
+# v4 B16 (design table): hit-stop 1039-1041, attacker, defender and camera stop (global frames, acts 1-2 camera)
+def g_cam(g):
+    sc.frame_set(g)
+    return np.array(sc.camera.matrix_world)
+
+
+b16_cam = [g_cam(g) for g in range(T.B16_STOP[0] - 6, T.B16_STOP[1])]
+b16_d = [float(np.linalg.norm(b16_cam[i][:3, 3] - b16_cam[i - 1][:3, 3]) + np.linalg.norm(b16_cam[i][:3, :3] - b16_cam[i - 1][:3, :3]))
+         for i in range(1, len(b16_cam))]
+b16_stop, b16_norm = max(b16_d[-3:]), float(np.mean(b16_d[:-3]))
+b16_chars = max(g_change(HB + EB, g) for g in range(T.B16_STOP[0], T.B16_STOP[1]))
+b16_ref = float(np.mean([g_change(HB + EB, g) for g in range(T.B16_STOP[0] - 6, T.B16_STOP[0] - 1)]))
+hsc.append({"hit": T.B16_HIT, "stop_frames": list(T.B16_STOP), "max_change": b16_stop, "normal_mean": b16_norm,
+            "ratio": (b16_stop / b16_norm) if b16_norm > 0 else 0.0,
+            "characters_max_change_ratio": round(b16_chars / b16_ref, 4) if b16_ref > 0 else None,
+            "note": "B16 camera is a locked-off shot; the hit-stop is carried by both characters at 0.01x",
+            "pass": (b16_stop <= 0.02 * b16_norm if b16_norm > 0 else b16_stop == 0) and 0 < b16_chars <= 0.02 * b16_ref})
+apex_cam = max(cam_delta(f) for f in range(409, 418))
+orbit = []
+for f in (288, 347):
+    orbit.append([round(x, 4) for x in CAM[f][:3, 3]])
+R["v4_hitstop_camera"] = {"runs": hsc, "c11_apex_hold_408_417_max_change": apex_cam, "c09_first_last_camera": orbit,
+                          "pass": all(r["pass"] for r in hsc) and apex_cam == 0}
 
 # ================================================================== v3-12
-R["v3_12_length_cuts"] = {"pass": R["length"]["cut_table_equals_v2"] and C.NFRAMES == 720}
+R["v3_12_length_cuts"] = {"pass": R["length"]["finisher_cut_table_equals_v2_plus_1080"] and C.NFRAMES == 720}
 
 # ================================================================== G7 frame-by-frame 578..602
 g7 = []
@@ -554,8 +635,29 @@ for f in range(C.NFRAMES):
         for o in others:     # left hand + thumb excluded: they grip the scabbard (and the sheathed blade inside it)
             if o in bb and ba.overlap(bb[o]):
                 clip.setdefault(f"{a}~{o}", []).append(f)
-R["clip_blade_scabbard"] = {"pairs": {k: v for k, v in clip.items()}, "frames_checked": C.NFRAMES - len(C.CARDS),
-                            "note": "left hand / thumb excluded (grip the scabbard)", "pass": not clip}
+# v4: acts 1-2 as well (global frames 0-1079; sheathed sword used as a club, waist scabbard)
+POLYS = {n: [tuple(p_.vertices) for p_ in objs[n].data.polygons] for n in BODY_PARTS + ["hero_r_hand", "sword_blade", "hero_scabbard"]}
+clip12 = {}
+for g in range(T.OFF):
+    if g in T.CARDS:
+        continue
+    sc.frame_set(g)
+    W_ = {}
+    for n in POLYS:
+        m_ = np.array(objs[n].matrix_world)
+        if abs(np.linalg.det(m_[:3, :3])) < 1e-12:
+            continue
+        W_[n] = BVHTree.FromPolygons([Vector(x) for x in (LV[n] @ m_.T)[:, :3]], POLYS[n])
+    for a, others in (("sword_blade", BODY_PARTS + ["hero_r_hand"]), ("hero_scabbard", BODY_PARTS)):
+        if a not in W_:
+            continue
+        for o in others:
+            if o in W_ and W_[a].overlap(W_[o]):
+                clip12.setdefault(f"{a}~{o}", []).append(g)
+R["clip_blade_scabbard"] = {"pairs_finisher_global": {k: [f + T.OFF for f in v] for k, v in clip.items()},
+                            "pairs_acts_1_2_global": clip12,
+                            "frames_checked": T.NFRAMES - len(T.CARDS),
+                            "note": "whole 75 s; left hand / thumb excluded (they grip the scabbard)", "pass": not clip and not clip12}
 
 # ------------------------------------------------------------------ wrap-up item 4: C15 scabbard no longer a 'pole'
 plen = []
@@ -587,11 +689,11 @@ else:
 
 # ------------------------------------------------------------------ wrap-up items 2-3: layer files and Seedance references
 import keyframes as KFM
-kfl = sorted(KFM.keyframes())
+kfl = KFM.drawing_frames()          # de-AI pass: layers for the Step B drawing frames (other key poses: beauty only)
 KL = os.path.join(O, "keyframes_layers")
 missing, bad_size, fx_not_rgba = [], [], []
 for f in kfl:
-    cid = C.cut_of(f)[0]
+    cid = T.cut_of(f)[0]
     for lay in ("char", "fx", "bg"):
         p = os.path.join(KL, f"{f:04d}_{cid}_{lay}.png")
         if not os.path.exists(p):
@@ -602,11 +704,12 @@ for f in kfl:
             bad_size.append(os.path.basename(p))
         if lay == "fx" and im.mode != "RGBA":
             fx_not_rgba.append(os.path.basename(p))
-c05_id = [f for f in kfl if C.cut_of(f)[0] == "C05" and not os.path.exists(os.path.join(KL, f"{f:04d}_C05_id.png"))]
+c05_id = [f for f in kfl if T.cut_of(f)[0] == "C05" and not os.path.exists(os.path.join(KL, f"{f:04d}_C05_id.png"))]
 R["keyframe_layers"] = {"keyframes": len(kfl), "files_expected": 3 * len(kfl), "missing": missing, "wrong_size": bad_size,
                         "fx_not_rgba": fx_not_rgba, "c05_id_missing": c05_id, "afterimages_json": os.path.exists(os.path.join(O, "afterimages.json")),
                         "pass": not (missing or bad_size or fx_not_rgba or c05_id) and os.path.exists(os.path.join(O, "afterimages.json"))}
 import csv as _csv
+import seedance_plan as SP_
 refs = list(_csv.DictReader(open(os.path.join(O, "seedance_refs.csv")))) if os.path.exists(os.path.join(O, "seedance_refs.csv")) else []
 rc = {}
 for r in refs:
@@ -615,13 +718,50 @@ for extra in ("C05_bg_ref.mp4", "C05_idmask_ref.mp4"):
     rc[extra] = video_frames(os.path.join(O, "seedance_refs", extra))
 R["seedance_refs"] = {"videos": rc, "cuts": [r["cut"] for r in refs],
                       "middle_ok": all(int(r["ref_in"]) + int(r["pre_hold"]) == int(r["cut_in"]) and int(r["ref_out"]) - int(r["post_hold"]) == int(r["cut_out"]) for r in refs),
-                      "pass": len(refs) == 9 and all(v == 96 for v in rc.values())}
+                      "segments_expected": len(SP_.segments()),
+                      "stale_files": sorted(set(os.listdir(os.path.join(O, "seedance_refs"))) - {os.path.basename(r["file"]) for r in refs}
+                                            - {"C05_bg_ref.mp4", "C05_idmask_ref.mp4"}) if os.path.isdir(os.path.join(O, "seedance_refs")) else [],
+                      "pass": len(refs) == len(SP_.segments()) and all(v == 96 for v in rc.values())}
+R["seedance_refs"]["pass"] = R["seedance_refs"]["pass"] and not R["seedance_refs"]["stale_files"]
 
 # ------------------------------------------------------------------ IK residuals (authoring info)
 meta = json.load(open(os.path.join(O, "scripts", "_build_meta.json")))
 R["ik_residuals"] = {"max_hero_arm_reach_shortfall_m": round(max(r["hero_reach_err"] for r in meta), 3),
                      "frames_arm_short_over_5cm": [r["f"] for r in meta if r["hero_reach_err"] > 0.05],
                      "max_leg_shortfall_m": round(max(r["leg_err"] for r in meta), 3)}
+
+# ------------------------------------------------------------------ v4: acts 1-2 contacts, beads, blade, axe landing
+S = contacts12.Sampler(bpy)
+ref_blend = "/home/user/oc/finisher/finisher_previs.blend"
+v3_rest = [1.35, -0.85, 0.032]           # v3 / wrap-up axe at C01 f30 (read from the archived wrap-up .blend when this was written)
+R["v4_contacts"] = contacts12.measure(S, v3_rest)
+# ------------------------------------------------------------------ v4.1: halo, enso, naijin, ears
+R["v41"] = checks41.measure(S)
+# ------------------------------------------------------------------ v4: beat tool on the new clean video
+bp = os.path.join(O, "beat_report_v41.json")
+if os.path.exists(bp):
+    br = json.load(open(bp))
+    R["beat_tool_clean"] = {k: br[k] for k in br}            # runs kept: the per-cut measured beats go into the QA
+    c09 = [r for r in br.get("runs", []) if r.get("cut") == "C09" or (1368 <= r.get("start", -1) < 1428)]
+    R["beat_tool_clean"]["c09_runs"] = c09
+    # v4 item 9 is a measurement report; the pass condition is the question it asks: are the C09 hit-stops measurable now
+    R["beat_tool_clean"]["c09_hitstops_measured"] = all(r["match"] for r in c09) and sum(1 for r in c09 if r["expected"] == "slow") == 4
+    R["beat_tool_clean"]["pass"] = R["beat_tool_clean"]["c09_hitstops_measured"]
+# ------------------------------------------------------------------ v4.1: repository rules (archive clone)
+repo = "/home/user/oc"
+if os.path.exists(os.path.join(repo, ".git")):
+    tracked = subprocess.run(["git", "-C", repo, "ls-files", "finisher"], capture_output=True, text=True).stdout.split()
+    big = [(p_, os.path.getsize(os.path.join(repo, p_))) for p_ in tracked if os.path.exists(os.path.join(repo, p_)) and os.path.getsize(os.path.join(repo, p_)) > 50 * 1024 * 1024]
+    R["repo"] = {"temp_audio_wav_tracked": "finisher/temp_audio.wav" in tracked,
+                 "raw_audio_tracked": [p_ for p_ in tracked if p_.startswith("finisher/audio/raw/")],
+                 "wav_tracked": [p_ for p_ in tracked if p_.endswith(".wav")], "files_over_50MB": big,
+                 "note": "measured on the staged archive clone (run after stage_archive.py)"}
+    R["repo"]["pass"] = not R["repo"]["temp_audio_wav_tracked"] and not R["repo"]["raw_audio_tracked"] and not big and not R["repo"]["wav_tracked"]
+
+# ------------------------------------------------------------------ de-AI checklist (design doc v2 section 9 / v1 section 6)
+import checks_deai
+R["deai"] = checks_deai.measure(sys.modules[__name__])
+R["tutorial"] = checks_deai.tutorial(sys.modules[__name__])
 
 with open(os.path.join(O, "checks.json"), "w", encoding="utf-8") as fh:
     json.dump(R, fh, indent=1, ensure_ascii=False, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))

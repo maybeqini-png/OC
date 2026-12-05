@@ -1,0 +1,111 @@
+{
+ "foot_contact_A02": [
+  84
+ ],
+ "foot_contacts_A03": [
+  108,
+  118,
+  130,
+  142,
+  154
+ ],
+ "foot_contacts_C08": [
+  1363,
+  1365
+ ],
+ "foot_contacts_C15": [
+  1689,
+  1701,
+  1713,
+  1725,
+  1737,
+  1749
+ ],
+ "head_tilt_A07": [
+  303
+ ],
+ "lantern_top_land": [
+  391
+ ],
+ "scabbard_wrist_contact": [
+  455
+ ],
+ "scabbard_knee_contact": [
+  467
+ ],
+ "kojiri_helmet_contact": [
+  510
+ ],
+ "kojiri_haft_contact": [
+  1038
+ ],
+ "foot_contacts_on_haft": [
+  501
+ ],
+ "flip_start": [
+  514
+ ],
+ "landing_B05": [
+  534
+ ],
+ "pillar_slide_start": [
+  633
+ ],
+ "bead_shatter": [
+  672
+ ],
+ "bead_bounce_1": [
+  680
+ ],
+ "bead_bounce_2": [
+  691
+ ],
+ "axe_slab_contact": [
+  819
+ ],
+ "cord_pull_1": [
+  858
+ ],
+ "cord_pull_2": [
+  912
+ ],
+ "cord_tie": [
+  933
+ ],
+ "eyes_fully_open": [
+  963
+ ],
+ "axe_rotation_every_2nd": [
+  1066
+ ],
+ "knee_contact": [
+  1094
+ ],
+ "axe_lands": [
+  1110
+ ],
+ "mote_lands": [
+  1164
+ ],
+ "enso_stroke": [
+  1176
+ ],
+ "koiguchi": [
+  1320
+ ],
+ "ema_press": [
+  1464
+ ],
+ "tsuba_meets_koiguchi": [
+  1668
+ ],
+ "knees_give": [
+  1680
+ ],
+ "body_hits_ground": [
+  1710
+ ],
+ "mote_vanishes": [
+  1776
+ ]
+}

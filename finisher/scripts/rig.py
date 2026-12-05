@@ -102,8 +102,10 @@ def xform(part, m):
 class CharDef:
     """Proportions for a segmented mannequin. s = global scale (hero 1.0 -> 1.60 m)."""
 
-    def __init__(self, name, s=1.0, thick=1.0):
-        self.name, self.s, self.t = name, s, thick
+    def __init__(self, name, s=1.0, thick=1.0, k=1.0, head_rel=1.0):
+        # s: bone scale; k: scale applied to pose targets (pel / feet / hands, authored in 1.60 m units);
+        # head_rel: extra uniform scale on the head segment (bigger head = fewer heads tall)
+        self.name, self.s, self.t, self.k, self.head_rel = name, s, thick, k, head_rel
         self.hip_off = 0.09 * s * (1 + 0.25 * (thick - 1))
         self.hip_z = -0.04 * s
         self.spine_off = 0.08 * s
@@ -119,11 +121,13 @@ class CharDef:
         self.stand_pel = (self.thigh + self.shin + self.ankle_h) - self.hip_z  # 0.84*s
 
 
-HERO = CharDef("hero", 1.0, 1.0)
+HERO_S = 0.852                     # v4: XIYIN 1.40 m (poses were authored for the 1.60 m mannequin)
+HERO_HEAD_REL = 1.165              # bigger head -> ~5.5 heads tall
+HERO = CharDef("hero", HERO_S, 1.0, k=HERO_S, head_rel=HERO_HEAD_REL)
 ENEMY = CharDef("enemy", 1.5, 1.35)
 
 # scabbard frame (pelvis-local) for the hero: mouth position and blade-tip direction
-SCAB_MOUTH = Vector((-0.17, 0.13, 0.02))
+SCAB_MOUTH = Vector((-0.21, 0.15, 0.02))       # v4.1 fix: 4 cm out / 2 cm forward so the koiguchi clears the 1.40 m body's obi (no clipping)
 SCAB_DIR = Vector((-0.30, -1.0, -0.50)).normalized()   # angled outward so it clears the left thigh   # from mouth toward the scabbard tip (backward-down)
 SWORD_BLADE = 0.75
 SWORD_HILT = 0.25
@@ -197,17 +201,21 @@ DEFAULTS = {
     "lk_pole": None, "rk_pole": None,
     "blink": 0.0, "thumb": 0.0, "scab_yaw": 0.0, "scab_pitch": 0.0, "scab_off": (0.0, 0.0, 0.0), "lh_scab_z": 0.05, "mouth": 0.0, "hair": 0.0, "hair_wind": 0.0,
     "visible": 1.0,
+    # v4 XIYIN secondary parts (xiyin.py)
+    "ear_l": 0.0, "ear_r": 0.0, "ear_flat": 0.0, "ear_ika": 0.0, "tail_amp": 10.0, "tail_curl": 35.0, "tail_ph": 0.0,
+    "sleeve": 0.0, "tasuki": 0.0, "beads": 9.0, "eye_open": 0.0,
 }
 
 VEC_KEYS = ["base", "scab_off", "pel", "pel_rot", "spine", "head", "lf", "rf", "rh", "rh_dir", "rh_up", "lh", "lh_dir", "lh_up",
             "r_pole", "l_pole", "lk_pole", "rk_pole"]
-SCALAR_KEYS = ["mouth", "scab_yaw", "scab_pitch", "lh_scab_z", "yaw", "pitch", "roll", "lf_pitch", "rf_pitch", "blink", "thumb", "hair", "hair_wind", "visible"]
+SCALAR_KEYS = ["ear_l", "ear_r", "ear_flat", "ear_ika", "tail_amp", "tail_curl", "tail_ph", "sleeve", "tasuki", "beads", "eye_open",
+               "mouth", "scab_yaw", "scab_pitch", "lh_scab_z", "yaw", "pitch", "roll", "lf_pitch", "rf_pitch", "blink", "thumb", "hair", "hair_wind", "visible"]
 
 
 def P(cd, **kw):
     p = dict(DEFAULTS)
-    p["pel"] = (0.0, 0.0, cd.stand_pel)
-    s = cd.s
+    p["pel"] = (0.0, 0.0, cd.stand_pel / cd.k)      # pose units (scaled by cd.k in solve)
+    s = cd.s / cd.k
     # scale default limb placements for the character
     for k in ("lf", "rf"):
         x, y, z, yw = DEFAULTS[k]
@@ -274,7 +282,7 @@ def base_matrix(p):
 
 
 def pelvis_matrix(cd, p):
-    return base_matrix(p) @ Matrix.Translation(Vector(p["pel"])) @ eul(p["pel_rot"]).to_4x4()
+    return base_matrix(p) @ Matrix.Translation(Vector(p["pel"]) * cd.k) @ eul(p["pel_rot"]).to_4x4()
 
 
 def scab_matrix(cd, p):
@@ -286,7 +294,7 @@ def scab_matrix(cd, p):
         ax = d.cross(Vector((0, 0, 1))).normalized()
         d = Matrix.Rotation(-pitch * D2R, 3, ax) @ d
     r = Matrix.Rotation(p.get("scab_yaw", 0.0) * D2R, 3, "Z") @ frame_from(d, (0, 0.3, 1.0))
-    return pm @ Matrix.Translation(SCAB_MOUTH + Vector(p.get("scab_off", (0.0, 0.0, 0.0)))) @ r.to_4x4()
+    return pm @ Matrix.Translation((SCAB_MOUTH + Vector(p.get("scab_off", (0.0, 0.0, 0.0)))) * cd.k) @ r.to_4x4()
 
 
 def sheathed_sword_matrix(cd, p, k):
@@ -311,6 +319,8 @@ def solve(cd, p, sword=None):
     spine = pel @ Matrix.Translation((0, 0, cd.spine_off)) @ eul(p["spine"]).to_4x4()
     out["chest"] = spine
     head = spine @ Matrix.Translation((0, 0, cd.neck_off)) @ eul(p["head"]).to_4x4()
+    if cd.head_rel != 1.0:
+        head = head @ Matrix.Diagonal((cd.head_rel, cd.head_rel, cd.head_rel, 1.0))
     out["head"] = head
 
     # ---- sword / hands
@@ -321,7 +331,7 @@ def solve(cd, p, sword=None):
         sw_mat = sword[1]
 
     def hand_frame(side):
-        pos = B @ Vector(p[side + "h"])
+        pos = B @ (Vector(p[side + "h"]) * cd.k)
         d = Brot @ Vector(p[side + "h_dir"])
         u = Brot @ Vector(p[side + "h_up"])
         return pos, frame_from(d, u)
@@ -365,7 +375,7 @@ def solve(cd, p, sword=None):
         fx, fy, fz, fyaw = p[side + "f"]
         fpitch = p[side + "f_pitch"]
         frot = Brot @ Matrix.Rotation(fyaw * D2R, 3, "Z") @ Matrix.Rotation(fpitch * D2R, 3, "X")
-        sole = B @ Vector((fx, fy, fz))
+        sole = B @ (Vector((fx, fy, fz)) * cd.k)
         ankle = sole + frot @ Vector((0, -cd.foot_fwd, cd.ankle_h))
         hip = pel @ Vector((sx * cd.hip_off, 0, cd.hip_z))
         kp = p[side + "k_pole"]

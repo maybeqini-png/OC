@@ -11,13 +11,19 @@ from mathutils import Matrix, Vector
 from rig import (HERO, ENEMY, P, mix, ease, track, solve, base_matrix, scab_matrix, sheathed_sword_matrix,
                  GRIP_R, D2R, frame_down, frame_from)
 import common as C
+import xiyin
+import naijin
+import domain_geo as DG
 
 E0 = Vector((0.0, 0.0, 0.0))
 H0 = Vector((0.0, -5.0, 0.0))
 ZAN = Vector((0.55, -2.75, 0.0))          # zanshin / noto position (back to the enemy)
 HALO_C = Vector((0.0, -4.2, 2.8))         # halo centre (rings in the XZ plane, axis = world Y)
 HALO_R = [1.5, 2.6, 3.9, 5.6, 8.0]
-HALO_W = [0.035, -0.025, 0.018, -0.013, 0.009]   # rad / frame before the stop
+# v4.1: (5) 1.5 leaves, (4) 2.6 linked arcs, (3) 3.9 comb teeth, (2) 5.6 double line, (1) 8.0 rim + nails.
+# Directions as seen by the audience (cameras south of the halo, looking north): (1)(3)(5) clockwise, (2)(4) counter-clockwise.
+# A positive angle turns counter-clockwise seen from the south (ring axis = world -Y), so the v4 signs are flipped.
+HALO_W = [-0.035, 0.025, -0.018, 0.013, -0.009]  # rad / frame before the stop
 HALO_T0 = 140
 
 _LOCAL_VERTS = {}
@@ -245,17 +251,17 @@ def thumb_matrix(hpose, sw, hsegs):
         smx = scab_matrix(HERO, hpose)
         k = min(sw[1], 0.025) if sw[0] == "sheath" else 0.0
         tip = Vector((0.0, THUMB_Y, -k + 0.0005))
-        root = Vector((0.0, THUMB_Y - 0.006, hpose.get("lh_scab_z", 0.05) - 0.0425 + 0.015))   # 1.5 cm inside the fist
+        root = Vector((0.0, THUMB_Y - 0.006, hpose.get("lh_scab_z", 0.05) - 0.0425 * HERO.s + 0.015))   # 1.5 cm inside the fist
         r = frame_down(tip - root, (0, 1, 0))
         ln = (tip - root).length
-        return smx @ Matrix.Translation(root) @ r.to_4x4() @ Matrix.Diagonal((1.0, 1.0, ln / THUMB_LEN, 1.0))
-    return hsegs["l_hand"] @ Matrix.Translation((-0.027, -0.026, -0.015)) @ Matrix.Rotation(math.pi, 4, "X")
+        return smx @ Matrix.Translation(root) @ r.to_4x4() @ Matrix.Diagonal((1.0, 1.0, ln / (THUMB_LEN * HERO.s), 1.0))
+    return hsegs["l_hand"] @ Matrix.Translation(Vector((-0.027, -0.026, -0.015)) * HERO.s) @ Matrix.Rotation(math.pi, 4, "X")
 
 
 def sheath_hand(pose, k):
     sm = sheathed_sword_matrix(HERO, pose, k)
     inv = base_matrix(pose).inverted()
-    grip = inv @ (sm @ Vector((0, 0, GRIP_R)))
+    grip = (inv @ (sm @ Vector((0, 0, GRIP_R)))) / HERO.k       # back to pose units
     r = inv.to_3x3() @ sm.to_3x3()
     return tuple(grip), tuple(r.col[2]), tuple(r.col[1])
 
@@ -298,9 +304,9 @@ def walk_pose(sf, start_f, start_pos, yaw, steps, step_len, half_period):
            l_pole=(-0.7, -0.2, -0.5))
     p = hero_base(p, Vector((mid.x, mid.y, 0.0)), yaw)
     inv = base_matrix(p).inverted()
-    lb, rb = inv @ lpos, inv @ rpos
-    p["lf"] = (lb.x, lb.y, lz, 6.0)
-    p["rf"] = (rb.x, rb.y, rz, -6.0)
+    lb, rb = (inv @ lpos) / HERO.k, (inv @ rpos) / HERO.k       # world feet -> pose units
+    p["lf"] = (lb.x, lb.y, lz / HERO.k, 6.0)
+    p["rf"] = (rb.x, rb.y, rz / HERO.k, -6.0)
     return p
 
 
@@ -346,7 +352,7 @@ def slash_poses(ang, style):
         if d is None:
             q["pel"] = (0, 0.12, 0.68)
             tgt = c + (Vector((b.x, b.y, c.z)) - c).normalized() * 0.10 + Vector((0, 0, st["dz"]))
-            hw = base_matrix(q) @ Vector(hand)
+            hw = base_matrix(q) @ (Vector(hand) * HERO.k)
             q["rh_dir"] = dir_to_base(q, (tgt - hw).normalized())
         else:
             q["rh_dir"] = d
@@ -433,6 +439,29 @@ def hit420_pose():
 
 
 def hero_pose(sf):
+    """Return (pose, sword_state) with the v4.1 expression ladder on the eyelids (design doc v2 3.2):
+    C01-C02 E6 (eyes open), C04 E6 -> E7 while drawing the enso, C05-C14 E7 (lower than E0, no blinks), C15 E0
+    with one blink before the head settles into the walk (612-620), C16 lids close to the closed line (E8).
+    Lid levels are fractions of the eye covered from the top (xiyin.LID_*)."""
+    p, sw = _hero_pose_raw(sf)
+    p = dict(p)
+    if sf < 72:
+        p["blink"] = xiyin.LID_OPEN
+    elif sf < 108:
+        p["blink"] = xiyin.LID_OPEN + (xiyin.LID_E7 - xiyin.LID_OPEN) * ease((sf - 96) / 12.0, "io")
+    elif sf < 600:
+        p["blink"] = xiyin.LID_E7
+    elif sf < 672:
+        p["blink"] = xiyin.blink_level(xiyin.LID_E0, xiyin.blink_at(sf, BLINKS3))
+    else:
+        p["blink"] = xiyin.LID_E0 + (xiyin.LID_CLOSED - xiyin.LID_E0) * ease((min(sf, 696) - 681) / 12.0, "io")
+    return p, sw
+
+
+BLINKS3 = [(612, 3, "norm")]     # C15: blink first, then the head settles into the walk (621-630)
+
+
+def _hero_pose_raw(sf):
     """Return (pose, sword_state)."""
     run = C.time_running(sf)
     if sf < 60:
@@ -440,16 +469,19 @@ def hero_pose(sf):
         if sf >= 36:
             t = (sf - 36) / 24.0
             p["head"] = (-8, 17, -6)
-            p["blink"] = 0.15 + 0.30 * ease(t, "io")
             p["mouth"] = ease((sf - 36) / 15.0, "io")        # lips part: inhale 'a'
         p["hair"] = sf * 0.09
         p["hair_wind"] = 1.0
         return p, ("hand",)
     if sf < 240:
         if sf < 120:
-            dn2 = dict(SWORD_DOWN)
-            dn2.update(head=(16, 0, 1), spine=(-5, 0, 0))
-            p = hero_base(track([(72, SWORD_DOWN, "io"), (84, dn2, "io"), (96, SEAL_SWORD, "io")], sf), H0, 180)
+            # v4.1 C04: the mote drips from the kojiri (75) onto the slab (84) where the kojiri then rests; 96-108 one
+            # stroke: she spins once on her left foot and the kojiri drags the B12 stone dust round her (enso, r 1.1 m)
+            if sf < 84:                 # already in the enso stance at the cut (no foot slide when the mote drips at 75)
+                p = enso_pose(0.30)
+            else:
+                p = dict(enso_pose(0.0))
+                p["yaw"] = 180.0 + arc_len(sf)
             sw = ("hand",)
         else:
             p, sw = hero_c05_noto(sf)
@@ -458,8 +490,8 @@ def hero_pose(sf):
         return p, sw
     if sf < 264:
         p = hero_base(IAI_FRONT, H0, 0)
-        p["thumb"] = 0.5 + 0.5 * ease((sf - 240) / 6.0, "io")              # thumb already pressing at 240 ('tak')
-        p["scab_off"] = tuple(Vector(SAYA_BIKI) * ease((sf - 240) / 8.0, "io"))   # left hand eases the scabbard forward
+        p["thumb"] = 0.85 + 0.15 * ease((sf - 240) / 6.0, "io")            # v4.1: thumb already on the tsuba at 240 (tak)
+        p["scab_off"] = tuple(Vector(SAYA_BIKI) * (0.55 + 0.45 * ease((sf - 240) / 8.0, "io")))   # v4.1: saya-biki already under way at the cut (thumb clears the belly)
         p["lh_scab_z"] = C07_GRIP_Z           # fist further back on the scabbard: the thumb spans the gap to the tsuba
         k = 0.02 * (0.4 + 0.6 * ease((sf - 240) / 9.0, "io"))                 # koiguchi breaks at 240
         # the left thumb breaks the koiguchi first; the right hand arrives on the hilt at 258 (clean silhouette before that)
@@ -485,11 +517,88 @@ def hero_pose(sf):
     return hero_c15_16(sf)
 
 
+ENSO_STANCE = hand_pose(pel=(0.04, 0.05, 0.66), spine=(-24, 0, -22), head=(20, 0, -18), lf=(-0.04, 0.0, 0, 10),
+                        rf=(0.30, -0.16, 0.07, -25), rf_pitch=-25, lh_on_hilt=0, lh_on_scab=0, lh=(-0.32, 0.02, 0.78),
+                        lh_dir=(-0.1, 0.3, -0.95), l_pole=(-0.7, -0.2, -0.5), r_pole=(0.8, -0.3, -0.4))
+_ENSO = {}
+
+
+def enso_pose(lift):
+    """C04 stance with the kojiri at the stroke start (ENSO_R from her centre, lift m above the slab); IK-corrected."""
+    if lift not in _ENSO:
+        import act12
+        goal = H0 + Vector((math.cos(ENSO_THETA0) * ENSO_R, math.sin(ENSO_THETA0) * ENSO_R, lift + 0.003))
+        tgt = goal.copy()
+        for _ in range(5):
+            p = act12.club_strike(tgt, H0, 180.0, ENSO_STANCE, reach=0.78)
+            tip = solve(HERO, p, ("hand",))[0]["sword"] @ Vector((0, 0, 0.78))
+            tgt = tgt + (goal - tip)
+        _ENSO[lift] = p
+    return dict(_ENSO[lift])
+
+
+def ear_open_dir(m):
+    """World direction the ear opening faces (ear local +y), horizontal."""
+    d = m.to_3x3() @ Vector((0, 1, 0))
+    d.z = 0
+    return d.normalized()
+
+
+ZAN_EAR_SIDE = None
+
+
+def zanshin_ear(out, head, hpose, esegs, sf):
+    """C15: she walks away without looking back; the ear on MUTE's side turns to it (yaw solved per drawing, error
+    <= 15 deg); at 672 (MUTE settled, 1752) it swings back to the front over one drawing."""
+    global ZAN_EAR_SIDE
+    tgt = esegs["chest"].translation
+    if ZAN_EAR_SIDE is None:            # the ear on MUTE's side when she turns away (600) - the same ear all through C15
+        hp_, sw_ = hero_pose(600)
+        hs_ = solve(HERO, dict(hp_, **FINISHER_FORM), ("sheath", 0.0))[0]
+        p_ = {s_: hs_["head"] @ Vector((sx_ * 0.068, -0.008, 0.238)) for s_, sx_ in (("l", -1), ("r", 1))}
+        mt = esegs_at(600)["chest"].translation
+        ZAN_EAR_SIDE = min(p_, key=lambda s_: (p_[s_] - mt).length)
+    best = None
+    for side in (ZAN_EAR_SIDE,):
+        base = out[f"hero_ear_{side}"].translation
+        want = Vector((tgt.x - base.x, tgt.y - base.y, 0)).normalized()
+        for yaw in range(-40, 181, 2):
+            q = dict(hpose)
+            q[f"ear_{side}"] = float(yaw)
+            m = xiyin.ears_ahoge(head, q)[f"hero_ear_{side}"]
+            err = math.degrees(ear_open_dir(m).angle(want))
+            if best is None or err < best[0]:
+                best = (err, side, yaw, m)
+    err, side, yaw, m = best
+    if sf >= 672:
+        k = ease((sf - 672) / 3.0, "io")
+        q = dict(hpose)
+        q[f"ear_{side}"] = yaw * (1 - k)
+        m = xiyin.ears_ahoge(head, q)[f"hero_ear_{side}"]
+    out[f"hero_ear_{side}"] = m
+
+
+def kojiri_dust(sf, scab):
+    """B12 stone dust on the kojiri, kept through C04; used up by the enso stroke (gone at 108)."""
+    if scab is None or sf >= ENSO_F[1]:
+        return Matrix.Diagonal((0, 0, 0, 1))
+    return scab @ Matrix.Translation((0, 0, 0.78 - 0.03))
+
+
+# noto (C05 and C14): the scabbard is swung forward to take the blade; v4.1 fix: angles / offset re-fitted to the
+# 1.40 m body so the scabbard and the sheathed blade stay clear of her chest, belly and right forearm
+NOTO_YAW = -65.0                   # v3: -75
+NOTO_SPINE = (6, 0, 18)            # v3: (6, 0, 24)
+NOTO_POLE = (0.9, 0.0, 0.7)        # v3: (0.8, 0.2, 0.6)
+NOTO_OFF = (-0.07, 0.06, 0.0)      # left hand eases the koiguchi out and forward (saya-biki) for the noto
+NOTO_TIPK = 0.74                   # blade out of the scabbard (m) when its tip enters the koiguchi (v3 sword: 0.78)
+
+
 def hero_c05_noto(sf):
     """C05: keeps the seal, then sheathes on 3s while the plaza peels away; C06: DIVINE (sheathed)."""
     seal = hero_base(SEAL_SWORD, H0, 180)
     st = hero_base(DIVINE, H0, 180)
-    st.update(scab_yaw=-75.0, rh_on_hilt=1, lh_on_scab=1, spine=(6, 0, 24), r_pole=(0.8, 0.2, 0.6))
+    st.update(scab_yaw=NOTO_YAW, rh_on_hilt=1, lh_on_scab=1, spine=NOTO_SPINE, r_pole=NOTO_POLE, scab_off=NOTO_OFF)
     pre = dict(st)
     pre["rh_on_hilt"] = 0
     pre["rh"], pre["rh_dir"], pre["rh_up"] = sheath_hand(st, 0.75)
@@ -497,7 +606,7 @@ def hero_c05_noto(sf):
         up = dict(pre)
         up.update(rh=(0.30, 0.45, 1.10), rh_dir=(-0.35, 0.35, 0.87), rh_up=(0, 1, 0))
         tipdown = dict(pre)
-        tipdown["rh"], tipdown["rh_dir"], tipdown["rh_up"] = sheath_hand(st, 0.78)
+        tipdown["rh"], tipdown["rh_dir"], tipdown["rh_up"] = sheath_hand(st, NOTO_TIPK)
         p = track([(120, seal, "io"), (147, seal, "io"), (153, up, "io"), (156, tipdown, "io"), (159, pre, "io")], sf)
         p["rh_on_hilt"] = 0
         return p, ("hand",)
@@ -528,6 +637,10 @@ def hero_c08(sf):
     w = 1.0 - ease((sf - 264) / 10.0, "io")
     p["scab_off"] = tuple(Vector(SAYA_BIKI) * w)     # scabbard settles back during the dash
     p["lh_scab_z"] = 0.05 + (C07_GRIP_Z - 0.05) * w
+    if 265 <= sf < 272:          # v4.1 fix: the left fist slides down the saya and the saya swings out a little in the dash
+        k = min(1.0, max(0.0, (sf - 266) / 2.0))     # (keeps the 1.40 m body's left forearm clear of the scabbard)
+        p["lh_scab_z"] += 0.06 - 0.03 * k
+        p["scab_yaw"] = p.get("scab_yaw", 0.0) + (-12.0 - 6.0 * k) * math.sin(math.pi * (sf - 265) / 7.0)
     return p, sw
 
 
@@ -616,7 +729,7 @@ def _hero_c11(sf):
 def hero_c14(sf):
     zan = hero_base(ZANSHIN, ZAN, 192)
     st = hero_base(STAND_SHEATH, ZAN, 192)
-    st.update(scab_yaw=-75.0, spine=(6, 0, 24), head=(10, 0, -8), pel_rot=(0, 0, 10), r_pole=(0.8, 0.2, 0.6))
+    st.update(scab_yaw=NOTO_YAW, spine=NOTO_SPINE, head=(10, 0, -8), pel_rot=(0, 0, 10), r_pole=NOTO_POLE, scab_off=NOTO_OFF)
     pre = dict(st)
     pre["rh_on_hilt"] = 0
     pre["rh"], pre["rh_dir"], pre["rh_up"] = sheath_hand(st, 0.75)
@@ -624,9 +737,13 @@ def hero_c14(sf):
         up = dict(pre)
         up.update(rh=(0.30, 0.45, 1.10), rh_dir=(-0.35, 0.35, 0.87), rh_up=(0, 1, 0))   # blade raised in front first
         tipdown = dict(pre)
-        g, d, u = sheath_hand(st, 0.78)
+        g, d, u = sheath_hand(st, NOTO_TIPK)
         tipdown.update(rh=g, rh_dir=d, rh_up=u)
-        p = track([(552, zan, "io"), (562, up, "io"), (568, tipdown, "io"), (572, pre, "io")], sf)
+        # v4.1: a small chiburi first (habit - there is no blood on stone and armour), then the noto as before
+        chib_up = dict(zan, rh=(0.52, 0.30, 1.08), rh_dir=(0.55, 0.35, 0.76), rh_up=(0, 0, 1))
+        chib_snap = dict(zan, rh=(0.70, 0.22, 0.78), rh_dir=(0.80, 0.05, -0.60), rh_up=(0, 0, 1))
+        p = track([(552, zan, "io"), (554, chib_up, "in"), (556, chib_snap, "out"), (558, chib_snap, "io"), (562, up, "io"),
+                   (568, tipdown, "io"), (572, pre, "io")], sf)
         p["rh_on_hilt"] = 0
         p["lh_on_scab"] = 1
         return p, ("hand",)
@@ -635,7 +752,8 @@ def hero_c14(sf):
     if sf < 588:      # last 4 frames: on 1s, fast to home
         return dict(st), ("sheath", 0.45 * (1 - ease((sf - 583) / 5.0, "in")))
     p = dict(st)
-    p["scab_yaw"] = -75.0 + (75.0 + SCAB_YAW_WALK) * ease((sf - 588) / 12.0, "io")
+    p["scab_yaw"] = NOTO_YAW + (SCAB_YAW_WALK - NOTO_YAW) * ease((sf - 588) / 12.0, "io")
+    p["scab_off"] = lerpv(NOTO_OFF, (0.0, 0.0, 0.0), ease((sf - 588) / 12.0, "io"))
     p["scab_pitch"] = SCAB_PITCH_WALK * ease((sf - 588) / 12.0, "io")       # settle the scabbard lower (wrap-up item 4)
     p["spine"] = lerpv(st["spine"], STAND_SHEATH["spine"], ease((sf - 588) / 12.0, "io"))
     p["hair"] = (sf - 588) * 0.15
@@ -643,7 +761,7 @@ def hero_c14(sf):
     return p, ("sheath", 0.0)
 
 
-WALK = (609, ZAN, 192, 5, 0.45, 12.0)
+WALK = (609, ZAN, 192, 5, 0.40, 12.0)     # v4: 1.40 m stride
 SCAB_YAW_WALK = -30.0     # and swung out so it foreshortens in the C15 camera (wrap-up item 4)
 SCAB_PITCH_WALK = 10.0    # C15/C16: scabbard 10 deg lower than worn; projected length in C15 -35% (no "pole" through the hips)
 
@@ -671,6 +789,9 @@ def _hero_c15_16(sf):
                 p["rh"], p["rh_dir"], p["rh_up"] = lerpv(g, w0["rh"], e), lerpv(d, w0["rh_dir"], e), lerpv(u, w0["rh_up"], e)
         else:
             p = walk_pose(sf, *WALK)
+        if sf < 630:                     # de-AI pass: the head keeps the zanshin angle through the blink (612-620), then settles
+            k = ease((sf - 621) / 9.0, "io") if sf >= 621 else 0.0
+            p["head"] = tuple(a + (b - a) * k for a, b in zip(st["head"], p["head"]))
         p["hair"] = sf * 0.12
         p["hair_wind"] = 1.0
         return p, ("sheath", 0.0)
@@ -678,7 +799,6 @@ def _hero_c15_16(sf):
     s0 = min(sf, 696)
     t = (s0 - 672) / 24.0
     p["head"] = (-4 - 3 * ease(t, "io"), 0, 0)
-    p["blink"] = ease((s0 - 681) / 12.0, "io") if s0 >= 681 else 0.0
     p["mouth"] = 0.6 * (1 - ease((s0 - 672) / 15.0, "io"))
     p["hair"] = s0 * 0.12
     p["hair_wind"] = 1.0
@@ -853,9 +973,9 @@ def slash_plane_geom(idx):
     for j in range(N + 1):
         t = j / N
         a = a0 + (a1 - a0) * t
-        w = math.sin(math.pi * t)
+        w = 0.11 * (1.0 - t) ** 0.85 + 0.004            # v4 ink brush stroke: thick at the start, thin at the end
         dirv = u * math.cos(a) + v * math.sin(a)
-        vs.append(tuple(piv + dirv * (0.90 - 0.07 * w - 0.003)))
+        vs.append(tuple(piv + dirv * (0.90 - w)))
         vs.append(tuple(piv + dirv * 0.90))
     for j in range(N):
         fs.append((2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2))
@@ -874,37 +994,21 @@ def slash_matrix(idx, sf):
 
 
 # =============================================================================== character state at sample frame
-def hair_objects(head, hpose, ph):
-    out = {}
-    w = hpose.get("hair_wind", 0.0)
-    m = head @ Matrix.Translation((0, -0.105, 0.20))
-    for i in range(3):
-        sway = math.sin(ph + i * 0.9) * 0.18 * abs(w) + (0.25 * w if w < 0 else 0)
-        side = math.sin(ph * 0.7 + i * 1.3) * 0.15 * abs(w)
-        m = m @ Matrix.Rotation(-0.45 - 0.15 * i - sway, 4, "X") @ Matrix.Rotation(side, 4, "Y")
-        out[f"hero_tail{i + 1}"] = m
-        m = m @ Matrix.Translation((0, 0, -(0.14 - 0.01 * i)))
-    for side, sx in (("l", -1), ("r", 1)):
-        sway = math.sin(ph * 1.1 + (0 if side == "l" else 1.7)) * 0.20 * abs(w)
-        out[f"hero_lock_{side}"] = (head @ Matrix.Translation((sx * 0.088, 0.055, 0.17)) @ Matrix.Rotation(0.10 + sway, 4, "X")
-                                    @ Matrix.Rotation(sx * 0.08, 4, "Y"))
-    return out
-
-
 HAIR_RATE = 0.10
 
 
 def hair_phase(f, s, hpose):
-    """Hair tips run on 1s while time runs (secondary motion), frozen during the stop / holds."""
+    """v4: hair secondary motion on 2s while time runs, frozen during the stop / holds."""
     bt = C.beat_of(f)
-    if C.time_running(f) and bt not in ("hold", "slow", "card"):
-        return hpose.get("hair", 0.0) + (f - s) * HAIR_RATE
-    return hpose.get("hair", 0.0)
+    return xiyin.hair_phase_2s(f, s, hpose, C.time_running(f) and bt not in ("hold", "slow", "card"))
 
 
 def axe_matrix(sf, esegs):
     ground = Matrix.Translation((1.35, -0.85, 0.032)) @ Matrix.Rotation(math.radians(30), 4, "Z") @ \
         Matrix.Rotation(math.pi / 2, 4, "X") @ Matrix.Rotation(math.pi / 2, 4, "Z")
+    if sf < 30:     # v4: knocked away in B16, it comes down out of the sky and lands here at C01 frame 30 (global 1110)
+        import act12
+        return act12.axe_world(sf + 1080)
     if sf < 14:
         return esegs["r_hand"]
     if sf >= 30:
@@ -918,6 +1022,14 @@ def axe_matrix(sf, esegs):
     return Matrix.Translation(loc) @ r0.slerp(r1, ease(t, "in")).to_matrix().to_4x4()
 
 
+FINISHER_FORM = dict(sleeve=1.0, tasuki=1.0, beads=8.0, eye_open=1.0)     # v4: the finisher is played in form B
+
+
+def hair_objects(head, hpose, ph):
+    """v4: XIYIN waist-length hair (3 sheets x 2 segments)."""
+    return xiyin.hair(head, hpose, ph)
+
+
 def char_state(sf):
     epose = enemy_pose(sf)
     epose, esegs, einfo = solve_enemy(epose)
@@ -929,6 +1041,10 @@ def char_state(sf):
             blade_scale = sword[1]
     else:
         sw = ("sheath", sword[1])
+    hpose = dict(hpose)
+    hpose.update(FINISHER_FORM)
+    hpose.setdefault("tail_ph", 0.0)
+    hpose["tail_ph"] = hpose.get("tail_ph", 0.0) + sf * 0.07
     hsegs, hinfo = solve(HERO, hpose, sw)
     out = {}
     hide = Matrix.Diagonal((0, 0, 0, 1))
@@ -939,21 +1055,23 @@ def char_state(sf):
     out["sword_hilt"] = sm
     out["sword_tsuba"] = sm
     out["sword_blade"] = sm @ Matrix.Diagonal((1, 1, blade_scale, 1))
-    out["hero_scabbard"] = scab_matrix(HERO, hpose)
+    # v4: the blade stays in the scabbard until C07 (global 1320): before local 240 the scabbard is the sword's own frame
+    # (sheathed sword used as a brush / club); at k = 0 this equals the waist scabbard, so the hand-over is continuous
+    out["hero_scabbard"] = sm if sf < 240 else scab_matrix(HERO, hpose)
     head = hsegs["head"]
-    out.update(hair_objects(head, hpose, hpose.get("hair", 0.0)))
+    out.update(xiyin.extras(hsegs, hpose, scab_matrix(HERO, hpose), hpose.get("hair", 0.0)))
+    if 600 <= sf < 675:                       # v4.1 zanshin ear: one ear keeps pointing at MUTE until it settles (672)
+        zanshin_ear(out, head, hpose, esegs, sf)
     mo = hpose.get("mouth", 0.0)
     hinge = Vector((0, 0.0, 0.11))
     out["hero_jaw"] = head @ Matrix.Translation(hinge) @ Matrix.Rotation(math.radians(-2.0 * mo), 4, "X") @ Matrix.Translation(-hinge)
     out["hero_mouth"] = head @ Matrix.Translation((0, 0.099, 0.091 - 0.002 * mo)) @ Matrix.Diagonal((1.0, 1.0, 0.35 + 1.6 * mo, 1))
-    for side, sx in (("l", -1), ("r", 1)):
-        b = hpose.get("blink", 0.0)
-        out[f"hero_lid_{side}"] = (head @ Matrix.Translation((sx * 0.038, 0.106, 0.153)) @ Matrix.Rotation(-0.25, 4, "X")
-                                   @ Matrix.Diagonal((1, 1, 0.22 + 0.80 * b, 1)))
+    out.update(xiyin.lid_matrices(head, hpose.get("blink", xiyin.LID_E0)))     # de-AI pass: lids scaled with the v4 head
     out["hero_l_thumb"] = thumb_matrix(hpose, sw, hsegs)
     for k, m in esegs.items():
         if k != "sword" and m is not None:
             out["enemy_" + k] = m
+    out["enemy_kuwagata"] = esegs["head"]
     ch = esegs["chest"]
     crack = ease(min(1.0, (sf - 590) / 10.0), "out") if sf >= 590 else 0.0
     for side, sx in (("l", -1), ("r", 1)):
@@ -964,17 +1082,11 @@ def char_state(sf):
     out["enemy_axe"] = axe_matrix(sf, esegs)
     for i in range(len(SLASH_SLOTS)):
         out[f"fx_slash{i}"] = slash_matrix(i, sf)
-    R = circle_radius(sf)
-    cm = Matrix.Translation((H0.x, H0.y, 0.004)) @ Matrix.Diagonal((max(R, 1e-4), max(R, 1e-4), 1, 1))
+    cm = Matrix.Translation((H0.x, H0.y, 0.004))      # v4.1 enso: stone dust on the slab, stays (no expansion)
     arc = arc_len(sf)
     for j in range(N_ARC):
-        out[f"fx_arc{j:02d}"] = cm if (R > 0 and arc >= 15.0 * (j + 1) - 1e-6) else hide
-    out["fx_circle"] = cm if (R > 0 and sf >= MOTE_T["arc_end"]) else hide
-    if R > 0 and sf >= MOTE_T["arc_end"]:
-        rise = ease((min(sf, 108) - 96) / 12.0, "out")
-        out["fx_shide"] = Matrix.Translation((H0.x, H0.y, 0.004)) @ Matrix.Diagonal((R, R, max(rise, 1e-4), 1))
-    else:
-        out["fx_shide"] = hide
+        out[f"fx_arc{j:02d}"] = cm if arc >= DG.ENSO_SEG_DEG * (j + 1) - 1e-6 else hide
+    out["hero_kojiri_dust"] = kojiri_dust(sf, out.get("hero_scabbard"))
     out["origin_mote"] = mote_matrix(sf)
     if 192 <= sf < 240:   # C06 test: chrome probe sphere at the tsuba
         out["fx_probe"] = sm @ Matrix.Translation((0.0, 0.07, 0.0))
@@ -987,28 +1099,24 @@ def char_state(sf):
 
 # =============================================================================== seal: mote + one-stroke circle + shide barrier
 MOTE_T = C.MOTE
-N_ARC = 24
+N_ARC = 25
 MOTE_TIP = MOTE_LAND = None
 ARC_THETA0 = 0.0
 R0 = 0.5
 
 
+ENSO_R = 1.1                       # v4.1: enso radius (arm + sheathed sword), she stands at the centre
+ENSO_THETA0 = math.radians(-125.0)  # stroke start: in front of her right foot (she faces south)
+ENSO_SPAN = 375.0                  # full circle + 15 deg overshoot past the start
+ENSO_F = (96, 108)                 # one stroke; the frame it ends (108) = time stop
+
+
 def arc_len(sf):
-    """Degrees of the first circle stroke (monotonic 0 -> 360 over 84..96)."""
-    if sf < MOTE_T["land"]:
+    """Degrees of the enso stroke: 0 before 96, strictly increasing 96..108 (speeds up a little), 375 from 108 on."""
+    if sf < ENSO_F[0]:
         return 0.0
-    return 360.0 * min(1.0, (sf - MOTE_T["land"]) / float(MOTE_T["arc_end"] - MOTE_T["land"]))
-
-
-def circle_radius(sf):
-    if sf < MOTE_T["land"] or sf >= 600:
-        return 0.0
-    if sf < MOTE_T["arc_end"]:
-        return R0
-    R = R0 + (6.0 - R0) * ease((min(sf, 108) - MOTE_T["arc_end"]) / float(108 - MOTE_T["arc_end"]), "out")
-    if sf >= 588:
-        R *= max(0.0, 1 - (sf - 587) / 12.0)
-    return R
+    t = min(1.0, (sf - ENSO_F[0]) / float(ENSO_F[1] - ENSO_F[0]))
+    return ENSO_SPAN * t ** 1.2
 
 
 def mote_pos(sf):
@@ -1123,11 +1231,13 @@ def halo_angle(i, f):
 
 
 def halo_split_alpha(i):
-    """Arc start angle (ring-local) so that at the stop the split line is vertical (world x = 0)."""
+    """Ring-local angle that points straight up at the stop: the split line and every ring's marker feature
+    (nail / gap / long tooth / cusp / leaf tip) are placed here, i.e. the initial phase is solved backwards from 228."""
     return math.pi / 2 - halo_angle(i, C.HALO_STOP - 1)
 
 
-N_SHARD = 6
+N_SHARD = 6          # max shards per half (ring (4) = 4 crescents per half)
+n_shard = DG.n_shard
 
 
 def halo_half_matrix(i, side, f):
@@ -1142,8 +1252,8 @@ def halo_half_matrix(i, side, f):
 
 
 def shard_center_local(i, side, j):
-    a = halo_split_alpha(i) + (0 if side == 0 else math.pi) + (j + 0.5) * math.pi / N_SHARD
-    R = HALO_R[i]
+    a = halo_split_alpha(i) + (0 if side == 0 else math.pi) + (j + 0.5) * math.pi / n_shard(i)
+    R = HALO_R[i] - (0.45 if DG.HALO_RING[i] == "arcs" else 0.0)
     return Vector((R * math.cos(a), R * math.sin(a), 0.0))
 
 
@@ -1155,12 +1265,21 @@ def halo_shard_matrix(i, side, j, f):
         return halo_half_matrix(i, side, f)
     dt = f - ts + 1
     M0 = halo_half_matrix(i, side, ts - 1)
+    cl = shard_center_local(i, side, j)
+    if DG.HALO_RING[i] == "arcs":            # the 8 crescents: petals - tiny start speed, strong drag, flutter, linger
+        tau, vt = 10.0, 0.020 + 0.003 * j
+        drop = vt * (dt - tau * (1 - math.exp(-dt / tau)))
+        sway = 0.22 * math.sin(dt * 0.16 + 1.7 * j + 3 * side) * (1 - math.exp(-dt / 14.0))
+        spin = Matrix.Rotation(0.05 * math.sin(dt * 0.11 + j), 4, Vector((1.0, 0.2, 0.0)).normalized()) @ \
+            Matrix.Rotation(0.02 * dt * (1 if j % 2 else -1), 4, "Z")
+        sc = 1.0 if dt < 27 else max(0.0, 1.0 - (dt - 27) / 25.0)     # fall 588-620, gone by ~640
+        local = Matrix.Translation(cl) @ spin @ Matrix.Diagonal((sc, sc, sc, 1)) @ Matrix.Translation(-cl)
+        return Matrix.Translation((sway, 0, -drop)) @ M0 @ local
     tau, vt = 7.0, 0.035 + 0.004 * ((i * 7 + j * 3) % 5)      # small start speed, air drag, drifts down like petals
     drop = vt * (dt - tau * (1 - math.exp(-dt / tau)))
     sway = 0.06 * math.sin(dt * 0.25 + j + i) * (1 - math.exp(-dt / 10.0))
-    cl = shard_center_local(i, side, j)
     spin = Matrix.Rotation(0.035 * dt * (1 if (i + j) % 2 else -1), 4, Vector((0.3, 1.0, 0.2)).normalized())
-    sc = 1.0 if dt < 24 else max(0.0, 1.0 - (dt - 24) / 24.0)
+    sc = 1.0 if dt < 16 else max(0.0, 1.0 - (dt - 16) / 16.0)
     local = Matrix.Translation(cl) @ spin @ Matrix.Diagonal((sc, sc, sc, 1)) @ Matrix.Translation(-cl)
     return Matrix.Translation((sway, 0, -drop)) @ M0 @ local
 
@@ -1171,32 +1290,22 @@ def env_state(f):
         out[f"env_layer{i}"] = Matrix.Translation(layer_offset(i, f))
     for i in range(len(HALO_R)):
         for side in (0, 1):
-            for j in range(N_SHARD):
+            for j in range(n_shard(i)):
                 out[f"fx_halo{i}_{side}_s{j}"] = halo_shard_matrix(i, side, j, f)
     for i in range(len(PARTS)):
         out[PART_NAMES[i]] = part_matrix(i, f)
     for i in range(len(BIRDS)):
         for k, m in bird_mats(i, f).items():
             out[f"fx_bird{i}_{k}"] = m
-    # haze bands between separating plaza layers (C05) and again while they fly back
-    for b in range(len(LAYER_BANDS) - 1):
-        o1, o2 = layer_offset(b, f), layer_offset(b + 1, f)
-        sep = abs(o1.y - o2.y)
-        vis = min(1.0, sep / 6.0) * (1.0 if f < 186 or f >= 588 else max(0.0, 1.0 - (f - 186) / 6.0))
-        if vis <= 0.0:
-            out[f"fx_haze{b}"] = Matrix.Diagonal((0, 0, 0, 1))
-        else:
-            mid = (o1 + o2) * 0.5
-            out[f"fx_haze{b}"] = Matrix.Translation(Vector((0, LAYER_BANDS[b][1], 0.7 + 0.25 * b)) + mid) @ Matrix.Diagonal((1, vis, 1, 1))
     # sea-like mirror: texture-space driver moves until the halo stops (228), then the surface is frozen
     ft = min(f, C.HALO_STOP - 1)
     out["fx_wavectrl"] = Matrix.Translation((0.03 * ft, 0.021 * ft, 0.0))
     if 120 <= f < 600:
         z = -0.003 - (0.6 * ease((f - 587) / 12.0, "in") if f >= 588 else 0.0)
-        out["fx_mirror"] = Matrix.Translation((0, 0, z))
+        out["fx_mirror"] = Matrix.Translation((H0.x, H0.y, z))      # v4.1: centred on the enso (it spread from there)
     else:
         out["fx_mirror"] = Matrix.Diagonal((0, 0, 0, 1))
-    out["fx_stars"] = Matrix.Translation(H0) if 126 <= f < 599 else Matrix.Diagonal((0, 0, 0, 1))
+    out.update(naijin.state(f))                          # v4.1 inner sanctuary (replaces the v4 gold screens)
     out["fx_cut"] = Matrix.Identity(4) if C.CUT_F <= f < 480 else Matrix.Diagonal((0, 0, 0, 1))
     return out
 
@@ -1232,18 +1341,26 @@ def handheld(f, amp=0.004):
 
 
 HEAD_C02 = HEAD_C16 = TSUBA_C07 = None
+HEADC_C06 = HEADC_C12 = None            # v4.1: head centres used to put her head on the halo knob
 
 
 def init_refs():
-    global HEAD_C02, HEAD_C16, TSUBA_C07, COLLAPSE_AXIS, COLLAPSE_C
+    global HEAD_C02, HEAD_C16, TSUBA_C07, COLLAPSE_AXIS, COLLAPSE_C, HEADC_C06, HEADC_C12
     HEAD_C02 = solve(HERO, hero_pose(36)[0], ("sheath", 0.0))[0]["head"]
     HEAD_C16 = solve(HERO, hero_pose(672)[0], ("sheath", 0.0))[0]["head"]
     hp252, sw252 = hero_pose(252)             # after the saya-biki push (wrap-up item 4)
     TSUBA_C07 = solve(HERO, hp252, sw252)[0]["sword"].translation.copy()
     COLLAPSE_C = chest_center(esegs_at(C.TIME_STOP[0]))
+    for nm, fr in (("C06", 228), ("C12", 480)):
+        hp_, sw_ = hero_pose(fr)
+        hc = solve(HERO, hp_, sw_)[0]["head"] @ (Vector((0.0, 0.02, 0.12)) * HERO.s)
+        if nm == "C06":
+            HEADC_C06 = hc
+        else:
+            HEADC_C12 = hc
     global MOTE_TIP, MOTE_LAND, ARC_THETA0, R0
     sw = solve(HERO, hero_pose(MOTE_T["drip"])[0], ("hand",))[0]["sword"]
-    MOTE_TIP = sw @ Vector((0, 0, 0.75 + 0.01))
+    MOTE_TIP = sw @ Vector((0, 0, 0.78 + 0.008))          # v4: the kojiri (club mode: scabbard = sword frame)
     MOTE_LAND = Vector((MOTE_TIP.x, MOTE_TIP.y, 0.009))
     dv = MOTE_LAND - H0
     ARC_THETA0 = math.atan2(dv.y, dv.x)
@@ -1253,6 +1370,7 @@ def init_refs():
     for i in range(len(SLASH_SLOTS)):
         vs, _ = slash_plane_geom(i)
         SLASH_CENTERS[i] = sum((Vector(v) for v in vs), Vector()) / len(vs)
+    naijin.init(COLLAPSE_C)
 
 
 def camera_state(f):
@@ -1272,15 +1390,19 @@ def camera_state(f):
     if cid in ("C03", "C13"):
         return look((0, -20, 1.6), (0, 0, 1.6), 50)
     if cid == "C04":
+        # v4.1: high front three-quarter so the whole enso (r 1.1 m) is on the slab in frame while she draws it
         e = ease(t, "io")
-        return look(Vector((0.9, -8.3, 1.15)).lerp(Vector((0.9, -8.3, 1.6)), e), Vector((0, -5, 1.12)).lerp(Vector((0, -5, 1.2)), e), 50)
+        return look(Vector((0.95, -7.30, 1.95)).lerp(Vector((0.92, -7.22, 2.02)), e), Vector((0.0, -5.15, 0.50)), 43)
     if cid == "C05":
         e = ease(t, "io")
         eye = Vector((1.3, -9.0, 1.5)).lerp(Vector((2.6, -12.5, 5.0)), e)
         tgt = Vector((0, -4.0, 1.4)).lerp(Vector((0, -3.0, 1.6)), e)
         return look(eye, tgt, 24 + 6 * e)
     if cid == "C06":
-        return look((0.85, -6.45, 0.12), (0.0, -5.0, 1.20), 26)
+        # v4.1: worm's-eye on the line knob -> her head, so her head sits exactly on the halo's knob seat (cheat list)
+        d = (HEADC_C06 - HALO_C).normalized()
+        t_ = (HEADC_C06.z - 0.10) / -d.z
+        return look(HEADC_C06 + d * t_, HALO_C, 24)
     if cid == "C07":
         g = TSUBA_C07
         # wrap-up item 4: side-on from her left (outside), slightly above -> thumb on the tsuba reads in silhouette
@@ -1303,7 +1425,14 @@ def camera_state(f):
             tgt = a.lerp(b, 0.15 + 0.85 * ease(tt, "out3")) + Vector((over, over, 0))
         return look(eye, tgt, 38)
     if cid == "C09":
-        a = math.radians(-80 + 330 * (f - 288) / 59.0)
+        # v4 item: the orbit only advances on non-hit-stop frames (attacker and camera stop together); 330 deg in total,
+        # same first and last camera as v3
+        hs = set()
+        for h0, h1 in (C.HITSTOP[h] for h in (300, 312, 324, 336)):
+            hs.update(range(h0, h1))
+        m = sum(1 for x in range(289, f + 1) if x not in hs)
+        M = sum(1 for x in range(289, 348) if x not in hs)
+        a = math.radians(-80 + 330 * m / float(M))
         eye = Vector((cc.x + math.cos(a) * 3.3, cc.y + math.sin(a) * 3.3, 1.30))
         return look(eye, cc + Vector((0, 0, -0.1)), 28)
     if cid == "C10":
@@ -1318,18 +1447,22 @@ def camera_state(f):
             eye.y = -3.5
         lens = 32 + 10 * math.sin(math.pi * e)
         bw = ease((f - 378) / 18.0, "io")      # settle on a low shot from behind the paper enemy, hero above
-        eye = eye.lerp(Vector((0.35, 2.55, 1.85)), bw)
-        tgt = tgt.lerp(Vector((0.0, -1.0, 1.75)), bw)
+        eye = eye.lerp(Vector((-1.15, -4.6, 1.25)), bw)      # v4: in front of the screen the enemy is pasted on
+        tgt = tgt.lerp(Vector((0.0, -0.4, 1.75)), bw)
         return look(eye, tgt, lens + (28 - lens) * bw + 26 * math.sin(math.pi * bw))
     if cid == "C11":
-        tt = ease(min(1.0, max(0.0, (f - 410) / 24.0)), "io")
+        # v4 item: the camera holds still through the apex hold (408-416) and through the 420 hit-stop (421-425)
+        eff = 417 if f <= 417 else (f if f <= 420 else (420 if f <= 424 else f - 4))     # still on 421-424 (= the hit-stop frames)
+        tt = ease(min(1.0, max(0.0, (eff - 417) / 24.0)), "io")
         eye = Vector((0.0, -5.6, 2.5)).lerp(Vector((0.0, -5.0, 1.0)), tt)
         tgt = Vector((0.0, -1.0, 1.6)).lerp(Vector((0.0, -1.2, 0.95)), tt)
-        return look(eye, tgt, 33 + 7 * tt)
+        return look(eye, tgt, 40 + 2 * tt)
     if cid == "C12":
-        ctr = Vector((0.35, -2.2, 1.05))
-        eye0 = Vector((-0.55, -5.9, 1.05))
-        return look(eye0 + (ctr - eye0) * 0.05 * ease(t, "io"), ctr, 40)
+        # v4.1: high, behind the halo on the line head -> knob: her head sits inside the hollow knob seat (head halo);
+        # slow push along that line (cheat list)
+        d = (HALO_C - HEADC_C12).normalized()
+        eye0 = HALO_C + d * 1.9
+        return look(eye0 - d * 0.10 * ease(t, "io"), HEADC_C12, 85)
     if cid == "C14":
         a, b = shake(f, 590, 0.012, 10)      # C14 (40mm medium close): sharp, decays by 599
         return look((-1.3, -5.2, 1.2), (0.0, -2.4, 1.1), 40, sx=a, sy=b)

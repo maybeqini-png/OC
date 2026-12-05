@@ -1,6 +1,7 @@
 {
  "fps": 24,
- "frames": 720,
+ "frames": 1800,
+ "finisher_offset": 1080,
  "units": "metres, Blender Z-up",
  "lights": {
   "plaza_sun": {
@@ -16,9 +17,9 @@
   },
   "domain_backlight": {
    "direction_to_light": [
-    0.0,
-    0.9404,
-    0.3401
+    0.8384,
+    -0.5038,
+    0.2079
    ],
    "rotation_animated": false,
    "energy": "3.2 * domain"
@@ -51,16 +52,1312 @@
  },
  "cuts": [
   {
-   "cut": "C01",
+   "cut": "A01",
    "frames": [
     0,
-    36
+    72
+   ],
+   "shot": "extreme wide, low 24mm, locked: empty sando, MUTE seated on the haiden steps like a statue, leaves, birds",
+   "card": false,
+   "camera_motion": "locked",
+   "start": {
+    "frame": 0,
+    "location_m": [
+     1.4,
+     -12.8,
+     0.42
+    ],
+    "look_at_m": [
+     0.0,
+     4.6,
+     2.2
+    ],
+    "rotation_euler_xyz_deg": [
+     95.822,
+     -0.0,
+     4.6
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 71,
+    "location_m": [
+     1.4,
+     -12.8,
+     0.42
+    ],
+    "look_at_m": [
+     0.0,
+     4.6,
+     2.2
+    ],
+    "rotation_euler_xyz_deg": [
+     95.822,
+     -0.0,
+     4.6
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "A02",
+   "frames": [
+    72,
+    108
+   ],
+   "shot": "boots close-up, low: her boot lands on the last stone step and stops",
+   "card": false,
+   "camera_motion": "locked, low",
+   "start": {
+    "frame": 72,
+    "location_m": [
+     0.78,
+     -15.75,
+     0.17
+    ],
+    "look_at_m": [
+     0.1,
+     -16.95,
+     0.1
+    ],
+    "rotation_euler_xyz_deg": [
+     87.095,
+     -0.0,
+     150.461
+    ],
+    "focal_mm": 50,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 107,
+    "location_m": [
+     0.78,
+     -15.1424,
+     0.17
+    ],
+    "look_at_m": [
+     0.1,
+     -16.3424,
+     0.1
+    ],
+    "rotation_euler_xyz_deg": [
+     87.095,
+     -0.0,
+     150.461
+    ],
+    "focal_mm": 50,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "A03",
+   "frames": [
+    108,
+    168
+   ],
+   "shot": "medium, tracking from behind: hands in the sleeves, walking up the sando; beads swing, tail sways",
+   "card": false,
+   "camera_motion": "tracks behind her",
+   "start": {
+    "frame": 108,
+    "location_m": [
+     0.48,
+     -17.8174,
+     1.1167
+    ],
+    "look_at_m": [
+     0.1,
+     -13.9674,
+     0.9167
+    ],
+    "rotation_euler_xyz_deg": [
+     87.041,
+     -0.0,
+     5.637
+    ],
+    "focal_mm": 35,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 167,
+    "location_m": [
+     0.48,
+     -16.153,
+     1.1103
+    ],
+    "look_at_m": [
+     0.1,
+     -12.303,
+     0.9103
+    ],
+    "rotation_euler_xyz_deg": [
+     87.041,
+     -0.0,
+     5.637
+    ],
+    "focal_mm": 35,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "A04",
+   "frames": [
+    168,
+    204
+   ],
+   "shot": "close-up front 85mm: half-closed eyes, one-sided smile, one ear turns forward",
+   "card": false,
+   "camera_motion": "locked on the face",
+   "start": {
+    "frame": 168,
+    "location_m": [
+     0.16,
+     -12.4577,
+     1.2908
+    ],
+    "look_at_m": [
+     0.1,
+     -13.4077,
+     1.2608
+    ],
+    "rotation_euler_xyz_deg": [
+     88.195,
+     -0.0,
+     176.386
+    ],
+    "focal_mm": 85,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 203,
+    "location_m": [
+     0.16,
+     -12.4714,
+     1.2972
+    ],
+    "look_at_m": [
+     0.1,
+     -13.4214,
+     1.2672
+    ],
+    "rotation_euler_xyz_deg": [
+     88.195,
+     -0.0,
+     176.386
+    ],
+    "focal_mm": 85,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "A05",
+   "frames": [
+    204,
+    228
+   ],
+   "shot": "title card 1: 'Oumagatoki' (higurashi cut off)",
+   "card": true,
+   "camera_motion": ""
+  },
+  {
+   "cut": "A06",
+   "frames": [
+    228,
+    300
+   ],
+   "shot": "low angle 24mm, slow tilt up: sound drains, magenta in the armour gaps, MUTE stands up; she reaches its waist",
+   "card": false,
+   "camera_motion": "tilt up from her to MUTE's head",
+   "start": {
+    "frame": 228,
+    "location_m": [
+     0.95,
+     0.85,
+     0.3
+    ],
+    "look_at_m": [
+     0.25,
+     2.3,
+     0.9
+    ],
+    "rotation_euler_xyz_deg": [
+     110.438,
+     -0.0,
+     25.769
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 299,
+    "location_m": [
+     0.95,
+     0.85,
+     0.3
+    ],
+    "look_at_m": [
+     0.0,
+     4.4,
+     2.4
+    ],
+    "rotation_euler_xyz_deg": [
+     119.745,
+     -0.0,
+     14.982
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "A07",
+   "frames": [
+    300,
+    360
+   ],
+   "shot": "two-shot side, locked: standoff, she tilts her head, ears up - hears nothing; tail stops",
+   "card": false,
+   "camera_motion": "locked side two-shot",
+   "start": {
+    "frame": 300,
+    "location_m": [
+     3.9,
+     0.7,
+     1.3
+    ],
+    "look_at_m": [
+     0.1,
+     3.3,
+     1.35
+    ],
+    "rotation_euler_xyz_deg": [
+     90.622,
+     -0.0,
+     55.62
+    ],
+    "focal_mm": 40,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 359,
+    "location_m": [
+     3.9,
+     0.7,
+     1.3
+    ],
+    "look_at_m": [
+     0.1,
+     3.3,
+     1.35
+    ],
+    "rotation_euler_xyz_deg": [
+     90.622,
+     -0.0,
+     55.62
+    ],
+    "focal_mm": 40,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B01",
+   "frames": [
+    360,
+    396
+   ],
+   "shot": "extreme wide: first horizontal sweep, she leans back half a step (edge 5-15 cm from her nose), lantern behind her split",
+   "card": false,
+   "camera_motion": "locked extreme wide",
+   "start": {
+    "frame": 360,
+    "location_m": [
+     -2.7,
+     0.9,
+     1.2
+    ],
+    "look_at_m": [
+     0.7,
+     3.4,
+     1.35
+    ],
+    "rotation_euler_xyz_deg": [
+     92.036,
+     -0.0,
+     -53.673
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 395,
+    "location_m": [
+     -2.7,
+     0.9,
+     1.2
+    ],
+    "look_at_m": [
+     0.7,
+     3.4,
+     1.35
+    ],
+    "rotation_euler_xyz_deg": [
+     92.036,
+     -0.0,
+     -53.673
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B02",
+   "frames": [
+    396,
+    444
+   ],
+   "shot": "close-up: glance at the broken lantern, back, smile widens",
+   "card": false,
+   "camera_motion": "follows the face",
+   "start": {
+    "frame": 396,
+    "location_m": [
+     0.6874,
+     2.9879,
+     1.2878
+    ],
+    "look_at_m": [
+     0.2374,
+     2.2379,
+     1.2378
+    ],
+    "rotation_euler_xyz_deg": [
+     86.728,
+     -0.0,
+     149.036
+    ],
+    "focal_mm": 60,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 443,
+    "location_m": [
+     0.6874,
+     2.9879,
+     1.2878
+    ],
+    "look_at_m": [
+     0.2374,
+     2.2379,
+     1.2378
+    ],
+    "rotation_euler_xyz_deg": [
+     86.728,
+     -0.0,
+     149.036
+    ],
+    "focal_mm": 60,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B03",
+   "frames": [
+    444,
+    492
+   ],
+   "shot": "medium tracking: sheathed sword taps MUTE's wrist and knee (two wooden 'ka')",
+   "card": false,
+   "camera_motion": "tracks her",
+   "start": {
+    "frame": 444,
+    "location_m": [
+     0.85,
+     -0.85,
+     1.3816
+    ],
+    "look_at_m": [
+     0.1375,
+     3.1625,
+     0.9149
+    ],
+    "rotation_euler_xyz_deg": [
+     83.467,
+     -0.0,
+     10.069
+    ],
+    "focal_mm": 32,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 491,
+    "location_m": [
+     1.2108,
+     0.1379,
+     1.3816
+    ],
+    "look_at_m": [
+     0.3359,
+     3.7059,
+     0.9149
+    ],
+    "rotation_euler_xyz_deg": [
+     82.76,
+     -0.0,
+     13.777
+    ],
+    "focal_mm": 32,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B04",
+   "frames": [
+    492,
+    540
+   ],
+   "shot": "low angle half-orbit: runs up the axe haft, kojiri taps the helmet ('ka' 3), flips over behind it",
+   "card": false,
+   "camera_motion": "half orbit around MUTE, low angle",
+   "start": {
+    "frame": 492,
+    "location_m": [
+     1.7355,
+     1.5317,
+     0.4
+    ],
+    "look_at_m": [
+     0.3,
+     2.8,
+     1.3108
+    ],
+    "rotation_euler_xyz_deg": [
+     115.43,
+     -0.0,
+     48.539
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 539,
+    "location_m": [
+     -1.7355,
+     1.5317,
+     0.4
+    ],
+    "look_at_m": [
+     -0.621,
+     4.497,
+     1.1847
+    ],
+    "rotation_euler_xyz_deg": [
+     103.913,
+     -0.0,
+     -20.599
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B05",
+   "frames": [
+    540,
+    576
+   ],
+   "shot": "medium: lands with her back to it, looks back, tail flick",
+   "card": false,
+   "camera_motion": "locked",
+   "start": {
+    "frame": 540,
+    "location_m": [
+     -3.5,
+     4.2,
+     1.0
+    ],
+    "look_at_m": [
+     -0.9,
+     4.55,
+     0.95
+    ],
+    "rotation_euler_xyz_deg": [
+     88.908,
+     -0.0,
+     -82.333
+    ],
+    "focal_mm": 40,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 575,
+    "location_m": [
+     -3.5,
+     4.2,
+     1.0
+    ],
+    "look_at_m": [
+     -0.9,
+     4.55,
+     0.95
+    ],
+    "rotation_euler_xyz_deg": [
+     88.908,
+     -0.0,
+     -82.333
+    ],
+    "focal_mm": 40,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B06",
+   "frames": [
+    576,
+    600
+   ],
+   "shot": "helmet close-up: the helmet turns slowly - no face under it",
+   "card": false,
+   "camera_motion": "follows the helmet",
+   "start": {
+    "frame": 576,
+    "location_m": [
+     -0.95,
+     4.9944,
+     2.2011
+    ],
+    "look_at_m": [
+     -0.0,
+     4.2444,
+     2.1511
+    ],
+    "rotation_euler_xyz_deg": [
+     87.634,
+     -0.0,
+     -128.29
+    ],
+    "focal_mm": 85,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 599,
+    "location_m": [
+     -1.044,
+     5.0601,
+     2.2057
+    ],
+    "look_at_m": [
+     -0.094,
+     4.3101,
+     2.1557
+    ],
+    "rotation_euler_xyz_deg": [
+     87.634,
+     -0.0,
+     -128.29
+    ],
+    "focal_mm": 85,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B07",
+   "frames": [
+    600,
+    624
+   ],
+   "shot": "medium: the backhand - 6 frames on 1s, hits her; 2 magenta-negative impact frames (review only)",
+   "card": false,
+   "camera_motion": "locked",
+   "start": {
+    "frame": 600,
+    "location_m": [
+     -3.7,
+     3.3,
+     1.25
+    ],
+    "look_at_m": [
+     -1.0,
+     4.75,
+     1.1
+    ],
+    "rotation_euler_xyz_deg": [
+     87.198,
+     -0.0,
+     -61.763
+    ],
+    "focal_mm": 32,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 623,
+    "location_m": [
+     -3.7,
+     3.3,
+     1.25
+    ],
+    "look_at_m": [
+     -1.0,
+     4.75,
+     1.1
+    ],
+    "rotation_euler_xyz_deg": [
+     87.198,
+     -0.0,
+     -61.763
+    ],
+    "focal_mm": 32,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B08",
+   "frames": [
+    624,
+    672
+   ],
+   "shot": "extreme wide: she flies into the haiden pillar and slides down",
+   "card": false,
+   "camera_motion": "locked extreme wide",
+   "start": {
+    "frame": 624,
+    "location_m": [
+     0.7,
+     2.2,
+     1.2
+    ],
+    "look_at_m": [
+     -1.9,
+     5.7,
+     0.9
+    ],
+    "rotation_euler_xyz_deg": [
+     86.064,
+     -0.0,
+     36.607
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 671,
+    "location_m": [
+     0.7,
+     2.2,
+     1.2
+    ],
+    "look_at_m": [
+     -1.9,
+     5.7,
+     0.9
+    ],
+    "rotation_euler_xyz_deg": [
+     86.064,
+     -0.0,
+     36.607
+    ],
+    "focal_mm": 24,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B09",
+   "frames": [
+    672,
+    720
+   ],
+   "shot": "insert close-up: a coral bead breaks, fragments bounce twice on the slab",
+   "card": false,
+   "camera_motion": "locked macro",
+   "start": {
+    "frame": 672,
+    "location_m": [
+     -1.76,
+     5.47,
+     0.208
+    ],
+    "look_at_m": [
+     -2.18,
+     6.02,
+     0.038
+    ],
+    "rotation_euler_xyz_deg": [
+     76.198,
+     -0.0,
+     37.367
+    ],
+    "focal_mm": 100,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 719,
+    "location_m": [
+     -1.76,
+     5.47,
+     0.208
+    ],
+    "look_at_m": [
+     -2.18,
+     6.02,
+     0.038
+    ],
+    "rotation_euler_xyz_deg": [
+     76.198,
+     -0.0,
+     37.367
+    ],
+    "focal_mm": 100,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B10",
+   "frames": [
+    720,
+    792
+   ],
+   "shot": "her POV, low angle, slow push: lowest point, ears flat; MUTE walks in against the sunset, raises the axe",
+   "card": false,
+   "camera_motion": "her POV, slow push",
+   "start": {
+    "frame": 720,
+    "location_m": [
+     -1.5511,
+     5.1131,
+     0.3092
+    ],
+    "look_at_m": [
+     -0.0236,
+     4.4345,
+     1.4585
+    ],
+    "rotation_euler_xyz_deg": [
+     124.515,
+     -0.0,
+     -113.953
+    ],
+    "focal_mm": 28,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 791,
+    "location_m": [
+     -1.5052,
+     5.0461,
+     0.4065
+    ],
+    "look_at_m": [
+     -0.7866,
+     3.9959,
+     1.4309
+    ],
+    "rotation_euler_xyz_deg": [
+     -51.165,
+     -180.0,
+     34.38
+    ],
+    "focal_mm": 28,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B11",
+   "frames": [
+    792,
+    816
+   ],
+   "shot": "extreme close-up: one ear twitches",
+   "card": false,
+   "camera_motion": "locked macro",
+   "start": {
+    "frame": 792,
+    "location_m": [
+     -0.9999,
+     5.2393,
+     0.4336
+    ],
+    "look_at_m": [
+     -1.5036,
+     5.2317,
+     0.446
+    ],
+    "rotation_euler_xyz_deg": [
+     91.408,
+     -0.0,
+     90.865
+    ],
+    "focal_mm": 135,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 815,
+    "location_m": [
+     -0.9999,
+     5.2393,
+     0.4336
+    ],
+    "look_at_m": [
+     -1.5036,
+     5.2317,
+     0.446
+    ],
+    "rotation_euler_xyz_deg": [
+     91.408,
+     -0.0,
+     90.865
+    ],
+    "focal_mm": 135,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B12",
+   "frames": [
+    816,
+    852
+   ],
+   "shot": "extreme wide top-down: axe buried in the slab, cracks radiate; she is half-kneeling at the frame edge",
+   "card": false,
+   "camera_motion": "locked top-down",
+   "start": {
+    "frame": 816,
+    "location_m": [
+     -0.6726,
+     4.5135,
+     7.0
+    ],
+    "look_at_m": [
+     -0.6364,
+     4.5614,
+     0.0
+    ],
+    "rotation_euler_xyz_deg": [
+     0.491,
+     -0.0,
+     -37.085
+    ],
+    "focal_mm": 50,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 851,
+    "location_m": [
+     -0.6726,
+     4.5135,
+     7.0
+    ],
+    "look_at_m": [
+     -0.6364,
+     4.5614,
+     0.0
+    ],
+    "rotation_euler_xyz_deg": [
+     0.491,
+     -0.0,
+     -37.085
+    ],
+    "focal_mm": 50,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B13",
+   "frames": [
+    852,
+    948
+   ],
+   "shot": "medium close, full backlight: unties the cord, holds one end in her teeth, ties the tasuki, sleeves up",
+   "card": false,
+   "camera_motion": "follows her chest, looking into the sun",
+   "start": {
+    "frame": 852,
+    "location_m": [
+     0.0678,
+     5.2343,
+     0.7373
+    ],
+    "look_at_m": [
+     0.881,
+     3.4074,
+     0.6873
+    ],
+    "rotation_euler_xyz_deg": [
+     88.568,
+     -0.0,
+     -156.003
+    ],
+    "focal_mm": 50,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 947,
+    "location_m": [
+     0.0751,
+     5.2314,
+     0.9964
+    ],
+    "look_at_m": [
+     0.8883,
+     3.4046,
+     0.9464
+    ],
+    "rotation_euler_xyz_deg": [
+     88.568,
+     -0.0,
+     -156.003
+    ],
+    "focal_mm": 50,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B14",
+   "frames": [
+    948,
+    984
+   ],
+   "shot": "eye extreme close-up: the half-closed eyes open fully for the first time",
+   "card": false,
+   "camera_motion": "locked macro on the eye",
+   "start": {
+    "frame": 948,
+    "location_m": [
+     0.1705,
+     3.685,
+     1.1837
+    ],
+    "look_at_m": [
+     0.7727,
+     3.4497,
+     1.2316
+    ],
+    "rotation_euler_xyz_deg": [
+     94.242,
+     -0.0,
+     -111.338
+    ],
+    "focal_mm": 100,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 983,
+    "location_m": [
+     0.1705,
+     3.685,
+     1.1837
+    ],
+    "look_at_m": [
+     0.7727,
+     3.4497,
+     1.2316
+    ],
+    "rotation_euler_xyz_deg": [
+     94.242,
+     -0.0,
+     -111.338
+    ],
+    "focal_mm": 100,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B15",
+   "frames": [
+    984,
+    1008
+   ],
+   "shot": "title card 2: '-- yoyuu, damon.'",
+   "card": true,
+   "camera_motion": ""
+  },
+  {
+   "cut": "B16",
+   "frames": [
+    1008,
+    1056
+   ],
+   "shot": "medium side: MUTE's full swing; she steps in, kojiri on the thinnest point of the haft, the axe flies off",
+   "card": false,
+   "camera_motion": "locked side",
+   "start": {
+    "frame": 1008,
+    "location_m": [
+     3.3,
+     0.35,
+     1.3
+    ],
+    "look_at_m": [
+     0.15,
+     0.35,
+     1.3
+    ],
+    "rotation_euler_xyz_deg": [
+     90.0,
+     -0.0,
+     90.0
+    ],
+    "focal_mm": 35,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 1055,
+    "location_m": [
+     3.3,
+     0.35,
+     1.3
+    ],
+    "look_at_m": [
+     0.15,
+     0.35,
+     1.3
+    ],
+    "rotation_euler_xyz_deg": [
+     90.0,
+     -0.0,
+     90.0
+    ],
+    "focal_mm": 35,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "B17",
+   "frames": [
+    1056,
+    1080
+   ],
+   "shot": "extreme wide worm's-eye 18mm: the axe spins up into the sky, MUTE loses its balance",
+   "card": false,
+   "camera_motion": "tilts up after the axe",
+   "start": {
+    "frame": 1056,
+    "location_m": [
+     -0.9,
+     1.9,
+     0.3
+    ],
+    "look_at_m": [
+     0.15,
+     0.2,
+     2.0
+    ],
+    "rotation_euler_xyz_deg": [
+     -49.609,
+     -180.0,
+     31.701
+    ],
+    "focal_mm": 18,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   },
+   "end": {
+    "frame": 1079,
+    "location_m": [
+     -0.9,
+     1.9,
+     0.3
+    ],
+    "look_at_m": [
+     0.2,
+     0.1,
+     3.0
+    ],
+    "rotation_euler_xyz_deg": [
+     -38.0,
+     -180.0,
+     31.43
+    ],
+    "focal_mm": 18,
+    "sensor_width_mm": 36.0,
+    "shift_xy": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "cut": "C01",
+   "frames": [
+    1080,
+    1116
    ],
    "shot": "extreme wide, low 24mm, slow push-in: enemy guard broken, kneels, axe lands f30",
    "card": false,
    "camera_motion": "slow push-in 0.42 m",
    "start": {
-    "frame": 0,
+    "frame": 1080,
     "location_m": [
      3.0,
      1.2,
@@ -84,7 +1381,7 @@
     ]
    },
    "end": {
-    "frame": 35,
+    "frame": 1115,
     "location_m": [
      2.7,
      0.9,
@@ -111,26 +1408,26 @@
   {
    "cut": "C02",
    "frames": [
-    36,
-    60
+    1116,
+    1140
    ],
    "shot": "hero eye ECU 85mm: head tilt 17deg, only eyelids + hair tips move",
    "card": false,
    "camera_motion": "static",
    "start": {
-    "frame": 36,
+    "frame": 1116,
     "location_m": [
-     0.8337,
-     -5.895,
-     1.2894
+     0.8796,
+     -5.7851,
+     1.0907
     ],
     "look_at_m": [
-     0.6178,
-     -6.4671,
-     1.4226
+     0.6281,
+     -6.4516,
+     1.2475
     ],
     "rotation_euler_xyz_deg": [
-     102.287,
+     102.413,
      -0.0,
      159.323
     ],
@@ -142,19 +1439,19 @@
     ]
    },
    "end": {
-    "frame": 59,
+    "frame": 1139,
     "location_m": [
-     0.8337,
-     -5.895,
-     1.2894
+     0.8796,
+     -5.7851,
+     1.0907
     ],
     "look_at_m": [
-     0.6178,
-     -6.4671,
-     1.4226
+     0.6281,
+     -6.4516,
+     1.2475
     ],
     "rotation_euler_xyz_deg": [
-     102.287,
+     102.413,
      -0.0,
      159.323
     ],
@@ -169,8 +1466,8 @@
   {
    "cut": "C03",
    "frames": [
-    60,
-    72
+    1140,
+    1152
    ],
    "shot": "title card #1 placeholder (black in clean)",
    "card": true,
@@ -179,30 +1476,30 @@
   {
    "cut": "C04",
    "frames": [
-    72,
-    120
+    1152,
+    1200
    ],
-   "shot": "medium 50mm, slow rise: hand seal, floor circle 0->6 m, TIME STOPS at f108",
+   "shot": "v4.1 high front 3/4 43mm: mote drips from the kojiri, enso drawn in one stroke (r 1.1 m) 96-108, TIME STOPS at f108",
    "card": false,
    "camera_motion": "rises 0.45 m",
    "start": {
-    "frame": 72,
+    "frame": 1152,
     "location_m": [
-     0.9,
-     -8.3,
-     1.15
+     0.95,
+     -7.3,
+     1.95
     ],
     "look_at_m": [
      0.0,
-     -5.0,
-     1.12
+     -5.15,
+     0.5
     ],
     "rotation_euler_xyz_deg": [
-     89.497,
+     58.33,
      -0.0,
-     15.255
+     23.839
     ],
-    "focal_mm": 50,
+    "focal_mm": 43,
     "sensor_width_mm": 36.0,
     "shift_xy": [
      0.0,
@@ -210,23 +1507,23 @@
     ]
    },
    "end": {
-    "frame": 119,
+    "frame": 1199,
     "location_m": [
-     0.9,
-     -8.3,
-     1.6
+     0.92,
+     -7.22,
+     2.02
     ],
     "look_at_m": [
      0.0,
-     -5.0,
-     1.2
+     -5.15,
+     0.5
     ],
     "rotation_euler_xyz_deg": [
-     83.33,
+     56.138,
      -0.0,
-     15.255
+     23.962
     ],
-    "focal_mm": 50,
+    "focal_mm": 43,
     "sensor_width_mm": 36.0,
     "shift_xy": [
      0.0,
@@ -237,14 +1534,14 @@
   {
    "cut": "C05",
    "frames": [
-    120,
-    192
+    1200,
+    1272
    ],
    "shot": "extreme wide, pull back + rise: plaza peels into 6 layers, mirror floor + horizon, halo rises",
    "card": false,
    "camera_motion": "pull back 7 m + rise 3.5 m, lens 24->30",
    "start": {
-    "frame": 120,
+    "frame": 1200,
     "location_m": [
      1.3,
      -9.0,
@@ -268,7 +1565,7 @@
     ]
    },
    "end": {
-    "frame": 191,
+    "frame": 1271,
     "location_m": [
      2.6,
      -12.5,
@@ -295,30 +1592,30 @@
   {
    "cut": "C06",
    "frames": [
-    192,
-    240
+    1272,
+    1320
    ],
-   "shot": "low angle up, hero on the mirror: full halo, rotation snaps to a stop at f228; frozen enemy far away",
+   "shot": "v4.1 worm's-eye 24mm on the line knob->head: ceiling closes, halo locks at f228, her head on the knob seat",
    "card": false,
    "camera_motion": "static",
    "start": {
-    "frame": 192,
+    "frame": 1272,
     "location_m": [
-     0.85,
-     -6.45,
-     0.12
+     -0.0,
+     -5.5719,
+     0.1
     ],
     "look_at_m": [
      0.0,
-     -5.0,
-     1.2
+     -4.2,
+     2.8
     ],
     "rotation_euler_xyz_deg": [
-     122.723,
+     153.064,
      -0.0,
-     30.379
+     -0.0
     ],
-    "focal_mm": 26,
+    "focal_mm": 24,
     "sensor_width_mm": 36.0,
     "shift_xy": [
      0.0,
@@ -326,23 +1623,23 @@
     ]
    },
    "end": {
-    "frame": 239,
+    "frame": 1319,
     "location_m": [
-     0.85,
-     -6.45,
-     0.12
+     -0.0,
+     -5.5719,
+     0.1
     ],
     "look_at_m": [
      0.0,
-     -5.0,
-     1.2
+     -4.2,
+     2.8
     ],
     "rotation_euler_xyz_deg": [
-     122.723,
+     153.064,
      -0.0,
-     30.379
+     -0.0
     ],
-    "focal_mm": 26,
+    "focal_mm": 24,
     "sensor_width_mm": 36.0,
     "shift_xy": [
      0.0,
@@ -353,23 +1650,23 @@
   {
    "cut": "C07",
    "frames": [
-    240,
-    264
+    1320,
+    1344
    ],
    "shot": "ECU left hand + tsuba: thumb pushes the tsuba, 'tak' at f240",
    "card": false,
    "camera_motion": "static",
    "start": {
-    "frame": 240,
+    "frame": 1320,
     "location_m": [
-     -0.7669,
-     -4.9659,
-     0.7326
+     -0.7726,
+     -4.9899,
+     0.6409
     ],
     "look_at_m": [
-     -0.2119,
-     -4.7889,
-     0.6236
+     -0.2176,
+     -4.8129,
+     0.5319
     ],
     "rotation_euler_xyz_deg": [
      79.402,
@@ -384,16 +1681,16 @@
     ]
    },
    "end": {
-    "frame": 263,
+    "frame": 1343,
     "location_m": [
-     -0.7669,
-     -4.9659,
-     0.7326
+     -0.7726,
+     -4.9899,
+     0.6409
     ],
     "look_at_m": [
-     -0.2119,
-     -4.7889,
-     0.6236
+     -0.2176,
+     -4.8129,
+     0.5319
     ],
     "rotation_euler_xyz_deg": [
      79.402,
@@ -411,14 +1708,14 @@
   {
    "cut": "C08",
    "frames": [
-    264,
-    288
+    1344,
+    1368
    ],
    "shot": "medium whip-pan: anticipation 2f, traverse 6f through frozen dust (parted), whip 16f",
    "card": false,
    "camera_motion": "pan following the dash, whip 16f with overshoot",
    "start": {
-    "frame": 264,
+    "frame": 1344,
     "location_m": [
      1.6,
      -3.7,
@@ -442,7 +1739,7 @@
     ]
    },
    "end": {
-    "frame": 287,
+    "frame": 1367,
     "location_m": [
      1.6,
      -3.7,
@@ -469,14 +1766,14 @@
   {
    "cut": "C09",
    "frames": [
-    288,
-    348
+    1368,
+    1428
    ],
    "shot": "continuous orbit round the frozen enemy: 4 slashes, hits f300/312/324/336, slash planes stay",
    "card": false,
    "camera_motion": "continuous 330deg orbit r=3.3 m (no handheld: G2 no shake 108-589)",
    "start": {
-    "frame": 288,
+    "frame": 1368,
     "location_m": [
      0.5777,
      -3.3841,
@@ -500,7 +1797,7 @@
     ]
    },
    "end": {
-    "frame": 347,
+    "frame": 1427,
     "location_m": [
      -1.124,
      -3.2352,
@@ -527,14 +1824,14 @@
   {
    "cut": "C10",
    "frames": [
-    348,
-    408
+    1428,
+    1488
    ],
    "shot": "camera orbits 180deg and rises: dimension collapse 348-384 (enemy/slashes/debris -> 5% thick), hero leaps",
    "card": false,
    "camera_motion": "180deg orbit r=2.2-3.2 m tracking the leap, settles low behind the paper enemy",
    "start": {
-    "frame": 348,
+    "frame": 1428,
     "location_m": [
      0.0047,
      -3.3342,
@@ -558,21 +1855,21 @@
     ]
    },
    "end": {
-    "frame": 407,
+    "frame": 1487,
     "location_m": [
-     0.35,
-     2.55,
-     1.85
+     -1.15,
+     -4.6,
+     1.25
     ],
     "look_at_m": [
      0.0,
-     -1.0,
+     -0.4,
      1.75
     ],
     "rotation_euler_xyz_deg": [
-     88.394,
+     96.55,
      -0.0,
-     174.369
+     -15.313
     ],
     "focal_mm": 28.0,
     "sensor_width_mm": 36.0,
@@ -585,14 +1882,14 @@
   {
    "cut": "C11",
    "frames": [
-    408,
-    480
+    1488,
+    1560
    ],
-   "shot": "camera falls along: apex hold 408-416, downstroke 3f, CUT f420 (1D line, halves shift 0.1 m), impact 421-424",
+   "shot": "camera falls along (holds during 408-417 and 421-425): apex hold, downstroke 3f, CUT f420 (1D line, halves shift 0.1 m), impact 421-424",
    "card": false,
    "camera_motion": "falls on the plane x=0 (cut line stays centred); no shake (G2)",
    "start": {
-    "frame": 408,
+    "frame": 1488,
     "location_m": [
      0.0,
      -5.6,
@@ -608,7 +1905,7 @@
      -0.0,
      0.0
     ],
-    "focal_mm": 33.0,
+    "focal_mm": 40.0,
     "sensor_width_mm": 36.0,
     "shift_xy": [
      0.0,
@@ -616,7 +1913,7 @@
     ]
    },
    "end": {
-    "frame": 479,
+    "frame": 1559,
     "location_m": [
      0.0,
      -5.0,
@@ -632,7 +1929,7 @@
      -0.0,
      0.0
     ],
-    "focal_mm": 40.0,
+    "focal_mm": 42.0,
     "sensor_width_mm": 36.0,
     "shift_xy": [
      0.0,
@@ -643,30 +1940,30 @@
   {
    "cut": "C12",
    "frames": [
-    480,
-    528
+    1560,
+    1608
    ],
-   "shot": "medium, 5% push: tome-e, whole domain still, absolute silence",
+   "shot": "v4.1 85mm from behind the halo: tome-e (harmony), her head inside the knob seat, slow push, absolute silence",
    "card": false,
    "camera_motion": "push-in 5% of distance",
    "start": {
-    "frame": 480,
+    "frame": 1560,
     "location_m": [
-     -0.55,
-     -5.9,
-     1.05
+     -0.4553,
+     -5.3286,
+     4.2591
     ],
     "look_at_m": [
-     0.35,
-     -2.2,
-     1.05
+     0.5469,
+     -2.8442,
+     1.0472
     ],
     "rotation_euler_xyz_deg": [
-     90.0,
+     39.83,
      -0.0,
-     -13.671
+     -21.968
     ],
-    "focal_mm": 40,
+    "focal_mm": 85,
     "sensor_width_mm": 36.0,
     "shift_xy": [
      0.0,
@@ -674,23 +1971,23 @@
     ]
    },
    "end": {
-    "frame": 527,
+    "frame": 1607,
     "location_m": [
-     -0.505,
-     -5.715,
-     1.05
+     -0.4313,
+     -5.2692,
+     4.1823
     ],
     "look_at_m": [
-     0.35,
-     -2.2,
-     1.05
+     0.5469,
+     -2.8442,
+     1.0472
     ],
     "rotation_euler_xyz_deg": [
-     90.0,
+     39.83,
      -0.0,
-     -13.671
+     -21.968
     ],
-    "focal_mm": 40,
+    "focal_mm": 85,
     "sensor_width_mm": 36.0,
     "shift_xy": [
      0.0,
@@ -701,8 +1998,8 @@
   {
    "cut": "C13",
    "frames": [
-    528,
-    552
+    1608,
+    1632
    ],
    "shot": "title card #2 placeholder (black in clean)",
    "card": true,
@@ -711,14 +2008,14 @@
   {
    "cut": "C14",
    "frames": [
-    552,
-    600
+    1632,
+    1680
    ],
    "shot": "medium close: noto; f588 tsuba hits koiguchi = TIME RESUMES; f590 all slashes land",
    "card": false,
    "camera_motion": "static; shake from f590 (+-1.2% frame, 10f decay)",
    "start": {
-    "frame": 552,
+    "frame": 1632,
     "location_m": [
      -1.3,
      -5.2,
@@ -742,7 +2039,7 @@
     ]
    },
    "end": {
-    "frame": 599,
+    "frame": 1679,
     "location_m": [
      -1.3,
      -5.2,
@@ -769,14 +2066,14 @@
   {
    "cut": "C15",
    "frames": [
-    600,
-    672
+    1680,
+    1752
    ],
    "shot": "full shot following the hero, pull back + rise: enemy falls with dust, hero walks off, dusk plaza again",
    "card": false,
    "camera_motion": "follows the hero, pull back + rise; small low-frequency shake 600-650 + bump at 630",
    "start": {
-    "frame": 600,
+    "frame": 1680,
     "location_m": [
      -1.25,
      -3.75,
@@ -800,15 +2097,15 @@
     ]
    },
    "end": {
-    "frame": 671,
+    "frame": 1751,
     "location_m": [
-     -1.0758,
-     -6.2107,
+     -1.1173,
+     -6.015,
      1.75
     ],
     "look_at_m": [
-     0.8242,
-     -3.6107,
+     0.7827,
+     -3.415,
      0.85
     ],
     "rotation_euler_xyz_deg": [
@@ -827,26 +2124,26 @@
   {
    "cut": "C16",
    "frames": [
-    672,
-    720
+    1752,
+    1800
    ],
    "shot": "hero face close-up: eyes close, last light point shrinks to nothing (0D) 672-696; last 24f hold",
    "card": false,
    "camera_motion": "static",
    "start": {
-    "frame": 672,
+    "frame": 1752,
     "location_m": [
-     1.409,
-     -5.5887,
-     1.2497
+     1.4443,
+     -5.5563,
+     1.0601
     ],
     "look_at_m": [
-     0.9483,
-     -4.6237,
-     1.3658
+     0.9075,
+     -4.432,
+     1.2003
     ],
     "rotation_euler_xyz_deg": [
-     96.198,
+     96.423,
      -0.0,
      25.519
     ],
@@ -858,19 +2155,19 @@
     ]
    },
    "end": {
-    "frame": 719,
+    "frame": 1799,
     "location_m": [
-     1.409,
-     -5.5887,
-     1.2497
+     1.4443,
+     -5.5563,
+     1.0601
     ],
     "look_at_m": [
-     0.9483,
-     -4.6237,
-     1.3658
+     0.9075,
+     -4.432,
+     1.2003
     ],
     "rotation_euler_xyz_deg": [
-     96.198,
+     96.423,
      -0.0,
      25.519
     ],
@@ -894,7 +2191,7 @@
   },
   {
    "cut": "C04-C05",
-   "cheat": "v3: sword stays drawn until the seal (the mote drips from the tip), then is sheathed on 3s during the C05 wide shot (scabbard swung out 75deg)"
+   "cheat": "v4.1: the sheathed sword is held out; the mote drips from the kojiri (75) and lands (84) where the kojiri then rests; the enso is one stroke 96-108 (she pivots 375 deg on her left foot, on 1s); C05: the sheathed sword is hung back on the belt on 3s (scabbard swung out 75 deg)"
   },
   {
    "cut": "C06->C07",
@@ -931,6 +2228,66 @@
   {
    "cut": "C16",
    "cheat": "camera framed on the face from a position unrelated to C15; origin_mote flown from its C04 landing spot to her face during C15"
+  },
+  {
+   "cut": "A04->A06",
+   "cheat": "v4: she walks ~15 m between A04 (y -13.5) and A06 (y 2.15): ellipsis across title card A05"
+  },
+  {
+   "cut": "B09->B10",
+   "cheat": "v4: she is slumped against the pillar in B08/B09 and lies prone in B10 (fall elided at the cut)"
+  },
+  {
+   "cut": "B12",
+   "cheat": "v4: her dodge from the axe is elided - in B12 she is already at the frame edge (0.9, 3.4)"
+  },
+  {
+   "cut": "B14->B16",
+   "cheat": "v4: both relocate across title card B15 (MUTE to (0, 1.2), she to (0.3, -0.9)) so that C01 starts where the v3 finisher starts"
+  },
+  {
+   "cut": "B17",
+   "cheat": "v4: she dashes ~6 m backwards in 24 frames to the C01 start position (small in the extreme wide)"
+  },
+  {
+   "cut": "C15",
+   "cheat": "v4: one bead fragment is shown on the slab inside the C15 frame at (0.70, -1.55) (it physically rests at the haiden pillar base, B09)"
+  },
+  {
+   "cut": "C10",
+   "cheat": "v4.1: the votive ema comes down from the entrance nageshi (y 2.0) to right behind the collapsing enemy during the collapse window 348-384 (local), so the pressed enemy becomes the warrior picture on it; C10 settle camera on the south side"
+  },
+  {
+   "cut": "C04",
+   "cheat": "v4.1: camera raised to a high front three-quarter (35 mm) so the whole enso (r 1.1 m) is on the slab in frame while she draws it"
+  },
+  {
+   "cut": "C06",
+   "cheat": "v4.1: worm's-eye camera placed on the line halo knob -> her head (24 mm, 0.10 m above the floor): her head sits exactly on the knob seat"
+  },
+  {
+   "cut": "C12",
+   "cheat": "v4.1: camera behind the halo on the line head -> knob, 1.9 m beyond the knob, 85 mm: her head is framed inside the hollow knob seat (head halo)"
+  },
+  {
+   "cut": "C09",
+   "cheat": "v4: the 330 deg orbit only advances on non-hit-stop frames (attacker and camera stop together: 301-303, 313-315, 325-327, 337-339 local)"
+  },
+  {
+   "cut": "C11",
+   "cheat": "v4: the camera holds through the apex hold (408-417 local) and the 420 hit-stop (421-425 local)"
+  },
+  {
+   "cut": "C05-C14",
+   "cheat": "v4.1: the naijin is 18.4 m wide (pillar rows x = +-9.2) and 12 m high so the 16 m mirror-back halo fits inside; the lattice doors are on the east side of the far half (the real sun is south-east, az -31 deg, el 12 deg - a door on the north end wall could not let it in)"
+  },
+  {
+   "cut": "C05",
+   "cheat": "v4.1: the flat lacquer rings (108-120 spreading from the enso) stay until 176 while the plaza bands fly off under them; then the rippling lacquer (frozen at 228) is the floor"
+  },
+  {
+   "cut": "C01-C06",
+   "cheat": "v4: the sword never leaves the scabbard before C07 (global 1320): the v3 sword-in-hand poses carry the sheathed sword (kojiri = brush)"
   }
  ]
 }

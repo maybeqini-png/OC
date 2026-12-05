@@ -1,0 +1,739 @@
+"""v4 acts 1-2 (序 / 破, global frames 0-1079): XIYIN form A -> B, MUTE, axe, lantern, bead, cameras.
+
+Positions follow v4_plan.md (act 1-2 layout).  Hero poses are authored in 1.60 m pose units (rig scales them by HERO.k).
+MUTE is drawn on 3s (timeline.ENEMY_BEATS) except its one fast backhand (B07) and the final swing (B16-B17).
+"""
+import math
+from mathutils import Matrix, Vector
+
+import timeline as T
+import common as C
+import anim
+import xiyin
+import axe_v4
+from rig import HERO, ENEMY, solve, scab_matrix, GRIP_R, frame_from
+from anim import hp, hand_pose, ep, hero_base, enemy_base, track, mix, ease, lerpv, walk_pose, solve_enemy
+
+V = Vector
+HIDE = Matrix.Diagonal((0, 0, 0, 1))
+SUN_DIR = V((0.857, -0.515, 0.0))          # from the scene towards the sun (horizontal)
+
+# ----------------------------------------------------------------------------- positions (v4_plan.md)
+M_SEAT = V((0.0, 4.25, 0.0))
+M_STAND = V((0.0, 4.4, 0.0))
+M_B16 = V((0.0, 1.2, 0.0))
+H_A06 = V((0.25, 2.15, 0.0))
+H_B05 = V((-1.2, 4.6, 0.0))
+PILLAR = V((-2.5, 6.5, 0.0))
+PRONE_DIR = (H_B05 - PILLAR).normalized()              # she slid down the pillar and toppled forward (head towards MUTE)
+PRONE_BASE = PILLAR + PRONE_DIR * 0.44                   # feet just clear of the pillar
+H_PRONE = PRONE_BASE + PRONE_DIR * 0.89                  # her chest on the slab = where the axe bites in B12
+M_STRIKE = H_PRONE + PRONE_DIR * 1.6                     # MUTE stands over her (B10-B14)
+H_DODGE = V((0.9, 3.4, 0.0))
+H_B16 = V((0.3, -0.9, 0.0))
+LANTERN = V((2.0, 3.2, 0.0))
+B01_STEP, B01_H, B01_R = 0.72, 1.50, 0.80                # B01: MUTE steps in so the edge passes 5-15 cm from her nose
+B07_HAND, B07_DIR = (0.92, -0.30, 1.18), (0.7, -0.6, 0.3)  # B07: backhand end (MUTE base frame)
+PILLAR_GAP = 0.41                                        # B08: her back meets the pillar surface
+
+# ----------------------------------------------------------------------------- hero poses (form A unless noted)
+SLEEVES_IN = dict(lh_on_scab=0, lh_on_hilt=0, rh_on_hilt=0, rh=(0.06, 0.20, 0.93), rh_dir=(-0.9, 0.35, 0.05), rh_up=(0, 0, 1),
+                  lh=(-0.06, 0.20, 0.93), lh_dir=(0.9, 0.35, 0.05), lh_up=(0, 0, 1), r_pole=(0.6, -0.4, -0.6), l_pole=(-0.6, -0.4, -0.6))
+STAND_A = hp(pel=(0, 0, 0.82), spine=(-2, 0, 0), head=(-6, 0, 0), **SLEEVES_IN)
+TILT_A = dict(STAND_A, head=(-6, 14, 0))      # de-AI pass: A07 tilts (roll) - the head does not turn
+LEAN_A = dict(STAND_A, pel=(0, -0.16, 0.78), spine=(20, 0, 0), head=(12, 0, 0), lf=(-0.12, 0.10, 0, 8), rf=(0.12, -0.22, 0, -8))
+CLUB_HOLD = hand_pose(pel=(0, 0, 0.80), spine=(-6, 0, 0), head=(-4, 0, 0), lh_on_hilt=0, lh=(-0.25, 0.05, 0.80), lh_dir=(0, 0.5, -0.86),
+                      rh=(0.24, 0.30, 0.95), rh_dir=(0.1, 0.6, 0.79), rh_up=(0, -1, 0), lf=(-0.14, -0.10, 0, 15), rf=(0.14, 0.20, 0, -8))
+CROUCH_A = hand_pose(pel=(0, -0.05, 0.50), spine=(-32, 0, 0), head=(26, 0, 0), lf=(-0.20, -0.25, 0, 20), rf=(0.16, 0.30, 0, -6),
+                     lh_on_hilt=0, lh=(-0.30, 0.10, 0.62), lh_dir=(0, 0.3, -0.95), rh=(0.25, 0.30, 0.75), rh_dir=(0.2, 0.9, 0.2), rh_up=(0, 0, 1))
+LOOKBACK = dict(CLUB_HOLD, head=(-4, 0, 75), spine=(-4, 0, 25))
+HIT_A = hand_pose(pel=(0, -0.05, 0.75), pel_rot=(0, 0, 25), spine=(-35, 10, 30), head=(-20, 0, 20), lh_on_hilt=0,
+                  lh=(-0.35, -0.20, 0.95), lh_dir=(-0.6, -0.5, 0.3), rh=(0.40, 0.10, 0.95), rh_dir=(0.6, 0.4, 0.4), rh_up=(0, 0, 1),
+                  lf=(-0.10, 0.15, 0.25, 0), rf=(0.12, -0.20, 0.30, 0))
+SLUMP = hand_pose(pel=(0, -0.05, 0.22), spine=(18, 0, 0), head=(-30, 0, 12), lf=(-0.16, 0.55, 0, 0), rf=(0.18, 0.48, 0.0, -10),
+                  lh_on_hilt=0, lh=(-0.30, 0.15, 0.10), lh_dir=(0, 0.6, -0.8), rh=(0.28, 0.20, 0.10), rh_dir=(0.2, 0.8, -0.5), rh_up=(0, 0, 1))
+# PRONE is authored in the body frame and used with pitch = -82 (face down): body +z -> world forward, body -y -> world up
+PRONE = hand_pose(pel=(0, 0, 0.82), spine=(10, 0, 0), head=(50, 0, 0), lf=(-0.12, 0.0, 0.0, 0), rf=(0.12, 0.0, 0.0, 0),
+                  lf_pitch=-75, rf_pitch=-75, lh_on_hilt=0, lh=(-0.25, 0.07, 1.0), lh_dir=(-0.29, 0.13, 0.95), lh_up=(0, -0.99, 0.14),
+                  rh=(0.25, 0.07, 1.0), rh_dir=(0.97, 0.0, 0.22), rh_up=(0, -0.99, 0.14), r_pole=(0.9, 0.3, 0.0), l_pole=(-0.9, 0.3, 0.0))   # sword lies flat to her right (clears the forearm)
+KNEEL_A = hand_pose(pel=(0, -0.02, 0.52), spine=(-12, 0, 0), head=(-8, 0, 0), lf=(-0.15, -0.38, 0.10, 0), rf=(0.15, 0.30, 0, -6),
+                    lf_pitch=-60, lh_on_hilt=0, lh=(-0.22, 0.12, 0.62), lh_dir=(0, 0.5, -0.85), rh=(0.26, 0.32, 0.70), rh_dir=(0.1, 0.9, 0.3), rh_up=(0, 0, 1))
+STAND_B = hp(pel=(0, 0, 0.82), spine=(-4, 0, 0), head=(-2, 0, 0), rh=(0.24, 0.10, 0.80), rh_dir=(0, 0.3, -0.95), rh_up=(1, 0, 0))
+TIE_HOLD = dict(STAND_B, lh_on_scab=0, lh=(-0.10, 0.25, 1.25), lh_dir=(0.3, 0.6, 0.7), lh_up=(0, 0, 1), rh=(0.12, 0.25, 1.15),
+                rh_dir=(-0.3, 0.6, 0.6), rh_up=(0, 0, 1), head=(10, 0, 0), r_pole=(0.7, -0.3, -0.5), l_pole=(-0.7, -0.3, -0.5))
+TIE_WRAP = dict(TIE_HOLD, lh=(-0.20, -0.10, 1.30), lh_dir=(-0.2, -0.6, 0.7), rh=(0.22, -0.12, 1.05), rh_dir=(0.3, -0.7, 0.2), head=(4, 0, -10))
+TIE_PULL = dict(TIE_HOLD, lh=(-0.25, 0.10, 1.00), lh_dir=(-0.6, 0.2, -0.3), rh=(0.25, 0.10, 1.00), rh_dir=(0.6, 0.2, -0.3), head=(-6, 0, 0))
+LUNGE_B = hand_pose(pel=(0, 0.20, 0.62), spine=(-30, 0, -10), head=(14, 0, 8), lf=(-0.16, -0.40, 0, 25), rf=(0.14, 0.45, 0, -6),
+                    lh_on_hilt=0, lh=(-0.35, -0.10, 0.85), lh_dir=(-0.5, -0.5, 0.2), rh=(0.10, 0.62, 1.20), rh_dir=(0, 0.75, 0.66), rh_up=(0, 0, 1))
+DASH_BACK = hand_pose(pel=(0, -0.10, 0.62), spine=(-28, 0, 0), head=(22, 0, 0), lf=(-0.15, 0.25, 0.10, 10), rf=(0.15, -0.30, 0.0, -10),
+                      lh_on_hilt=0, lh=(-0.30, 0.0, 0.75), lh_dir=(0, 0.3, -0.9), rh=(0.28, 0.25, 0.85), rh_dir=(0.1, 0.8, 0.4), rh_up=(0, 0, 1))
+
+FORM_A = dict(sleeve=0.0, tasuki=0.0, beads=9.0, eye_open=0.0)
+TAIL_FREEZE = [(448, 458), (462, 472), (508, 518), (1029, 1040)]   # before the wrist / knee / helmet / haft contacts
+
+
+def hb(p, pos, yaw):
+    return hero_base(p, pos, yaw)
+
+
+def yaw_to(src, dst):
+    return math.degrees(math.atan2(-(dst.x - src.x), (dst.y - src.y)))
+
+
+def walk_a(g, start_g, start, yaw, steps, step_len=0.40, half=12.0):
+    p = walk_pose(g, start_g, start, yaw, steps, step_len, half)
+    q = dict(p)
+    q.update(SLEEVES_IN)
+    q["head"] = (-6, 0, 0)
+    return q
+
+
+# ----------------------------------------------------------------------------- MUTE poses (pose units = metres)
+def axe_hand(rh, d, up=(0, 0, 1), **kw):
+    return dict(rh=rh, rh_dir=d, rh_up=up, **kw)
+
+
+E_SEATED = ep(pel=(0, -0.62, 0.62), spine=(10, 0, 0), head=(14, 0, 0), lf=(-0.32, 0.25, 0, 6), rf=(0.32, 0.25, 0, -6),
+              lh=(-0.42, 0.30, 0.82), lh_dir=(0, 1, -0.2), autoground=0, **axe_hand((0.55, 0.28, 0.80), (0.05, 0.1, 1)))
+E_STAND = ep(pel=(0, 0, 1.24), spine=(-4, 0, 0), head=(0, 0, 0), lf=(-0.30, 0, 0, 6), rf=(0.30, 0, 0, -6),
+             lh=(-0.52, 0.10, 1.02), lh_dir=(0, 0.2, -1), **axe_hand((0.58, 0.20, 1.00), (0.05, 0.15, 1)))
+E_STAND_HEAD = dict(E_STAND, head=(-8, 0, 0))
+
+
+def e_sweep(angle_deg, h=1.30, r=0.95):
+    """Horizontal sweep: hand on a circle of radius r, haft radial (axe head outwards) at height h; angle in MUTE's base frame
+    (0 = its right / +x local, 90 = straight ahead, 180 = its left). A longer r leans the pelvis into the swing."""
+    a = math.radians(angle_deg)
+    d = (math.cos(a), math.sin(a), -0.02)
+    return ep(pel=(0, 0.05 + 0.6 * (r - 0.95), 1.18 - 0.3 * (r - 0.95)), spine=(-8, 0, -(angle_deg - 90) * 0.45), head=(0, 0, -(angle_deg - 90) * 0.25),
+              lf=(-0.32, 0.25, 0, 10), rf=(0.34, -0.20, 0, -10), lh=(-0.45, 0.20, 1.10), lh_dir=(0, 0.5, -0.8),
+              r_pole=(0.6, -0.5, -0.4), **axe_hand((math.cos(a) * r, math.sin(a) * r, h), d, (0, 0, 1)))
+
+
+E_RAISE = ep(pel=(0, 0, 1.22), spine=(10, 0, 0), head=(-10, 0, 0), lf=(-0.32, 0.1, 0, 6), rf=(0.32, -0.1, 0, -6),
+             lh=(-0.25, 0.10, 2.05), lh_dir=(0.3, -0.5, 0.8), **axe_hand((0.20, 0.0, 2.15), (0.0, -0.6, 0.8), (0, 1, 0)))
+E_CHOP = ep(pel=(0, 0.15, 1.05), spine=(-28, 0, 0), head=(18, 0, 0), lf=(-0.32, 0.30, 0, 6), rf=(0.32, -0.25, 0, -6),
+            lh=(-0.12, 0.70, 0.95), lh_dir=(0.1, 0.8, -0.6), **axe_hand((0.05, 0.85, 0.95), (-0.05, 0.62, -0.78), (0, 1, 0)))
+# B07 backhand: she is behind its right shoulder -> wind up across the body to the left-front, whip out to the right-back
+E_BACK_WIND = ep(pel=(0, 0, 1.20), spine=(-6, 0, 35), head=(0, 0, 25), lf=(-0.30, 0.10, 0, 6), rf=(0.32, -0.10, 0, -6),
+                 lh=(-0.55, 0.20, 1.05), lh_dir=(0, 0.5, -0.8), **axe_hand((-0.45, 0.55, 1.35), (-0.5, 0.7, 0.4), (0, 0, 1)))
+E_BACK_END = ep(pel=(0, -0.05, 1.18), spine=(-4, 0, -55), head=(0, 0, -60), lf=(-0.32, 0.05, 0, 6), rf=(0.30, -0.10, 0, -6),
+                lh=(-0.30, 0.35, 1.05), lh_dir=(0.2, 0.6, -0.6), **axe_hand(B07_HAND, B07_DIR, (0, 0, 1)))
+E_RAISE_HIGH = dict(E_RAISE, head=(-24, 0, 0))
+E_STRIKE = ep(pel=(0, 0.25, 0.95), spine=(-35, 0, 0), head=(20, 0, 0), lf=(-0.34, 0.45, 0, 6), rf=(0.32, -0.30, 0, -6),
+              lh=(-0.10, 0.95, 0.75), lh_dir=(0, 0.6, -0.8), **axe_hand((0.0, 1.05, 0.70), (0.0, 0.55, -0.83), (0, 1, 0)))
+E_FULL_WIND = ep(pel=(0, -0.05, 1.20), spine=(-4, 0, 45), head=(0, 0, 20), lf=(-0.34, 0.25, 0, 10), rf=(0.30, -0.25, 0, -10),
+                 lh=(0.15, -0.35, 1.55), lh_dir=(0.6, -0.6, 0.5), **axe_hand((0.45, -0.45, 1.70), (0.6, -0.5, 0.6), (0, 0, 1)))
+E_OFFBAL = ep(pel=(0, -0.20, 1.10), spine=(14, 0, -10), head=(20, 0, 0), lf=(-0.34, 0.35, 0.10, 10), rf=(0.30, -0.35, 0, -10),
+              lh=(-0.70, 0.10, 1.50), lh_dir=(-0.6, 0, 0.8), rh=(0.70, 0.10, 1.55), rh_dir=(0.6, 0, 0.8), rh_up=(0, 0, 1), autoground=0)
+
+
+def eb(p, pos, yaw=180.0):
+    return enemy_base(p, pos, yaw)
+
+
+# ----------------------------------------------------------------------------- hero track (global frame g, already sampled)
+def hero_pose_g(g):
+    """-> (pose, sword spec, scabbard mode 'waist'|'club')"""
+    north = 0.0
+    if g < 72:                                      # A01: she is not in frame yet (walking up the outer steps)
+        p = walk_a(g, -40, V((0.1, -19.2, -0.95)), north, 4)
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 108:                                     # A02: last stone step, boot lands at 84, stops
+        a = walk_a(72, 60, V((0.1, -17.2, -0.16)), north, 2)
+        b = hb(STAND_A, V((0.1, -16.25, 0.0)), north)
+        p = track([(72, a, "io"), (84, b, "out"), (107, b, "io")], g)
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 168:                                     # A03: walks up the sando, hands in the sleeves
+        p = walk_a(g, 106, V((0.1, -16.0, 0.0)), north, 5, 0.42)
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 228:                                     # A04: stops, half-closed eyes, smile, one ear turns forward
+        p = hb(STAND_A, V((0.1, -13.5, 0.0)), north)
+        p["ear_r"] = 40.0 * ease((g - 183) / 6.0)
+        if g >= 186:                                # E1: the gaze rises (chin up) only after the slow blink (171-182)
+            p["head"] = (-1, 0, 0)
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 300:                                     # A06: (card ellipsis) she stands before MUTE
+        p = hb(STAND_A, H_A06, north)
+        p["ear_l"] = p["ear_r"] = -15.0 * ease((g - 240) / 30.0)
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 360:                                     # A07: head tilt, ears up towards it, tail stops
+        p = track([(300, hb(STAND_A, H_A06, north), "io"), (312, hb(TILT_A, H_A06, north), "io")], g)
+        p["ear_l"] = p["ear_r"] = 35.0 * ease((g - 315) / 6.0)
+        p["tail_amp"] = 12.0 * (1 - ease((g - 333) / 6.0))
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 396:                                     # B01: leans back half a step as the axe passes (closest 378)
+        p = track([(360, hb(STAND_A, H_A06, north), "io"), (372, hb(STAND_A, H_A06, north), "io"),
+                   (377, hb(LEAN_A, H_A06, north), "out"), (388, hb(LEAN_A, H_A06, north), "io"), (395, hb(TILT_A, H_A06, north), "io")], g)
+        p["ear_l"] = p["ear_r"] = -40.0 * ease((g - 369) / 3.0) * (1 - ease((g - 386) / 6.0))
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 444:                                     # B02: glance at the lantern, back, smile
+        p = hb(dict(TILT_A, head=(-6, 0, -45 if 405 <= g < 423 else 10)), H_A06, north)     # blinks 396-404, 414-422
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 492:                                     # B03: sheathed sword as a club - wrist (456), knee (470)
+        return form(b03(g), g), ("hand",), "club"
+    if g < 540:                                     # B04: runs up the haft, kojiri on the helmet (510, held 4 frames), flips over
+        p = b04(g)
+        return form(p, g), ("hand",), "club"
+    if g < 600:                                     # B05-B06: lands with her back to it, looks back, tail flick
+        y = yaw_to(M_STAND, H_B05) + 180.0
+        p = track([(540, hb(CROUCH_A, H_B05, y), "io"), (552, hb(CLUB_HOLD, H_B05, y), "io"), (558, hb(LOOKBACK, H_B05, y), "io")], g)
+        p["tail_amp"] = 35.0 if 561 <= g < 570 else 8.0
+        p["tail_ph"] = 1.6 if 561 <= g < 564 else (-1.4 if 564 <= g < 570 else 0.0)
+        return form(p, g), ("hand",), "club"
+    if g < 624:                                     # B07: the backhand hits her (606)
+        y = yaw_to(M_STAND, H_B05) + 180.0
+        p = track([(600, hb(LOOKBACK, H_B05, y), "io"), (606, hb(LOOKBACK, H_B05, y), "io"), (608, hb(HIT_A, H_B05, y), "out")], g)
+        if g >= 606:
+            p = fly(g, y)
+        if 603 <= g < 606:                          # E3: ears snap up and forward 3 frames before the blow lands (ears lead)
+            p["ear_l"] = p["ear_r"] = -18.0
+            p["ear_flat"] = -0.2
+        return form(p, g), ("hand",), "club"
+    if g < 720:                                     # B08-B09: into the pillar (632), slides down, slumps
+        y = yaw_to(M_STAND, H_B05) + 180.0
+        if g < 632:
+            p = fly(g, y)
+        else:
+            p = track([(632, slump_pose(0.0), "io"), (647, slump_pose(1.0), "in"), (660, slump_pose(1.0), "io")], g)
+        return form(p, g), ("hand",), "club"
+    if g < 816:                                     # B10-B11: prone, ears flat; one ear twitches (801)
+        p = hb(PRONE, PRONE_BASE, yaw_to(PRONE_BASE, H_PRONE))
+        p["pitch"] = -82.0
+        p["ear_l"] = 25.0 if 801 <= g < 807 else 0.0
+        return form(p, g), ("hand",), "club"
+    if g < 852:                                     # B12: already gone - half-kneeling at the frame edge
+        y = yaw_to(H_DODGE, H_PRONE)
+        p = track([(816, hb(CROUCH_A, H_DODGE + V((0.5, -0.4, 0)), y), "out"), (828, hb(KNEEL_A, H_DODGE, y), "io")], g)
+        return form(p, g), ("hand",), "club"
+    if g < 948:                                     # B13: the cord becomes a tasuki, sleeves tied up (on 3s, hold 900-911)
+        y = yaw_to(H_DODGE, M_STRIKE)
+        base = hb(STAND_B, H_DODGE, y)
+        p = track([(852, hb(KNEEL_A, H_DODGE, y), "io"), (864, hb(TIE_HOLD, H_DODGE, y), "io"), (900, hb(TIE_WRAP, H_DODGE, y), "io"),
+                   (924, hb(TIE_PULL, H_DODGE, y), "io"), (942, base, "io")], g)
+        p["head"] = head_track(B13_HEAD, g)         # de-AI pass: blink first (852, 870, 912), then the head turns
+        return form(p, g), ("sheath", 0.0), "waist"
+    if g < 1008:                                    # B14-B15: eyes open fully (963)
+        y = yaw_to(H_DODGE, M_STRIKE)
+        return form(hb(STAND_B, H_DODGE, y), g), ("sheath", 0.0), "waist"
+    if g < 1056:                                    # B16: steps in, kojiri on the thinnest point of the haft (1038)
+        p = b16(g)
+        if g >= 1029:                               # ears lead the body (body moves from 1032 on 2s)
+            p["ear_l"] = p["ear_r"] = -22.0
+        return form(p, g), ("hand",), "club"
+    # B17: dashes back to the C01 start
+    p0 = b16(1055)
+    p1, sw1 = anim.hero_pose(0)
+    q = track([(1056, p0, "io"), (1062, hb(DASH_BACK, V(p0["base"]).lerp(V(p1["base"]), 0.4), p1["yaw"]), "io"), (1079, p1, "io")], g)
+    return form(q, g), ("hand",), "club"
+
+
+# ------------------------------------------------------------------ de-AI pass: eyelids and acting blinks (design doc v2 3.1 / 3.2)
+# Every blink comes right before a gaze shift or a head turn (A04 slow blink -> gaze up 186; A07 -> side glance 336;
+# B02 -> glance 405 and back 423; B05 -> side glance 552 / look back 555; B13 -> head up 861, turn 879, turn 921).
+# No blinks in B01 (E0, no blink), B07-B12 (E4) and from B14 on (E6 / E7). (first drawing, beat, kind)
+BLINKS12 = [(171, 3, "slow"), (327, 3, "norm"), (396, 3, "norm"), (414, 3, "norm"), (543, 3, "norm"),
+            (852, 3, "norm"), (870, 3, "norm"), (912, 3, "norm")]
+B13_HEAD = [(852, KNEEL_A["head"]), (861, KNEEL_A["head"]), (867, TIE_HOLD["head"]), (879, TIE_HOLD["head"]),
+            (897, TIE_WRAP["head"]), (921, TIE_WRAP["head"]), (930, TIE_PULL["head"]), (942, STAND_B["head"])]
+
+
+def head_track(keys, g):
+    """Head angles (deg) eased between (frame, (x, y, z)) keys."""
+    if g <= keys[0][0]:
+        return tuple(keys[0][1])
+    for (f0, a), (f1, b) in zip(keys, keys[1:]):
+        if g <= f1:
+            k = ease((g - f0) / float(f1 - f0), "io")
+            return tuple(x + (y - x) * k for x, y in zip(a, b))
+    return tuple(keys[-1][1])
+
+
+def lid_level(g):
+    """Expression ladder on the lids: E0 to B06, E4 squeeze at the blow (B07) then half open (B08-B12),
+    E5 half-closed (B13), B14 lids rise 951-963 to fully open (E6); never fully open before B14."""
+    if g < 606:
+        base = xiyin.LID_E0
+    elif g < 624:
+        base = xiyin.LID_CLOSED                     # E4: squeezed shut by the blow
+    elif g < 852:
+        base = xiyin.LID_E4
+    elif g < 951:
+        base = xiyin.LID_E0                         # E5: still half-closed
+    else:
+        base = xiyin.LID_E0 + (xiyin.LID_OPEN - xiyin.LID_E0) * ease((g - 951) / 12.0)
+    return xiyin.blink_level(base, xiyin.blink_at(g, BLINKS12))
+
+
+def form(p, g):
+    """Form A -> B (B13), bead count, eyes, tail phase on the grid."""
+    p = dict(p)
+    p.update(FORM_A)
+    if g >= 852:
+        t = ease((g - 864) / (936.0 - 864.0))
+        p["tasuki"] = t
+        p["sleeve"] = ease((g - 900) / 36.0)
+    p["beads"] = 9.0 if g < T.BEAD_BREAK else 8.0
+    p["blink"] = lid_level(g)
+    # v4.1 ika-mimi: ears pressed flat to the sides from the blow (B07) to B12; they rise again slowly in B13 (E5)
+    if 606 <= g < 852:
+        p["ear_ika"] = 1.0
+    elif 852 <= g < 912:
+        p["ear_ika"] = 1.0 - ease((g - 852) / 60.0)
+    # the tail tip freezes before each of her strikes (tension), then moves again
+    for w0, w1 in TAIL_FREEZE:
+        if w0 <= g < w1:
+            p["tail_ph"] = p.get("tail_ph", 0.0) - (g - w0) * 0.06
+            p["tail_amp"] = min(p.get("tail_amp", 10.0), 6.0)
+    p.setdefault("tail_ph", 0.0)
+    p["tail_ph"] = p.get("tail_ph", 0.0) + g * 0.06
+    p["hair_wind"] = 0.6 if g >= 360 else 0.25
+    return p
+
+
+# ----------------------------------------------------------------------------- MUTE track
+def enemy_pose_g(g):
+    """-> (pose, axe mode 'hand'|'embed'|'flight'|'gone')"""
+    face_s = 180.0
+    if g < 228:
+        return eb(E_SEATED, M_SEAT, face_s), "hand"
+    if g < 300:                                     # A06: stands up slowly
+        p = track([(228, eb(E_SEATED, M_SEAT, face_s), "io"), (288, eb(E_STAND, M_STAND, face_s), "io")], g)
+        return p, "hand"
+    if g < 360:
+        return eb(E_STAND, M_STAND, face_s), "hand"
+    if g < 396:                                     # B01: steps in with the first sweep (right -> left): edge past her nose at 378,
+        ang = track_scalar([(360, -25.0), (372, -20.0), (378, 96.0), (381, 162.0), (387, 190.0), (395, 195.0)], g)   # lantern at 381
+        stp = track_scalar([(360, 0.0), (372, 0.0), (378, B01_STEP), (395, B01_STEP)], g)
+        return eb(e_sweep(ang, B01_H, B01_R), M_STAND + V((0, -stp, 0)), face_s), "hand"
+    if g < 444:                                     # B02: steps back (slowly, on 3s)
+        stp = track_scalar([(396, B01_STEP), (432, 0.0)], g)
+        return eb(e_sweep(195.0, B01_H, B01_R), M_STAND + V((0, -stp, 0)), face_s), "hand"
+    if g < 492:                                     # B03: raises the axe for a chop
+        return track([(444, eb(e_sweep(195.0, B01_H, B01_R), M_STAND, face_s), "io"), (480, eb(E_RAISE, M_STAND, face_s), "io")], g), "hand"
+    if g < 540:                                     # B04: chop lands at 498, held while she runs up the haft
+        p = track([(492, eb(E_RAISE, M_STAND, face_s), "in"), (498, eb(E_CHOP, M_STAND, face_s), "out"), (528, eb(E_CHOP, M_STAND, face_s), "io"),
+                   (539, eb(E_STAND_HEAD, M_STAND, face_s), "io")], g)
+        return p, "hand"
+    if g < 600:                                     # B05-B06: the helmet turns slowly towards her
+        p = eb(E_STAND, M_STAND, face_s)
+        p["head"] = (0, 0, -min(1.0, (g - 576) / 21.0) * 70.0) if g >= 576 else (0, 0, 0)
+        return p, "hand"
+    if g < 624:                                     # B07: the one fast move, 6 frames on 1s
+        p = track([(600, eb(E_BACK_WIND, M_STAND, face_s), "io"), (606, eb(E_BACK_END, M_STAND, face_s), "out")], g)
+        return p, "hand"
+    if g < 720:
+        return eb(E_BACK_END if g < 650 else E_STAND, M_STAND, face_s), "hand"
+    if g < 816:                                     # B10: walks in against the sunset, raises the axe
+        tgt = M_STRIKE
+        yaw = yaw_to(tgt, H_PRONE)
+        pos = M_STAND.lerp(tgt, ease((g - 720) / 50.0))
+        p = track([(720, eb(E_STAND, pos, yaw), "io"), (774, eb(E_RAISE_HIGH, pos, yaw), "io")], g)
+        p["base"] = tuple(pos)
+        return p, "hand"
+    if g < 852:                                     # B12: strike into the slab (822)
+        tgt = M_STRIKE
+        yaw = yaw_to(tgt, H_PRONE)
+        p = track([(816, eb(E_RAISE_HIGH, tgt, yaw), "in"), (822, eb(E_STRIKE, tgt, yaw), "out")], g)
+        return p, ("embed" if g >= 822 else "hand")
+    if g < 1008:                                    # B13-B14: pulls the axe out, turns to her
+        tgt = M_STRIKE
+        yaw0, yaw1 = yaw_to(tgt, H_PRONE), yaw_to(tgt, H_DODGE)
+        p = track([(852, eb(E_STRIKE, tgt, yaw0), "io"), (900, eb(E_STAND, tgt, yaw0), "io"), (948, eb(E_STAND, tgt, yaw1), "io")], g)
+        return p, ("embed" if g < 870 else "hand")
+    if g < 1038:                                    # B16: full swing (on 2s then 1s)
+        p = track([(1008, eb(E_FULL_WIND, M_B16, face_s), "io"), (1030, eb(E_FULL_WIND, M_B16, face_s), "io"),
+                   (1038, eb(e_sweep(72.0, 1.25), M_B16, face_s), "in")], g)
+        return p, "hand"
+    if g < 1080:                                    # B16-B17: the axe is gone, it loses its balance -> C01 start pose
+        e0 = anim.enemy_pose(0)
+        p = track([(1038, eb(e_sweep(80.0, 1.25), M_B16, face_s), "out"), (1050, eb(E_OFFBAL, M_B16.lerp(V(e0["base"]), 0.4), face_s), "io"),
+                   (1079, e0, "io")], g)
+        return p, "flight"
+    return anim.enemy_pose(0), "flight"
+
+
+def track_scalar(keys, g):
+    if g <= keys[0][0]:
+        return keys[0][1]
+    for (f0, v0), (f1, v1) in zip(keys, keys[1:]):
+        if f0 <= g <= f1:
+            return v0 + (v1 - v0) * ease((g - f0) / float(f1 - f0))
+    return keys[-1][1]
+
+
+# ----------------------------------------------------------------------------- choreography helpers
+_ESEG = {}
+
+
+def eseg(g):
+    sg = T.enemy_sample_frame(g)
+    if sg not in _ESEG:
+        p, mode = enemy_pose_g(sg)
+        _ESEG[sg] = solve_enemy(p)
+    return _ESEG[sg][1]
+
+
+def club_strike(target, base_pos, yaw, frame_pose, reach=0.48, base_z=None):
+    """Hand target so that the sheathed sword (grip at GRIP_R) passes through `target` with its scabbard `reach` m from the tsuba.
+    base_z: airborne base height (set before solving, so the hand target is computed in the elevated body frame)."""
+    p = hb(frame_pose, base_pos, yaw)
+    if base_z is not None:
+        p["base"] = (base_pos.x, base_pos.y, base_z)
+    B = anim.base_matrix(p)
+    sh = B @ (V((0.18, 0.0, 1.30)) * HERO.k)
+    d = (target - sh).normalized()
+    hand_w = target - d * (reach - GRIP_R)
+    inv = B.inverted()
+    p["rh"] = tuple((inv @ hand_w) / HERO.k)
+    p["rh_dir"] = tuple(B.to_3x3().inverted() @ d)
+    p["rh_up"] = (0, 0, 1)
+    return p
+
+
+def b03(g):
+    yaw = 0.0
+    wrist = eseg(456)["r_forearm"] @ V((0, 0, -ENEMY.forearm * 0.85))
+    knee = eseg(470)["r_thigh"] @ V((0, 0, -ENEMY.thigh * 0.95))
+    pos_w = V((wrist.x + 0.55, wrist.y - 0.85, 0.0))
+    pos_k = V((knee.x + 0.55, knee.y - 0.80, 0.0))
+    k0 = hb(CLUB_HOLD, H_A06, yaw)
+    k1 = club_strike(wrist, pos_w, yaw_to(pos_w, wrist), dict(CLUB_HOLD, pel=(0, 0.10, 0.74), spine=(-18, 0, -20)))
+    k2 = club_strike(knee, pos_k, yaw_to(pos_k, knee), dict(CROUCH_A, rh_on_hilt=0), reach=0.55)
+    k3 = hb(CLUB_HOLD, pos_k + V((0.3, -0.5, 0)), yaw)
+    # tame-tsume: each tap accelerates into the contact frame (ease in), so the first touch is the hit frame
+    return track([(444, k0, "io"), (450, hb(CROUCH_A, H_A06.lerp(pos_w, 0.5), yaw), "io"), (456, k1, "in"),
+                  (462, hb(CROUCH_A, pos_w.lerp(pos_k, 0.5) + V((0.15, -0.40, 0)), yaw_to(pos_w, knee)), "io"), (470, k2, "in"), (484, k3, "io")], g)
+
+
+def haft_line(g):
+    m = axe_world(g)
+    a = m @ V((0, 0, 1.0))       # near the head
+    b = m @ V((0, 0, -0.2))      # near the grip
+    return a, b, m
+
+
+B04_TOP = (-0.2, -0.75, 0.75)                      # her body relative to the helmet at the tap (x, y, drop below); clears her head/arm
+B04_FLIP_RH = ((0.4, -0.8, 0.3), (0, 0, 1))          # sword direction / up in the tucked flip
+B04_TAP = dict(spine=(0, 0, 30), head=(-10, 0, 40))  # frame-pose overrides for the tap (head / spine clear of the sword)
+B04_FLIP_HAND = (0.45, 0.30, 0.95)                   # right hand held out in the tucked flip (sword clear of the upper arm)
+
+
+def b04(g):
+    yaw = 0.0
+    a, b, m = haft_line(501)
+    foot = a.lerp(b, 0.35) + V((0, 0, 0.035))
+    up = (b - a).normalized()
+    yaw_run = yaw_to(V((a.x, a.y, 0)), V((b.x, b.y, 0)))
+    run0 = hand_pose(pel=(0, 0.05, 0.66), spine=(-30, 0, 0), head=(20, 0, 0), lf=(-0.14, -0.30, 0.0, 10), rf=(0.14, 0.35, 0.10, -6),
+                     lh_on_hilt=0, lh=(-0.32, -0.10, 0.85), lh_dir=(0, -0.3, -0.9), rh=(0.28, 0.25, 0.95), rh_dir=(0.1, 0.7, 0.6), rh_up=(0, 0, 1))
+    if g < 501:
+        p = track([(492, hb(CLUB_HOLD, V((0.6, 1.2, 0)), yaw), "io"), (500, hb(run0, foot - up * 0.45 * 0.0 + V((0.25, -0.5, -foot.z)), yaw_run), "io")], g)
+        return p
+    if g < 510:                                     # right foot planted on the haft (no slide) while the body moves up
+        k = (g - 501) / 9.0
+        base = foot + up * (0.18 * k)
+        p = hb(run0, V((base.x, base.y, 0.0)), yaw_run)
+        p["base"] = (base.x, base.y, base.z)
+        inv = anim.base_matrix(p).inverted()
+        rf = inv @ foot
+        p["rf"] = (rf.x / HERO.k, rf.y / HERO.k, rf.z / HERO.k, -6)
+        lf = inv @ (foot + up * (0.32 + 0.20 * k) + V((0.0, 0.0, 0.05)))
+        p["lf"] = (lf.x / HERO.k, lf.y / HERO.k, lf.z / HERO.k, 10)
+        return p
+    helmet = eseg(T.EV["b04_helmet"])["head"] @ V((0, 0.0, 0.40))
+    top = V((helmet.x + B04_TOP[0], helmet.y + B04_TOP[1], 0.0))
+    tap = club_strike(helmet, top, yaw_to(top, helmet), dict(anim.TUCK, pel=(0, 0, 0.8), **B04_TAP), reach=0.78,
+                      base_z=helmet.z - 0.55 * HERO.k - B04_TOP[2])
+    tuck = dict(anim.TUCK, rh_dir=B04_FLIP_RH[0], rh_up=B04_FLIP_RH[1])     # sword held clear of her own arm in the flip
+    if B04_FLIP_HAND is not None:
+        tuck["rh"] = B04_FLIP_HAND
+    flip0 = hb(tuck, top, yaw_to(top, H_B05))
+    flip0["base"] = (top.x, top.y + 0.2, helmet.z - 0.2)
+    flip1 = hb(tuck, H_B05.lerp(top, 0.4), yaw_to(top, H_B05))
+    flip1["base"] = tuple(H_B05.lerp(top, 0.4) + V((0, 0, 1.3)))
+    flip1["pitch"] = -300.0
+    land = hb(CROUCH_A, H_B05, yaw_to(M_STAND, H_B05) + 180.0)
+    land["pitch"] = -360.0
+    q = track([(510, tap, "io"), (513, tap, "io"), (519, flip0, "io"), (526, flip1, "io"), (534, land, "out")], g)   # apex hold 510-513 (4 frames)
+    if g >= 534:
+        q["pitch"] = 0.0
+    return q
+
+
+def fly(g, y):
+    """B07-B08: knocked off her feet at 606, flies into the pillar (632)."""
+    start = H_B05
+    stop = PILLAR + (H_B05 - PILLAR).normalized() * PILLAR_GAP
+    t = (g - 606) / 26.0
+    pos = start.lerp(stop, ease(min(1.0, t)) if t < 1 else 1.0)
+    p = hb(HIT_A, V((pos.x, pos.y, 0.0)), y)
+    p["base"] = (pos.x, pos.y, 0.25 + 0.55 * math.sin(math.pi * min(1.0, t)))
+    p["pitch"] = 55.0 * math.sin(math.pi * min(1.0, t))
+    return p
+
+
+def slump_pose(k):
+    spot = PILLAR + (H_B05 - PILLAR).normalized() * PILLAR_GAP
+    y = yaw_to(PILLAR, spot)
+    a = hb(HIT_A, V((spot.x, spot.y, 0)), y)
+    a["base"] = (spot.x, spot.y, 0.25)
+    b = hb(SLUMP, V((spot.x, spot.y, 0)), y)
+    return mix(a, b, k)
+
+
+B16_RECOVER = (0.10, 0.0, 1.0)           # after the hit: step back (m), rise (pose units), spine bend factor
+
+
+def b16(g):
+    yaw = 0.0
+    p0 = hb(STAND_B, H_B16, yaw)
+    if g < 1030:
+        return hb(dict(CLUB_HOLD, sleeve=1.0), H_B16, yaw)
+    hm = eseg(1038)["r_hand"]
+    haft_pt = hm @ V((0, 0, 0.35))          # thinnest point of the haft, just above the grip
+    pos = V((H_B16.x, H_B16.y + 0.55, 0.0))
+    lunge = club_strike(haft_pt, pos, yaw_to(pos, haft_pt), LUNGE_B, reach=0.80)
+    # the kojiri springs back off the haft: she settles out of the lunge (body back / up, arm and club unchanged in her frame)
+    recover = dict(lunge)
+    b0 = V(lunge["base"])
+    back = V((H_B16.x - b0.x, H_B16.y - b0.y, 0.0))
+    recover["base"] = tuple(b0 + (back.normalized() * min(B16_RECOVER[0], back.length) if back.length > 1e-6 else V((0, 0, 0))))
+    recover["pel"] = (lunge["pel"][0], lunge["pel"][1], lunge["pel"][2] + B16_RECOVER[1])
+    recover["spine"] = (lunge["spine"][0] * B16_RECOVER[2], lunge["spine"][1], lunge["spine"][2])
+    return track([(1030, hb(CLUB_HOLD, H_B16, yaw), "io"), (1036, hb(LUNGE_B, pos.lerp(H_B16, 0.4), yaw), "in"), (1038, lunge, "out"),
+                  (1050, recover, "out")], g)        # fast off the haft, then settles (keeps moving at 0.01x in the hit-stop)
+
+
+# ----------------------------------------------------------------------------- axe, props
+_AXE_LAND = None
+
+
+def axe_land_matrix():
+    global _AXE_LAND
+    if _AXE_LAND is None:
+        _AXE_LAND = anim.axe_matrix(30, anim.esegs_at(30))
+    return _AXE_LAND
+
+
+def axe_world(g):
+    p, mode = enemy_pose_g(T.enemy_sample_frame(g))
+    es = eseg(g)
+    if mode == "embed":
+        strike = eseg(822)["r_hand"]
+        return strike
+    if g >= T.AXE_KNOCK:
+        return axe_v4.flight(T.hitstop_time(g), eseg(T.AXE_KNOCK)["r_hand"], axe_land_matrix())
+    return es["r_hand"]
+
+
+def lantern_top(g):
+    base = Matrix.Translation(LANTERN + V((0, 0, 1.38)))
+    if g < T.EV["lantern_split"]:
+        return base
+    t = min(g, T.EV["lantern_land"]) - T.EV["lantern_split"]
+    v = V((0.07, -0.035, -0.053))
+    p = LANTERN + V((0, 0, 1.38)) + v * t + V((0, 0, -0.5 * 0.017 * t * t))
+    if g >= T.EV["lantern_land"]:
+        p.z = 0.0
+        return Matrix.Translation(p) @ Matrix.Rotation(1.35, 4, "Y") @ Matrix.Rotation(0.4, 4, "Z")
+    return Matrix.Translation(p) @ Matrix.Rotation(0.13 * t, 4, "Y") @ Matrix.Rotation(0.04 * t, 4, "Z")
+
+
+FRAG_REST = [V((-2.18, 6.02, 0.008)), V((-2.05, 5.80, 0.006)), V((-2.31, 5.86, 0.005))]
+FRAG_C15 = V((0.70, -1.55, 0.008))          # logged cheat: shown on the slab inside the C15 frame (behind her path)
+
+
+def fragments(g, bead_pos):
+    out = {}
+    for i, rest in enumerate(FRAG_REST):
+        if g < T.BEAD_BREAK:
+            out[f"fx_frag_{i}"] = HIDE
+            continue
+        if i == 0 and g >= 600 + T.OFF:
+            out[f"fx_frag_{i}"] = Matrix.Translation(FRAG_C15)
+            continue
+        tt = g - T.BEAD_BREAK
+        b1, b2 = T.EV["frag_bounce"]
+        if g < b1:
+            k = tt / float(b1 - T.BEAD_BREAK)
+            p = bead_pos.lerp(rest.lerp(bead_pos, 0.55), k)
+            p.z = rest.z + (bead_pos.z - rest.z) * (1 - k) + 0.10 * math.sin(math.pi * k) * (1 - k)
+        elif g < b2:
+            k = (g - b1) / float(b2 - b1)
+            p = rest.lerp(bead_pos, 0.55).lerp(rest, k)
+            p.z = rest.z + 0.05 * math.sin(math.pi * k)
+        else:
+            p = rest
+        out[f"fx_frag_{i}"] = Matrix.Translation(p) @ Matrix.Rotation(0.4 * min(tt, 25) + i, 4, "Z")
+    return out
+
+
+_BEAD8_AT_BREAK = None
+
+
+SUZU_PIVOT = V((0.0, 5.95, 3.30))          # v4.1: honzen bell + rope under the haiden eave (A01); swings silently from B08
+EMA_HAIDEN = V((-3.55, 6.38, 2.55))         # v4.1: faded votive ema under the eave (blank board; C10 is the same ema)
+
+
+def suzu_angle(g):
+    """B08: she hits the pillar (632) -> the bell swings (no sound), damped; still before B10 ends (792)."""
+    t0 = T.EV["b08_pillar"]
+    if g < t0 or g >= 780:
+        return 0.0, 0.0
+    dt = g - t0
+    env = math.exp(-dt / 38.0) * (1 - (dt / 148.0) ** 4)
+    return math.radians(13.0) * env * math.sin(2 * math.pi * dt / 52.0), math.radians(4.0) * env * math.sin(2 * math.pi * dt / 47.0 + 0.8)
+
+
+def props(g, layer_off=None):
+    """Lantern (split in B01) and bead fragments; follow the peel offset of their band during the domain."""
+    out = {"prop_lantern_base": Matrix.Translation(LANTERN), "prop_lantern_top": lantern_top(g)}
+    ax, ay = suzu_angle(g)
+    out["prop_suzu"] = Matrix.Translation(SUZU_PIVOT) @ Matrix.Rotation(ax, 4, "X") @ Matrix.Rotation(ay, 4, "Y")
+    out["prop_ema_haiden"] = Matrix.Translation(EMA_HAIDEN)
+    global _BEAD8_AT_BREAK
+    if _BEAD8_AT_BREAK is None:
+        _BEAD8_AT_BREAK = char_state(T.BEAD_BREAK - 1)[0]["hero_bead_8"].translation.copy()
+    out.update(fragments(g, _BEAD8_AT_BREAK))
+    if layer_off is not None:
+        for k, band in (("prop_lantern_base", 3), ("prop_lantern_top", 3), ("fx_frag_0", 4), ("fx_frag_1", 4), ("fx_frag_2", 4),
+                        ("prop_suzu", 4), ("prop_ema_haiden", 4)):
+            out[k] = Matrix.Translation(layer_off(band)) @ out[k]
+    return out
+
+
+# ----------------------------------------------------------------------------- state
+_CS = {}
+
+
+def char_state(g):
+    """Characters at global frame g < 1080 -> (dict name -> Matrix, meta)."""
+    sh = T.sample_frame(g)
+    key = (sh, T.enemy_sample_frame(g))
+    if key in _CS:
+        return _CS[key]
+    hpose, sw, mode = hero_pose_g(sh)
+    hsegs, hinfo = solve(HERO, hpose, sw)
+    out = {}
+    for k, m in hsegs.items():
+        if k != "sword":
+            out["hero_" + k] = m
+    smat = hsegs["sword"]
+    out["sword_hilt"] = out["sword_tsuba"] = out["sword_blade"] = smat
+    scab = smat if mode == "club" else scab_matrix(HERO, hpose)
+    out["hero_scabbard"] = scab
+    # v4.1: stone dust from the slab MUTE split in B12 sticks to the kojiri (used for the enso in C04)
+    out["hero_kojiri_dust"] = scab @ Matrix.Translation((0, 0, 0.78 - 0.03)) if sh >= T.EV["b12_embed"] else HIDE
+    head = hsegs["head"]
+    out.update(xiyin.extras(hsegs, hpose, scab, hpose.get("hair", 0.0)))
+    mo = hpose.get("mouth", 0.0)
+    hinge = V((0, 0.0, 0.11))
+    out["hero_jaw"] = head @ Matrix.Translation(hinge) @ Matrix.Rotation(math.radians(-2.0 * mo), 4, "X") @ Matrix.Translation(-hinge)
+    out["hero_mouth"] = head @ Matrix.Translation((0, 0.099 * HERO.s, (0.091 - 0.002 * mo) * HERO.s)) @ Matrix.Diagonal((1.0, 1.0, 0.35 + 1.6 * mo, 1))
+    out.update(xiyin.lid_matrices(head, hpose.get("blink", xiyin.LID_E0)))
+    out["hero_l_thumb"] = anim.thumb_matrix(hpose, sw, hsegs)
+    ep_, amode = enemy_pose_g(T.enemy_sample_frame(g))
+    es = eseg(g)
+    for k, m in es.items():
+        if k != "sword" and m is not None:
+            out["enemy_" + k] = m
+    out["enemy_kuwagata"] = es["head"]
+    ch = es["chest"]
+    for side in ("l", "r"):
+        out[f"enemy_plate_{side}"] = ch @ Matrix.Translation((0, 0.115 * ENEMY.s * ENEMY.t + 0.02, 0.28 * ENEMY.s))
+    out["enemy_axe"] = axe_world(g)
+    meta = {"head": head, "hero_pose": hpose, "hero_info": hinfo, "enemy_info": {"reach_err": 0.0}, "sword": sw, "blade_scale": 1.0,
+            "scab_mode": mode}
+    _CS[key] = (out, meta)
+    return _CS[key]
+
+
+# ----------------------------------------------------------------------------- cameras
+def look(eye, tgt, lens, roll=0.0):
+    return anim.look(V(eye), V(tgt), lens, roll)
+
+
+def hero_at(g, part="hero_chest", off=(0, 0, 0)):
+    return char_state(g)[0][part] @ V(off)
+
+
+def camera_state(g):
+    cid = T.cut_of(g)[0]
+    c = T.cut_of(g)
+    t = (g - c[1]) / float(max(1, c[2] - c[1] - 1))
+    if cid == "A01":
+        return look((1.4, -12.8, 0.42), (0.0, 4.6, 2.2), 24)
+    if cid == "A02":
+        st = char_state(g)[0]
+        ft = (st["hero_l_foot"].translation + st["hero_r_foot"].translation) / 2      # pan with the boots until they stop
+        fy = min(max(ft.y, -16.9), -16.25)
+        return look((0.78, fy + 1.15, 0.17), (0.1, fy - 0.05, 0.10), 50)
+    if cid == "A03":
+        b = hero_at(g, "hero_pelvis")
+        return look(b + V((0.38, -1.85, 0.45)), b + V((0.0, 2.0, 0.25)), 35)
+    if cid in ("A04", "A05"):
+        hd = hero_at(min(g, 203), "hero_head", (0, 0.05, 0.14))
+        return look(hd + V((0.06, 0.95, 0.03)), hd, 85)
+    if cid == "A06":
+        e = ease(t)
+        return look((0.95, 0.85, 0.30), V((0.25, 2.3, 0.9)).lerp(V((0.0, 4.4, 2.4)), e), 24)
+    if cid == "A07":
+        return look((3.9, 0.7, 1.30), (0.1, 3.3, 1.35), 40)
+    if cid == "B01":
+        return look((-2.7, 0.9, 1.2), (0.7, 3.4, 1.35), 24)
+    if cid == "B02":
+        hd = hero_at(g, "hero_head", (0, 0.05, 0.12))
+        return look(hd + V((0.45, 0.75, 0.05)), hd, 60)
+    if cid == "B03":
+        b = hero_at(g, "hero_pelvis")
+        return look(b + V((0.6, -3.0, 0.70)), b.lerp(V((0, 4.4, 1.2)), 0.45), 32)
+    if cid == "B04":
+        a = math.radians(50 + 80 * ease(t))             # half-orbit on the south side (clear of the two stone lanterns)
+        cc = V((0.0, 3.6, 0.0))
+        st = char_state(g)[0]
+        tg = st["hero_pelvis"].translation.lerp(st["enemy_chest"].translation, 0.5)
+        return look(cc + V((math.cos(a) * 2.7, -math.sin(a) * 2.7, 0.40)), tg + V((0, 0, 0.3)), 24)
+    if cid == "B05":
+        return look((-3.5, 4.2, 1.0), (-0.9, 4.55, 0.95), 40)
+    if cid == "B06":
+        hd = char_state(g)[0]["enemy_head"] @ V((0, 0.10, 0.20))
+        return look(hd + V((-0.95, 0.75, 0.05)), hd, 85)
+    if cid == "B07":
+        return look((-3.7, 3.3, 1.25), (-1.0, 4.75, 1.10), 32)
+    if cid == "B08":
+        return look((0.7, 2.2, 1.2), (-1.9, 5.7, 0.9), 24)
+    if cid == "B09":
+        p = FRAG_REST[0]
+        return look(p + V((0.42, -0.55, 0.20)), p + V((0.0, 0.0, 0.03)), 100)
+    if cid == "B10":
+        hm = char_state(g)[0]["hero_head"]
+        eye = hm @ (V((0.0, 0.11, 0.15)) * HERO.s)          # her eyes (POV)
+        mh = char_state(g)[0]["enemy_head"].translation
+        e = ease(t)
+        return look(eye.lerp(mh, 0.06 * e), V(mh) + V((0, 0, -0.5)), 28)
+    if cid == "B11":
+        hm = char_state(g)[0]["hero_head"]
+        ear = char_state(g)[0]["hero_ear_l"] @ V((0, 0, 0.035))
+        left = (hm.to_3x3().normalized() @ V((-1, 0, 0))).normalized()
+        fwd = (hm.to_3x3().normalized() @ V((0, 1, 0))).normalized()
+        return look(ear + left * 0.42 + fwd * 0.30 + V((0, 0, 0.10)), ear, 135)
+    if cid == "B12":
+        u = (H_DODGE - H_PRONE).normalized()             # frame horizontal: axe in the slab -> her at the frame edge
+        v = V((-u.y, u.x, 0.0))
+        c = H_PRONE.lerp(H_DODGE, 0.42)
+        return look(c - v * 0.06 + V((0, 0, 7.0)), c, 50, 0.0)
+    if cid == "B13":
+        b = hero_at(g, "hero_chest", (0, 0, 0.18))
+        d = Matrix.Rotation(math.radians(-35), 3, "Z") @ SUN_DIR      # into the sun, 35 deg off so MUTE is not in the way
+        eye = b - d * 2.0 + V((0, 0, 0.05))
+        return look(eye, b, 50)
+    if cid in ("B14", "B15"):
+        hm = char_state(min(g, 983))[0]["hero_head"]
+        hd = hm @ V((0.0, 0.10 * HERO.s, 0.137 * HERO.s))
+        fwd = (hm.to_3x3().normalized() @ V((0, 1, 0))).normalized()
+        return look(hd + fwd * 0.65 + V((0, 0, 0.02)), hd, 100)
+    if cid == "B16":
+        return look((3.3, 0.35, 1.30), (0.15, 0.35, 1.30), 35)
+    # B17: worm's-eye from behind MUTE (backlit): MUTE staggering in the foreground, the axe a spinning speck high above
+    return look((-0.9, 1.9, 0.30), V((0.15, 0.2, 2.0)).lerp(V((0.2, 0.1, 3.0)), ease(t)), 18)
