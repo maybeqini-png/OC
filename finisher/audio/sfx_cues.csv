@@ -5,7 +5,7 @@ A_crow,10,,A01,,evening-crow1,0.0,onset,1.2,-30,0,6,hpf:300,optional single dist
 A02_boot,90,,A02,foot_contact_A02,walk-leather-shoes1,0.0,onset,0.5,-10,0,4,,last stone step; align to measured contact
 A03_steps,108,168,A03,foot_contacts_A03,walk-leather-shoes1,0.7,onset,0.45,-16,0,3,,one step per measured foot contact (round-robin onsets)
 A03_beads,108,168,A03,foot_contacts_A03,go-take-out1,0.0,onset,0.12,-32,0,2,hpf:1500,tiny bead clicks on every 2nd step
-A06_heart,264,600,A06-B06,,Heartbeat_after_breathholds,5.0,start,,-30,24,0,lpf:400,anechoic rule: only her heartbeat remains
+A06_heart,264,600,A06-B06,,Heartbeat_after_breathholds,5.0,start,,-22,24,0,lpf:400,anechoic rule: only her heartbeat remains
 A07_cloth,318,,A07,head_tilt_A07,rustling-of-clothes2,0.15,onset,0.4,-30,0,3,,head tilt
 B01_lantern_land,384,,B01,lantern_top_land,stone-break1,0.0,onset,0.67,-8,0,0,,split itself is silent; landing outside the field is heard
 B01_lantern_roll,388,,B01,lantern_top_land,stone-rolls1,0.0,onset,0.6,-16,0,4,,
@@ -26,7 +26,7 @@ B09_shatter,672,,B09,bead_shatter,glass-break3,0.0,onset,0.12,-8,0,1,lpf:6000,th
 B09_shatter_layer,672,,B09,bead_shatter,go-piece1,0.0,onset,0.15,-12,0,0,,
 B09_bounce1,,,B09,bead_bounce_1,go-piece1,0.0,onset,0.15,-10,0,0,,
 B09_bounce2,,,B09,bead_bounce_2,go-piece1,0.0,onset,0.15,-18,0,0,pitch:2,
-B10_heart,720,792,B10,,Heartbeat_after_breathholds,40.0,start,,-22,6,0,lpf:400,MUTE steps silent
+B10_heart,720,792,B10,,Heartbeat_after_breathholds,40.0,start,,-16,6,0,lpf:400,MUTE steps silent
 B11_skip,792,816,B11,,Heartbeat_after_breathholds,52.0,start,,-22,0,0,lpf:400,edit out one beat near 800 then ear twitch
 B12_cracks,,,B12,axe_slab_contact+4,rock-crack1,0.0,onset,2.0,-10,0,12,,impact silent; cracks heard 4 frames later
 B13_cord1,,,B13,cord_pull_1,rustling-of-clothes3,0.15,onset,1.0,-20,0,4,,voice/breath left empty
@@ -35,7 +35,7 @@ B13_cord3,,,B13,cord_tie,rustling-of-clothes3,1.5,onset,0.8,-20,0,4,,
 B14_heart,966,,B14,eyes_fully_open,Heartbeat_after_breathholds,60.0,onset,0.55,-8,0,3,lpf:250,one deep beat; must be silent again by 984 (B15)
 B16_clang,,,B16,kojiri_haft_contact,iron-plate1,0.0,onset,0.84,-3,0,0,,first big metal sound
 B16_clang_layer,,,B16,kojiri_haft_contact,metal1,0.0,onset,0.69,-8,0,0,,
-B16_wind_back,1032,1140,B16-C02,,plants-swaying1,10.0,start,,-30,24,0,,field breaking; wind returns. Hard cut-out at 1140 (declick <= 5 ms)
+B16_wind_back,1032,1140,B16-C02,,plants-swaying1,10.0,start,,-22,24,0,,field breaking; wind returns. Hard cut-out at 1140 (declick <= 5 ms)
 B17_whoosh,,,B17,axe_rotation_every_2nd,kick-real-swing2,0.0,onset,0.35,-18,0,2,pitch:-5,one whoosh per two rotations; decreasing gain
 C01_armour,1080,,C01,,armor-dash-2,0.0,onset,0.9,-8,0,6,,armour finally audible
 C01_knee,1094,,C01,knee_contact,real-down1,0.0,onset,0.5,-8,0,4,,

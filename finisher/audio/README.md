@@ -13,6 +13,12 @@ until a voice actor records them. Rules and reasoning: `../design/combat_scene_v
 
 `proc` tokens: `lpf:<Hz>`, `hpf:<Hz>`, `pitch:<semitones>`, `hall` (reverb of the shrine hall), `dry`.
 
+`gain_db` is relative to the source after a static level match, not to the raw file (the raw files differ by up to
+20 dB: the weak-wind recording sits at about -44 dBFS mean). Before mixing, give each source file one static gain so
+its integrated loudness (EBU R128, whole file) is -20 LUFS; files shorter than 0.5 s are peak-matched to -1 dBFS
+instead. Then apply `gain_db` and `proc`. After mixing, scale the whole mix with one static gain so its highest
+sample peak is -1 dBFS. Gain only: no compressor or limiter.
+
 ## Licensing
 
 - **soundeffect-lab.info (効果音ラボ):** free, commercial use included, credit optional. Its files must not be
