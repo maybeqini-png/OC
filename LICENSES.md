@@ -13,6 +13,8 @@
 | Reference MV storyboards (analysis only) | YouTube storyboard thumbnails via yt-dlp | Owners' copyright; not stored in the repo, not used in the video | See `docs/reference_breakdown.md` |
 | Analysis models (not shipped in the video) | UVR MDX-Net Voc_FT, rembg isnet-anime, Whisper-small and ReazonSpeech via sherpa-onnx | Various open licenses (verify before redistribution) | Used for analysis and cutouts only |
 | LAST SONG arcade style plates (`art/generated/lastsong/plates/`) | NovelAI V5 (nai-diffusion-5-full), text prompt only, 0 Anlas | NovelAI terms (verify) | Prompts and seeds in `manifest.jsonl` there; AI-generated, disclose |
+| Finisher combat-scene concept images (`art/generated/finisher_concept/`) | NovelAI V5 (nai-diffusion-5-full), normal size, 0 Anlas; battle-form images are img2img from the owner's sheet plus a rough paint-over | NovelAI terms (verify) | Direction only, not final art; prompts and seeds in `manifest.jsonl` there; AI-generated, disclose |
+| Finisher previs (`finisher/`) | Made here with Blender (`bpy` 4.5 wheel), own geometry, procedural temp audio | Blender is GPL; renders are the project's own | Layout guides, not final pictures |
 | LAST SONG 3D layout renders (`pv4/layout/renders/`) | Made here with Blender 5.3 (`bpy` wheel), own geometry | Blender is GPL; renders are the project's own | Layout guides, not final pictures |
 
 ## Known deviations from the OC design (to review)
