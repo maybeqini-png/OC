@@ -35,13 +35,14 @@ B13_cord3,,,B13,cord_tie,rustling-of-clothes3,1.5,onset,0.8,-20,0,4,,
 B14_heart,966,,B14,eyes_fully_open,Heartbeat_after_breathholds,60.0,onset,0.55,-8,0,3,lpf:250,one deep beat; must be silent again by 984 (B15)
 B16_clang,,,B16,kojiri_haft_contact,iron-plate1,0.0,onset,0.84,-3,0,0,,first big metal sound
 B16_clang_layer,,,B16,kojiri_haft_contact,metal1,0.0,onset,0.69,-8,0,0,,
-B16_wind_back,1032,1188,B16-C04,,plants-swaying1,10.0,start,,-30,24,0,,field breaking; wind returns
+B16_wind_back,1032,1140,B16-C02,,plants-swaying1,10.0,start,,-30,24,0,,field breaking; wind returns. Hard cut-out at 1140 (declick <= 5 ms)
 B17_whoosh,,,B17,axe_rotation_every_2nd,kick-real-swing2,0.0,onset,0.35,-18,0,2,pitch:-5,one whoosh per two rotations; decreasing gain
 C01_armour,1080,,C01,,armor-dash-2,0.0,onset,0.9,-8,0,6,,armour finally audible
 C01_knee,1094,,C01,knee_contact,real-down1,0.0,onset,0.5,-8,0,4,,
 C01_knee_armour,1094,,C01,knee_contact,armor-work-1,0.0,onset,0.6,-12,0,6,,
 C01_axe_lands,1110,,C01,axe_lands,pick-axe4,0.0,onset,1.0,-4,0,6,,
 C01_axe_stone,1110,,C01,axe_lands,stone-break1,0.0,onset,0.67,-10,0,0,,
+C03_wind_stops,1140,,C03,,,,,,,,,,control: the wind cuts out on the card 止 (card on a sound node; same grammar as A05 at 204). 1140-1164 nothing but silence; keeps the faint mote (1164) and the enso stroke (1176) audible
 C04_mote,1164,,C04,mote_lands,go-piece1,0.0,onset,0.15,-28,0,0,pitch:5,very faint
 C04_enso,1176,1188,C04,enso_stroke,sweep1,0.1,start,,-20,2,0,,stone-dust stroke; ends hard at 1188
 CUT_1188,1188,,C04,,,,,,,,,,ALL tracks cut at 1188 (time stop)
@@ -55,6 +56,7 @@ C09_hit3,1404,,C09,,punch-light2,0.0,onset,0.4,-10,0,3,lpf:600 dry,
 C09_hit4,1416,,C09,,punch-light2,0.0,onset,0.4,-10,0,3,lpf:600 dry,
 C10_ema,,,C10,ema_press,wooden-board1,0.8,onset,0.6,-14,0,4,lpf:800 dry,
 C11_cut,1500,,C11,,punch-heavy1,0.0,onset,0.5,-10,0,4,lpf:400 dry,
+C13_heart,1608,,C13,,Heartbeat_after_breathholds,60.0,onset,0.55,-10,0,3,lpf:250 dry,the B14 deep beat again as the card hits (card on a sound node). Nothing before frame 1608: no pre-roll; onset 0-10 ms after 1608 so the C12 silence (1560-1608) stays below -60 dBFS; silent again until 1668
 C14_kachin,1668,,C14,tsuba_meets_koiguchi,katana-storage1,0.0,onset,0.3,-4,0,0,,method unknown - flagged
 C14_burst_thunder,1670,,C14,,thunder3,0.3,onset,6.0,-2,0,48,,low boom inside the hall
 C14_burst_rock,1670,,C14,,rock-break1,0.0,onset,2.5,-6,0,24,,
