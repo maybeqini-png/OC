@@ -1,0 +1,75 @@
+cue_id,frame_in,frame_out,cut,anchor,sfx_id,src_from_s,align,dur_s,gain_db,fade_in_f,fade_out_f,proc,note
+A_amb_higu,0,204,A01-A04,,Tanna_japonensis_v01,2.0,start,,-14,0,0,,bed; hard cut at 204 (card 1) - no fade
+A_amb_wind,0,264,A01-A06,,plants-swaying1,0.0,start,,-24,0,36,,wind drains 228-264 as MUTE rises
+A_crow,10,,A01,,evening-crow1,0.0,onset,1.2,-30,0,6,hpf:300,optional single distant caw
+A02_boot,90,,A02,foot_contact_A02,walk-leather-shoes1,0.0,onset,0.5,-10,0,4,,last stone step; align to measured contact
+A03_steps,108,168,A03,foot_contacts_A03,walk-leather-shoes1,0.7,onset,0.45,-16,0,3,,one step per measured foot contact (round-robin onsets)
+A03_beads,108,168,A03,foot_contacts_A03,go-take-out1,0.0,onset,0.12,-32,0,2,hpf:1500,tiny bead clicks on every 2nd step
+A06_heart,264,600,A06-B06,,Heartbeat_after_breathholds,5.0,start,,-30,24,0,lpf:400,anechoic rule: only her heartbeat remains
+A07_cloth,318,,A07,head_tilt_A07,rustling-of-clothes2,0.15,onset,0.4,-30,0,3,,head tilt
+B01_lantern_land,384,,B01,lantern_top_land,stone-break1,0.0,onset,0.67,-8,0,0,,split itself is silent; landing outside the field is heard
+B01_lantern_roll,388,,B01,lantern_top_land,stone-rolls1,0.0,onset,0.6,-16,0,4,,
+B02_debris,400,,B02,,cliff-stone-falls1,0.0,start,1.5,-22,0,12,,
+B03_ka1,,,B03,scabbard_wrist_contact,stick-fall1,0.0,onset,0.18,-6,0,2,,crisp wood; MUTE armour gives no answer
+B03_ka1_layer,,,B03,scabbard_wrist_contact,hyoushigi1,0.0,onset,0.12,-14,0,2,,
+B03_ka2,,,B03,scabbard_knee_contact,stick-fall1,0.2,onset,0.18,-6,0,2,,
+B03_ka2_layer,,,B03,scabbard_knee_contact,hyoushigi1,0.1,onset,0.12,-14,0,2,,
+B04_haft_steps,,,B04,foot_contacts_on_haft,walk-gymnasium1,0.0,onset,0.4,-16,0,3,,steps on the wooden haft
+B04_ka3,,,B04,kojiri_helmet_contact,stick-fall1,0.0,onset,0.18,-4,0,2,,third ka
+B04_ka3_layer,,,B04,kojiri_helmet_contact,hyoushigi1,0.0,onset,0.12,-12,0,2,,
+B04_flip_cloth,,,B04,flip_start,rustling-of-clothes1,0.1,onset,0.5,-20,0,4,,
+B05_land,,,B05,landing_B05,walk-leather-shoes1,1.4,onset,0.4,-12,0,3,,
+SILENCE_B07,600,624,B07,,,,,,,,,,all tracks muted (heartbeat too)
+B08_dust,640,,B08,pillar_slide_start,building-collapse-little2,0.0,onset,1.6,-16,0,8,,impact swallowed; only dust
+B08_trickle,650,,B08,,cliff-stone-falls1,1.0,start,1.2,-24,0,12,,
+B09_shatter,672,,B09,bead_shatter,glass-break3,0.0,onset,0.12,-8,0,1,lpf:6000,the only clear sound
+B09_shatter_layer,672,,B09,bead_shatter,go-piece1,0.0,onset,0.15,-12,0,0,,
+B09_bounce1,,,B09,bead_bounce_1,go-piece1,0.0,onset,0.15,-10,0,0,,
+B09_bounce2,,,B09,bead_bounce_2,go-piece1,0.0,onset,0.15,-18,0,0,pitch:2,
+B10_heart,720,792,B10,,Heartbeat_after_breathholds,40.0,start,,-22,6,0,lpf:400,MUTE steps silent
+B11_skip,792,816,B11,,Heartbeat_after_breathholds,52.0,start,,-22,0,0,lpf:400,edit out one beat near 800 then ear twitch
+B12_cracks,,,B12,axe_slab_contact+4,rock-crack1,0.0,onset,2.0,-10,0,12,,impact silent; cracks heard 4 frames later
+B13_cord1,,,B13,cord_pull_1,rustling-of-clothes3,0.15,onset,1.0,-20,0,4,,voice/breath left empty
+B13_cord2,,,B13,cord_pull_2,rustling-of-clothes1,0.1,onset,0.6,-22,0,4,,
+B13_cord3,,,B13,cord_tie,rustling-of-clothes3,1.5,onset,0.8,-20,0,4,,
+B14_heart,966,,B14,eyes_fully_open,Heartbeat_after_breathholds,60.0,onset,0.8,-8,0,6,lpf:250,one deep beat
+B16_clang,,,B16,kojiri_haft_contact,iron-plate1,0.0,onset,0.84,-3,0,0,,first big metal sound
+B16_clang_layer,,,B16,kojiri_haft_contact,metal1,0.0,onset,0.69,-8,0,0,,
+B16_wind_back,1032,1188,B16-C04,,plants-swaying1,10.0,start,,-30,24,0,,field breaking; wind returns
+B17_whoosh,,,B17,axe_rotation_every_2nd,kick-real-swing2,0.0,onset,0.35,-18,0,2,pitch:-5,one whoosh per two rotations; decreasing gain
+C01_armour,1080,,C01,,armor-dash-2,0.0,onset,0.9,-8,0,6,,armour finally audible
+C01_knee,1094,,C01,knee_contact,real-down1,0.0,onset,0.5,-8,0,4,,
+C01_knee_armour,1094,,C01,knee_contact,armor-work-1,0.0,onset,0.6,-12,0,6,,
+C01_axe_lands,1110,,C01,axe_lands,pick-axe4,0.0,onset,1.0,-4,0,6,,
+C01_axe_stone,1110,,C01,axe_lands,stone-break1,0.0,onset,0.67,-10,0,0,,
+C04_mote,1164,,C04,mote_lands,go-piece1,0.0,onset,0.15,-28,0,0,pitch:5,very faint
+C04_enso,1176,1188,C04,enso_stroke,sweep1,0.1,start,,-20,2,0,,stone-dust stroke; ends hard at 1188
+CUT_1188,1188,,C04,,,,,,,,,,ALL tracks cut at 1188 (time stop)
+C06_ki1,1304,,C06,,hyoushigi1,0.0,onset,0.4,-6,0,0,hall,ki 1 (substitute for tsuke - flagged)
+C06_ki2,1308,,C06,,hyoushigi2,0.0,onset,0.4,-3,0,0,hall,ki 2: halo locks; ceiling closes
+C07_tak,1320,,C07,koiguchi,katana-hold1,0.0,onset,0.5,-6,0,0,,only clear sound since 1188 (method unknown - flagged)
+C08_steps,,,C08,foot_contacts_C08,dash-gymnasium1,0.0,onset,0.25,-20,0,2,lpf:1000 dry,heard through her body
+C09_hit1,1380,,C09,,punch-light2,0.0,onset,0.4,-10,0,3,lpf:600 dry,suspended damage
+C09_hit2,1392,,C09,,punch-light2,0.0,onset,0.4,-10,0,3,lpf:600 dry,
+C09_hit3,1404,,C09,,punch-light2,0.0,onset,0.4,-10,0,3,lpf:600 dry,
+C09_hit4,1416,,C09,,punch-light2,0.0,onset,0.4,-10,0,3,lpf:600 dry,
+C10_ema,,,C10,ema_press,wooden-board1,0.8,onset,0.6,-14,0,4,lpf:800 dry,
+C11_cut,1500,,C11,,punch-heavy1,0.0,onset,0.5,-10,0,4,lpf:400 dry,
+C14_kachin,1668,,C14,tsuba_meets_koiguchi,katana-storage1,0.0,onset,0.3,-4,0,0,,method unknown - flagged
+C14_burst_thunder,1670,,C14,,thunder3,0.3,onset,6.0,-2,0,48,,low boom inside the hall
+C14_burst_rock,1670,,C14,,rock-break1,0.0,onset,2.5,-6,0,24,,
+C14_burst_hits,1670,,C14,,punch-heavy1,0.0,onset,0.8,-6,0,6,,stack x4 at 0/0/1/1 frame offsets
+C14_burst_peel,1670,,C14,,wooden-board1,0.8,onset,0.7,-10,0,8,,naijin peels
+C14_burst_debris,1672,,C14,,building-collapse-little2,0.0,onset,1.6,-12,0,12,,
+C14_petals,1676,1720,C14-C15,,paper-take1,0.0,start,,-26,0,12,,crescent petals falling
+C14_bell,1678,,C14,,shrine-bell1,0.1,onset,2.6,-12,0,24,,the bell that swung silently in B08
+C15_higu_one,1680,1800,C15-C16,,Higurashi_20180728_1902,0.0,start,,-20,12,24,,one cicada first
+C15_higu_bed,1692,1800,C15-C16,,Tanna_japonensis_v01,20.0,start,,-14,36,24,,then the rest
+C15_wind,1680,1800,C15-C16,,plants-swaying1,20.0,start,,-24,24,24,,
+C15_knees,1688,,C15,knees_give,armor-work-1,1.1,onset,0.8,-10,0,6,,
+C15_fall,1710,,C15,body_hits_ground,real-down1,0.0,onset,0.6,-4,0,6,,
+C15_fall_rock,1710,,C15,body_hits_ground,rock-break1,1.0,onset,1.5,-12,0,12,,
+C15_fall_dust,1712,,C15,,building-collapse-little2,0.0,onset,1.6,-14,0,12,,
+C15_settle,1730,1752,C15,,cliff-stone-falls1,2.0,start,,-24,0,12,,dust settles at 1752
+C15_steps,,,C15,foot_contacts_C15,walk-leather-shoes1,3.7,onset,0.45,-18,0,3,,she walks away
+C16_mote_out,1776,,C16,mote_vanishes,go-piece1,0.0,onset,0.15,-30,0,0,pitch:3 lpf:4000,very faint
