@@ -20,7 +20,8 @@
 | `checks.json`, `checks.md` | 全部验收的实测数字（v4 第 7 节 12 项、v4.1 第 8 节、去 AI 感清单（设计 v2 第 9 节）、教程结论（brief v1 第 2 节）、沿用的 v2/v3/收尾检查） |
 | `contact_sheet.png`, `keyposes_contact.png` | 联系表（每 cut 一张 + Step B 关键帧）；一拍三段落每 3 帧的剪影表 |
 | `audio_anchors.json` | 声音锚点：从动画实测的接触、落地、睁眼等帧（`sfx_cues.csv` 的 `anchor` 列） |
-| `audio_report.json` | 混音报告：每个声音实例的目标帧和起音实测误差、静音段电平、来源核对 |
+| `audio_report.json` | 混音报告：每个声音实例的目标帧和起音实测误差、静音段电平、来源核对、每个源文件的电平匹配（−20 LUFS 或短文件峰值 −1 dBFS）和整轨增益 |
+| `audio_mp4_report.json` | 成品审片版 mp4 解码后的音轨实测：静音段、C13 起音、风声和心跳 RMS、峰值、整轨响度 |
 | `beat_report_v41.json` | 拍数测量工具在新干净版上的结果 |
 | `afterimages.json` | 残像清单（全局帧） |
 | `seedance_refs.csv`, `seedance_refs/*.mp4` | 17 个视频 cut 拆成 27 段生成（每段只做一个动作，`scripts/seedance_plan.py`），每段一条 4.0 s 灰模参考（char 层，或按图层拆分的 hero / enemy 层；段落居中、前后同机位停格；无声） |
@@ -51,6 +52,7 @@
 | 2b 局部重渲 | `$PY rerender_region.py OLD.npz NEW.npz FRAMES.txt` | 只重渲有变化的屏幕区域并贴回原帧；蒙版用 `RR_MODE=shadow RR_W=1920 RR_H=1080 RR_DIR=keyframes_layers RR_NAME='{f:04d}_{cut}_{mode}.png'` |
 | 3 C07 剪影 | `$PY c07_silhouette.py` | `c07_silhouette.*` |
 | 4 声音 | `cd ../audio && python3 fetch_sfx.py`；`$PY audio_anchors.py`；`python3 sfx_mix.py` | `raw/`（不进 git）、`audio_anchors.json`、`audio_mix/previs_mix_75s.wav`（不进 git）、`audio_report.json` |
+| 4b 只换音轨 | `$PY remux_audio.py`（post.py 之后；不重渲画面） | 重混音轨，复制视频流重新封装两个审片版，在解码后的音轨上实测 → `audio_mp4_report.json` |
 | 5 剪辑 | `$PY post.py` | 75 s 两版、三幕切片、30 s 急段导出、联系表 |
 | 6 拍数工具 | `$PY tools/beat_measure.py ../previs_clean_75s.mp4 --sheet ../exposure_sheet.csv --masks ../frames/id_lo --out ../beat_report_v41.json` | `beat_report_v41.json` |
 | 6b 实测拍数进律表 | `python3 beats_to_sheet.py` | `exposure_sheet.csv` 的 beat_measured / beat_match 两列 |

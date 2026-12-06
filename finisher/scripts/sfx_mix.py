@@ -9,6 +9,12 @@ downloaded recording decoded by ffmpeg. Voice / breath cues are left empty (the 
 Frames are global (24 fps). `anchor` = a measured key frame from ../audio_anchors.json (audio_anchors.py); when present it
 overrides frame_in. align=onset puts the first transient after src_from_s exactly on the frame (20 ms pre-roll kept).
 Control rows: SILENCE_B07 mutes every track in [600, 624); CUT_1188 hard-cuts every track that started before 1188.
+
+Gain reference (audio/README.md, 2b86367): before mixing every source file gets one static gain so the whole file's
+integrated loudness (EBU R128, measured with ffmpeg's ebur128 filter on exactly the signal the mix decodes: mono, 48 kHz,
+no filters) is -20 LUFS; files shorter than 0.5 s are peak-matched to -1 dBFS instead. Then gain_db and proc. After
+mixing, one static gain puts the highest sample peak at -1 dBFS (MASTER_TRIM_DB, set by remux_audio.py, adds a static
+correction for the AAC encoder so the decoded track lands on -1 dBFS). Gain only: no compressor, no limiter.
 """
 import os
 import sys
@@ -106,6 +112,35 @@ def db(x):
     return 20 * math.log10(max(x, 1e-12))
 
 
+def lufs(x):
+    """Integrated loudness (EBU R128 / ITU-R BS.1770) of a mono 48 kHz float signal, via ffmpeg's ebur128 filter."""
+    cmd = ["ffmpeg", "-hide_banner", "-nostats", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
+           "-af", "ebur128=framelog=quiet", "-f", "null", "-"]
+    err = subprocess.run(cmd, input=x.astype(np.float32).tobytes(), capture_output=True).stderr.decode(errors="replace")
+    vals = [ln.split("I:")[1].split("LUFS")[0] for ln in err.splitlines() if ln.strip().startswith("I:")]
+    return float(vals[-1]) if vals else float("-inf")
+
+
+SRC_LEVEL = {}
+
+
+def source_gain(path):
+    """Static level match of one source file: -20 LUFS integrated, or peak -1 dBFS for files shorter than 0.5 s."""
+    if path not in SRC_LEVEL:
+        cmd = ["ffmpeg", "-v", "error", "-i", path, "-af", "aresample=%d" % SR, "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1"]
+        x = np.frombuffer(subprocess.run(cmd, check=True, capture_output=True).stdout, dtype=np.float32).astype(np.float64)
+        dur = len(x) / SR
+        pk = db(np.max(np.abs(x))) if len(x) else -240.0
+        if dur < 0.5:
+            g, how, val = -1.0 - pk, "peak", pk
+        else:
+            val = lufs(x)
+            g, how = -20.0 - val, "lufs"
+        SRC_LEVEL[path] = {"file": os.path.basename(path), "duration_s": round(dur, 3), "method": how,
+                           "measured": round(val, 2), "peak_dbfs": round(pk, 2), "gain_db": round(g, 2)}
+    return SRC_LEVEL[path]["gain_db"]
+
+
 def main():
     cues = list(csv.DictReader(open(os.path.join(AD, "sfx_cues.csv"), encoding="utf-8")))
     man = {r["id"]: r for r in csv.DictReader(open(os.path.join(AD, "sfx_manifest.csv"), encoding="utf-8"))}
@@ -179,7 +214,7 @@ def main():
                 gain = float(c["gain_db"] or 0.0)
                 if "decreasing gain" in note:
                     gain -= 3.0 * i
-                x *= 10 ** (gain / 20.0)
+                x *= 10 ** ((source_gain(path) + gain) / 20.0)
                 fi, fo_ = int(c["fade_in_f"] or 0), int(c["fade_out_f"] or 0)
                 if fi:
                     n = min(len(x), int(fi / FPS * SR))
@@ -254,8 +289,13 @@ def main():
         if b > a:
             mix[a:b] += d[: b - a]
     pk = np.max(np.abs(mix))
-    if pk > 0.95:
-        mix *= 0.95 / pk
+    trim = float(os.environ.get("MASTER_TRIM_DB", "0") or 0.0)
+    master = -1.0 - db(pk) + trim                       # one static gain: highest sample peak at -1 dBFS (+ AAC trim)
+    mix *= 10 ** (master / 20.0)
+    report["source_level_match"] = sorted(SRC_LEVEL.values(), key=lambda r: r["file"])
+    report["peak_before_master_dbfs"] = round(db(pk), 2)
+    report["master_gain_db"] = round(master, 3)
+    report["master_trim_db"] = trim
     report["peak_dbfs"] = round(db(np.max(np.abs(mix))), 2)
     sil = {}
     for name, (a, b) in {"B07_600_624": (600, 624), "B15_984_1008": (984, 1008), "C04_C06_1188_1303": (1188, 1303),

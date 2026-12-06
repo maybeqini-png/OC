@@ -1579,6 +1579,70 @@
   "generator_code_found": [],
   "pass": true
  },
+ "audio_mp4": {
+  "silences": {
+   "B07_600_624": {
+    "peak_dbfs": -65.82,
+    "pass": true
+   },
+   "B15_984_1008": {
+    "peak_dbfs": -240.0,
+    "pass": true
+   },
+   "C04_C06_1188_1303": {
+    "peak_dbfs": -240.0,
+    "pass": true
+   },
+   "C12_1560_1608": {
+    "peak_dbfs": -84.47,
+    "pass": true
+   },
+   "C03_1140_1164_before_mote_preroll": {
+    "peak_dbfs": -86.59,
+    "pass": true
+   },
+   "C03_1140_1164_whole": {
+    "peak_dbfs": -33.21,
+    "note": "includes the 20 ms pre-roll of the 1164 mote"
+   }
+  },
+  "c13_before_1608": {
+   "nonzero_samples_per_channel": 192,
+   "max_dbfs": -84.47,
+   "nonzero_after_s": 66.996,
+   "mix_wav_nonzero_samples": 0,
+   "note": "the mix has no sample before 1608; on the decoded AAC track the encoder's transform window spreads the heartbeat's first samples a few ms back (pre-echo)"
+  },
+  "c13_onset": {
+   "onset_s": 66.999,
+   "target_s": 67.0,
+   "error_ms": -1.0,
+   "pass": true
+  },
+  "wind_1116_1140_rms_dbfs": -43.31,
+  "heart_only_rms_dbfs": {
+   "A06_300_360": -36.96,
+   "B10_730_790": -39.22
+  },
+  "peak_dbfs": -0.98,
+  "integrated_lufs": -23.6,
+  "finisher_30s": {
+   "peak_dbfs": -0.91,
+   "integrated_lufs": -20.1
+  },
+  "source_files_level_matched": 39,
+  "codec": "AAC-LC 160 kb/s 48 kHz stereo (identical channels); video stream copied, not re-encoded",
+  "items": {
+   "1_silences": true,
+   "2_c13_onset_within_10ms": true,
+   "2_c13_mix_no_sample_before_1608": true,
+   "2_c13_aac_before_1608_below_minus60": true,
+   "3_wind_audible": true,
+   "4_heart_audible": true,
+   "5_peak": true
+  },
+  "pass": true
+ },
  "v4_hitstop_camera": {
   "runs": [
    {

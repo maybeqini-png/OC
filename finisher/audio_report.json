@@ -28,8 +28,8 @@
    "inst": "A03_steps#1",
    "frame": 118,
    "target_s": 4.9167,
-   "onset_s": 4.9117,
-   "error_ms": -5.0,
+   "onset_s": 4.9167,
+   "error_ms": 0.0,
    "pass": true
   },
   {
@@ -606,7 +606,324 @@
    "removed_beat_at_s": 33.005
   }
  ],
- "peak_dbfs": -0.45,
+ "source_level_match": [
+  {
+   "file": "commons__Heartbeat_after_breathholds.wav",
+   "duration_s": 309.029,
+   "method": "lufs",
+   "measured": -38.6,
+   "peak_dbfs": -6.17,
+   "gain_db": 18.6
+  },
+  {
+   "file": "commons__Higurashi_20180728_1902.ogg",
+   "duration_s": 22.887,
+   "method": "lufs",
+   "measured": -25.3,
+   "peak_dbfs": -7.74,
+   "gain_db": 5.3
+  },
+  {
+   "file": "commons__Tanna_japonensis_v01.ogg",
+   "duration_s": 96.275,
+   "method": "lufs",
+   "measured": -28.8,
+   "peak_dbfs": -6.88,
+   "gain_db": 8.8
+  },
+  {
+   "file": "lab__armor-dash-2.mp3",
+   "duration_s": 11.872,
+   "method": "lufs",
+   "measured": -17.9,
+   "peak_dbfs": -4.65,
+   "gain_db": -2.1
+  },
+  {
+   "file": "lab__armor-work-1.mp3",
+   "duration_s": 5.355,
+   "method": "lufs",
+   "measured": -20.0,
+   "peak_dbfs": -5.53,
+   "gain_db": 0.0
+  },
+  {
+   "file": "lab__building-collapse-little2.mp3",
+   "duration_s": 1.605,
+   "method": "lufs",
+   "measured": -32.2,
+   "peak_dbfs": -5.27,
+   "gain_db": 12.2
+  },
+  {
+   "file": "lab__cliff-stone-falls1.mp3",
+   "duration_s": 5.08,
+   "method": "lufs",
+   "measured": -28.0,
+   "peak_dbfs": -5.36,
+   "gain_db": 8.0
+  },
+  {
+   "file": "lab__dash-gymnasium1.mp3",
+   "duration_s": 8.812,
+   "method": "lufs",
+   "measured": -31.3,
+   "peak_dbfs": -5.28,
+   "gain_db": 11.3
+  },
+  {
+   "file": "lab__evening-crow1.mp3",
+   "duration_s": 38.24,
+   "method": "lufs",
+   "measured": -20.5,
+   "peak_dbfs": -4.31,
+   "gain_db": 0.5
+  },
+  {
+   "file": "lab__glass-break3.mp3",
+   "duration_s": 0.587,
+   "method": "lufs",
+   "measured": -23.7,
+   "peak_dbfs": -7.14,
+   "gain_db": 3.7
+  },
+  {
+   "file": "lab__go-piece1.mp3",
+   "duration_s": 0.148,
+   "method": "peak",
+   "measured": -4.93,
+   "peak_dbfs": -4.93,
+   "gain_db": 3.93
+  },
+  {
+   "file": "lab__go-take-out1.mp3",
+   "duration_s": 0.79,
+   "method": "lufs",
+   "measured": -28.5,
+   "peak_dbfs": -10.49,
+   "gain_db": 8.5
+  },
+  {
+   "file": "lab__hyoushigi1.mp3",
+   "duration_s": 0.688,
+   "method": "lufs",
+   "measured": -23.2,
+   "peak_dbfs": -6.61,
+   "gain_db": 3.2
+  },
+  {
+   "file": "lab__hyoushigi2.mp3",
+   "duration_s": 1.134,
+   "method": "lufs",
+   "measured": -22.0,
+   "peak_dbfs": -5.33,
+   "gain_db": 2.0
+  },
+  {
+   "file": "lab__iron-plate1.mp3",
+   "duration_s": 0.836,
+   "method": "lufs",
+   "measured": -23.6,
+   "peak_dbfs": -4.53,
+   "gain_db": 3.6
+  },
+  {
+   "file": "lab__katana-hold1.mp3",
+   "duration_s": 1.32,
+   "method": "lufs",
+   "measured": -19.7,
+   "peak_dbfs": -1.87,
+   "gain_db": -0.3
+  },
+  {
+   "file": "lab__katana-storage1.mp3",
+   "duration_s": 1.097,
+   "method": "lufs",
+   "measured": -24.6,
+   "peak_dbfs": -7.39,
+   "gain_db": 4.6
+  },
+  {
+   "file": "lab__kick-real-swing2.mp3",
+   "duration_s": 1.021,
+   "method": "lufs",
+   "measured": -12.8,
+   "peak_dbfs": -0.63,
+   "gain_db": -7.2
+  },
+  {
+   "file": "lab__metal1.mp3",
+   "duration_s": 0.693,
+   "method": "lufs",
+   "measured": -19.0,
+   "peak_dbfs": -1.92,
+   "gain_db": -1.0
+  },
+  {
+   "file": "lab__paper-take1.mp3",
+   "duration_s": 0.928,
+   "method": "lufs",
+   "measured": -31.3,
+   "peak_dbfs": -8.58,
+   "gain_db": 11.3
+  },
+  {
+   "file": "lab__pick-axe4.mp3",
+   "duration_s": 1.024,
+   "method": "lufs",
+   "measured": -28.2,
+   "peak_dbfs": -4.25,
+   "gain_db": 8.2
+  },
+  {
+   "file": "lab__plants-swaying1.mp3",
+   "duration_s": 37.888,
+   "method": "lufs",
+   "measured": -39.4,
+   "peak_dbfs": -23.44,
+   "gain_db": 19.4
+  },
+  {
+   "file": "lab__punch-heavy1.mp3",
+   "duration_s": 1.011,
+   "method": "lufs",
+   "measured": -15.9,
+   "peak_dbfs": -4.7,
+   "gain_db": -4.1
+  },
+  {
+   "file": "lab__punch-light2.mp3",
+   "duration_s": 1.179,
+   "method": "lufs",
+   "measured": -20.5,
+   "peak_dbfs": -2.34,
+   "gain_db": 0.5
+  },
+  {
+   "file": "lab__real-down1.mp3",
+   "duration_s": 1.013,
+   "method": "lufs",
+   "measured": -19.3,
+   "peak_dbfs": -5.81,
+   "gain_db": -0.7
+  },
+  {
+   "file": "lab__rock-break1.mp3",
+   "duration_s": 5.548,
+   "method": "lufs",
+   "measured": -16.8,
+   "peak_dbfs": -2.86,
+   "gain_db": -3.2
+  },
+  {
+   "file": "lab__rock-crack1.mp3",
+   "duration_s": 2.613,
+   "method": "lufs",
+   "measured": -21.5,
+   "peak_dbfs": -5.21,
+   "gain_db": 1.5
+  },
+  {
+   "file": "lab__rustling-of-clothes1.mp3",
+   "duration_s": 1.092,
+   "method": "lufs",
+   "measured": -37.6,
+   "peak_dbfs": -15.52,
+   "gain_db": 17.6
+  },
+  {
+   "file": "lab__rustling-of-clothes2.mp3",
+   "duration_s": 0.728,
+   "method": "lufs",
+   "measured": -33.5,
+   "peak_dbfs": -19.0,
+   "gain_db": 13.5
+  },
+  {
+   "file": "lab__rustling-of-clothes3.mp3",
+   "duration_s": 2.581,
+   "method": "lufs",
+   "measured": -33.6,
+   "peak_dbfs": -17.84,
+   "gain_db": 13.6
+  },
+  {
+   "file": "lab__shrine-bell1.mp3",
+   "duration_s": 2.694,
+   "method": "lufs",
+   "measured": -21.4,
+   "peak_dbfs": -6.99,
+   "gain_db": 1.4
+  },
+  {
+   "file": "lab__stick-fall1.mp3",
+   "duration_s": 0.885,
+   "method": "lufs",
+   "measured": -23.5,
+   "peak_dbfs": -5.8,
+   "gain_db": 3.5
+  },
+  {
+   "file": "lab__stone-break1.mp3",
+   "duration_s": 0.668,
+   "method": "lufs",
+   "measured": -31.0,
+   "peak_dbfs": -5.65,
+   "gain_db": 11.0
+  },
+  {
+   "file": "lab__stone-rolls1.mp3",
+   "duration_s": 0.618,
+   "method": "lufs",
+   "measured": -27.1,
+   "peak_dbfs": -3.76,
+   "gain_db": 7.1
+  },
+  {
+   "file": "lab__sweep1.mp3",
+   "duration_s": 3.727,
+   "method": "lufs",
+   "measured": -24.6,
+   "peak_dbfs": -6.93,
+   "gain_db": 4.6
+  },
+  {
+   "file": "lab__thunder3.mp3",
+   "duration_s": 17.775,
+   "method": "lufs",
+   "measured": -22.8,
+   "peak_dbfs": -4.54,
+   "gain_db": 2.8
+  },
+  {
+   "file": "lab__walk-gymnasium1.mp3",
+   "duration_s": 7.999,
+   "method": "lufs",
+   "measured": -33.8,
+   "peak_dbfs": -7.11,
+   "gain_db": 13.8
+  },
+  {
+   "file": "lab__walk-leather-shoes1.mp3",
+   "duration_s": 12.585,
+   "method": "lufs",
+   "measured": -41.1,
+   "peak_dbfs": -3.8,
+   "gain_db": 21.1
+  },
+  {
+   "file": "lab__wooden-board1.mp3",
+   "duration_s": 1.539,
+   "method": "lufs",
+   "measured": -28.6,
+   "peak_dbfs": -7.38,
+   "gain_db": 8.6
+  }
+ ],
+ "peak_before_master_dbfs": 1.47,
+ "master_gain_db": -2.266,
+ "master_trim_db": 0.2,
+ "peak_dbfs": -0.8,
  "silence": {
   "B07_600_624": {
    "peak_dbfs": -240.0,

@@ -558,6 +558,20 @@ if os.path.exists(ap):
 else:
     R["audio"] = {"pass": False, "note": "audio_report.json missing (run audio_anchors.py + sfx_mix.py)"}
 
+# sound on the finished review mp4 (decoded AAC track; main window 2b86367: level-matched sources, peak -1 dBFS)
+_amp = os.path.join(O, "audio_mp4_report.json")
+if os.path.exists(_amp):
+    am = json.load(open(_amp))
+    lm = json.load(open(os.path.join(O, "audio_report.json"))).get("source_level_match", [])
+    R["audio_mp4"] = {"silences": am["silences"], "c13_before_1608": am["c13_before_1608"], "c13_onset": am["c13_onset"],
+                      "wind_1116_1140_rms_dbfs": am["wind_1116_1140_rms_dbfs"], "heart_only_rms_dbfs": am["heart_only_rms_dbfs"],
+                      "peak_dbfs": am["peak_dbfs"], "integrated_lufs": am["integrated_lufs"],
+                      "finisher_30s": {"peak_dbfs": am["finisher_30s_peak_dbfs"], "integrated_lufs": am["finisher_30s_integrated_lufs"]},
+                      "source_files_level_matched": len(lm), "codec": am.get("codec"), "items": am["pass"],
+                      "pass": all(am["pass"].values())}
+else:
+    R["audio_mp4"] = {"pass": False, "note": "audio_mp4_report.json missing (run remux_audio.py)"}
+
 # ================================================================== v4: hit-stop camera change <= 2 % of the normal frames
 def cam_delta(f):
     return float(np.linalg.norm(CAM[f][:3, 3] - CAM[f - 1][:3, 3]) + np.linalg.norm(CAM[f][:3, :3] - CAM[f - 1][:3, :3]))

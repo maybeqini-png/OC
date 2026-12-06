@@ -74,6 +74,19 @@ cl = R.get("clean", {})
 L.append(f"| 12 | 干净版 | {p(cl)} | 材质最大饱和度 {g(cl, 'max_material_saturation')}；C11 冲击帧在干净版=前一帧 {g(cl, 'impact_frames_equal_f420')}；文字卡黑 {g(cl, 'card_frames_black')}；B07 品红反色只在审片版 {g(cl, 'b07_impact_review_only')} |")
 L.append("")
 
+am = R.get("audio_mp4", {})
+if am.get("items"):
+    it, sl = am["items"], am.get("silences", {})
+    L += ["### 成品审片版音轨（previs_review_75s.mp4 解码后实测；电平基准见 audio/README.md）", "",
+          "| # | 项目 | 结果 | 实测 |", "|---|---|---|---|",
+          f"| 1 | 四段静音 < −60 dBFS，1140–1163 静音 | {'✅ 通过' if it.get('1_silences') else '❌ 未通过'} | " + "；".join(f"{k} {v['peak_dbfs']} dBFS" for k, v in sl.items()) + " |",
+          f"| 2a | C13 起音误差 ≤ 10 ms | {'✅ 通过' if it.get('2_c13_onset_within_10ms') else '❌ 未通过'} | {am['c13_onset']['error_ms']} ms |",
+          f"| 2b | C13 1608 之前：混音 wav 0 个样本，解码后的 AAC ≤ −60 dBFS | {'✅ 通过' if it.get('2_c13_mix_no_sample_before_1608') and it.get('2_c13_aac_before_1608_below_minus60') else '❌ 未通过'} | 混音 wav：{am['c13_before_1608'].get('mix_wav_nonzero_samples')} 个；AAC 解码后每声道 {am['c13_before_1608'].get('nonzero_samples_per_channel')} 个非零样本（编码 pre-echo，从 {am['c13_before_1608'].get('nonzero_after_s')} s 起），最大 {am['c13_before_1608'].get('max_dbfs')} dBFS。判定按主窗口改后的定义（第一版要求解码后也 0 个，AAC 做不到） |",
+          f"| 3 | 1116–1140 风声 RMS ≥ −50 dBFS | {'✅ 通过' if it.get('3_wind_audible') else '❌ 未通过'} | {am['wind_1116_1140_rms_dbfs']} dBFS |",
+          f"| 4 | 只剩心跳的区间 RMS ≥ −50 dBFS | {'✅ 通过' if it.get('4_heart_audible') else '❌ 未通过'} | A06 300–360：{am['heart_only_rms_dbfs']['A06_300_360']} dBFS；B10 730–790：{am['heart_only_rms_dbfs']['B10_730_790']} dBFS |",
+          f"| 5 | 最高峰值 −1.0 ±0.1 dBFS | {'✅ 通过' if it.get('5_peak') else '❌ 未通过'} | {am['peak_dbfs']} dBFS（处决段 30 s 版 {am['finisher_30s']['peak_dbfs']}） |",
+          f"| 6 | 整轨响度 | — | {am['integrated_lufs']} LUFS（处决段 30 s 版 {am['finisher_30s']['integrated_lufs']} LUFS） |", ""]
+
 # ------------------------------------------------------------------ v4.1
 v41 = R.get("v41", {})
 L += ["## 二、v4.1 第 8 节", "", "| 项目 | 结果 | 实测 |", "|---|---|---|"]
