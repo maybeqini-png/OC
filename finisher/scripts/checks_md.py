@@ -26,6 +26,69 @@ L = ["# Step A 白模预演 · 实测验收（v4 + v4.1）", "",
      "声音来自混音前的分轨（`audio_report.json`）。帧号是全局帧（0–1799）；处决段（1080–1799）的 v3 检查沿用局部帧号（全局 = 局部 + 1080）。", ""]
 
 # ------------------------------------------------------------------ v4 section 7
+tv = R.get("tail_v42", {})
+if tv:
+    d1, d2, d3 = tv.get("1_direction", {}), tv.get("2_no_intersection", {}), tv.get("3_visible", {})
+    d4, d5, d6, d7 = tv.get("4_B05_flick", {}), tv.get("5_A07_hold", {}), tv.get("6_puff", {}), tv.get("7_follow", {})
+    sh, sw_ = tv.get("shape_relaxed_A06_260", {}), tv.get("A03_sway", {})
+    pc = d3.get("percent", {})
+    fl = "；".join(f"{c} 身体 {r['body_stops']} 停、尾巴 {r['tail_stops']} 停，晚 {r['lag_frames']} 帧" for c, r in d7.get("cuts", {}).items())
+    d2b = tv.get("2b_B08_B09_floor", {})
+    tb = d3.get("B08_B09_tip", {})
+    tbs = "；".join(f"{k} 帧 尾巴 {v['tail_px']} px、尾尖可见={v['tip_visible']}" for k, v in tb.items() if v)
+    ex = d1.get("exempt_B08_B09", {})
+    sc = {}
+    try:
+        sc = json.load(open(os.path.join(O, "scene_contacts.json"), encoding="utf-8"))
+    except Exception:
+        pass
+    scs = "全片她和场景物体的穿透见第 10 项"
+    stc, vnf, fpx = sc.get("status_counts", {}), sc.get("visible_not_fixed", []), sc.get("feet_offset_px_per_cut", {})
+    big = sorted(k for k, v in fpx.items() if v.get("px_1920", 0) >= 2)
+    lifted = sorted(k for k, v in fpx.items() if v.get("lifted_mm"))
+    p10 = {"pass": bool(sc) and not vnf and all(k in lifted for k in big)}
+
+    def fr_(q):
+        return "、".join(f"{a}" if a == b else f"{a}–{b}" for a, b in q["now"]["frames"])
+    hid = "；".join(f"{q['her'].replace('hero_', '')}↔{q['scene']} {fr_(q)}（最深 {q['now']['max_mm']} mm）"
+                   for q in sc.get("places", []) if q["status"] == "hidden, no effect")
+    sl = "；".join(f"{q['scene']} {fr_(q)}（{q['kind']}）" for q in sc.get("places", []) if q["status"].startswith("slash"))
+    vn = "；".join(f"{q['her'].replace('hero_', '')}↔{q['scene']} {q['now']['visible_over_limit']}" for q in vnf) or "无"
+    pxs = "；".join(f"{k} {v['px_1920']} px" + ("（已抬）" if v.get("lifted_mm") else "") for k, v in sorted(fpx.items()))
+    L += ["## 零、v4.2 尾巴（brief v4.2 第 5 节 + 主窗口第一次汇报后的意见，全部实测）", "",
+          "尾巴改成从骶骨朝后出来的 J 形（`scripts/tail42.py`）：前 2/3 朝后下方垂，后 1/3 朝后上弯；尾尖改为同半径圆头；"
+          "根部短接头补到离短裤 4 mm。跟随：每节按 0–4 帧滞后跟身体（骨盆转动、重心配重、骨盆位移拖尾），身体停后 4 帧内停；"
+          "出手前和 E3 僵住；每帧用身体、道具、MUTE 和斧子、广场和内阵的场景物体、地面做避让（抬高或往右侧绕），时间上平滑；"
+          "抬高和绕行都解不开的帧（B04 527，她翻越时背贴着 MUTE 的胸甲）在各节方向上做局部搜索，取离平滑形状最近的不相交形状。", "",
+          "B08–B09（主窗口意见）：她撞柱（632）滑坐（647）后，尾巴不再留在身后（原来 641–719 插进柱子）。滑下时从她右侧绕出来，"
+          "647 落地，平放在地上，贴着右大腿往前弯，在膝下往里收；尾尖落在她身前地上、珠子碎裂处旁边，B08 远景和 B09 特写里都看得见。"
+          "尾尖两节落地时多卷 12°，到 651 回到位（比身体晚 4 帧停），之后到 B10 切镜前不动。"
+          "这段（633–719）按主窗口的意见不套用第 1 项“关节在骨盆后表面之后”，改用 2b 验收。", "",
+          "| # | 项目 | 结果 | 实测 |", "|---|---|---|---|",
+          f"| 1 | 朝向：每个关节在骨盆后表面之后 ≥ 0.02 m | {p(d1)} | 全片（633–719 除外）最小余量 {g(d1, 'min_margin_m')} m（在 {g(d1, 'at')}，关节 0 的设计位置是后表面之后 0.022 m）。633–719 侧放地面姿势不套用此条（尾尖在骨盆后表面之前 {abs(ex.get('min_margin_m') or 0)} m，{ex.get('at')}） |",
+          f"| 2 | 不穿模（真实网格 BVH 相交） | {p(d2)} | {g(d2, 'frames')} 帧 × 身体类 {g(d2, 'obstacle_objects')} 个物体（身体、袖、头发、刀、鞘、下げ緒、珠子）+ 场景 {g(d2, 'scene_objects')} 个物体（MUTE 身体和铠甲、斧子、广场网格＝地面 / 台阶 / 拜殿柱、石灯笼 / 铃 / 绘马、珠子碎片、内阵地板 / 柱 / 墙 / 绘马 / 台），共测 {g(d2, 'object_pairs_tested')} 对：与身体类相交 {g(d2, 'frames_with_hits')} 帧，与场景物体相交 {g(d2, 'frames_with_scene_hits')} 帧，与广场网格（含柱子）相交 {g(d2, 'plaza_mesh_contact_count')} 帧；地面接触 {len(g(d2, 'floor_contact_frames', default=[]) or [])} 帧，最低离地 {g(d2, 'lowest_clearance_above_floor_m')} m（{g(d2, 'lowest_at')} 帧）。她在全片里碰到的场景物体（身体网格相交）：{scs} |",
+          f"| 2b | B08–B09 尾巴平放在地上、尾尖落地 | {p(d2b)} | {g(d2b, 'frames')} 帧：地上四节最低点离地 {g(d2b, 'lowest_vertex_above_ground_m_segments_3_6')} m，尾尖圆头底离地 {g(d2b, 'tip_cap_bottom_above_ground_m')} m，期间矩阵最大变化 {g(d2b, 'max_matrix_change_651_719')}（静止） |",
+          f"| 3 | 看得见（尾巴单独 id 通道） | {p(d3)} | A03 120：{pc.get('120', pc.get(120))}%，144：{pc.get('144', pc.get(144))}%，167：{pc.get('167', pc.get(167))}%；B05 561–570 最小 {min([v for k_, v in pc.items() if 561 <= int(k_) <= 570 and v is not None] or [0])}%；A07 336：{pc.get('336', pc.get(336))}%。168 是 A04 第一帧（脸部特写，胯部不在画面内）：{pc.get('168', pc.get(168))}%。B08 / B09 尾尖（投影点 9×9 px 内有尾巴像素）：{tbs} |",
+          f"| 4 | B05 甩尾 | {p(d4)} | 561–570 尾尖横向位移 {g(d4, 'tip_lateral_travel_m')} m |",
+          f"| 5 | A07 停住 | {p(d5)} | 339–360 尾尖逐帧最大位移 {g(d5, 'max_tip_step_m_339_360')} m |",
+          f"| 6 | E4 炸毛 | {p(d6)} | 半径 1.5 倍从 {g(d6, 'x1.5_from')} 到 {g(d6, 'x1.5_until')}，{g(d6, 'back_to_1_at')} 回到 1 倍，852–912 单调回落={g(d6, 'monotonic_852_912')}（和 ika 耳同一条曲线、同一批采样帧） |",
+          f"| 7 | 跟随：尾巴比身体晚 2–4 帧停 | {p(d7)} | {fl} |",
+          f"| 8 | 原有各项仍通过 | 见下 | 本文件其余各节 |",
+          f"| 9 | 尾巴对照图 | {p(tv.get('strip', {}))} | `tail_fix_strip.png`（130、160、336、548、564、700、1584、1700，上排修改前、下排修改后） |",
+          f"| 10 | 全片她和场景物体不穿（身体、衣服、头发、尾巴、刀、鞘、下げ緒、珠子 vs MUTE 和斧、广场地面 / 台阶 / 柱、道具、珠子碎片、内阵） | {p(p10)} | "
+          f"逐帧双向穿透深度（`scene_contacts.json`）。限值：设计接触（脚、手、背靠柱、坐 / 躺、鞘尾点击）≤ 5 mm，脚踩地 ≤ 7 mm，斩击不限，其余 0。"
+          f"共 {sum(stc.values())} 处：" + "，".join(f"{k} {v}" for k, v in stc.items()) + f"。看得见、超限、没改的：{vn}。"
+          f"看不见、不影响（留着，列出）：{hid or '无'}。斩击：{sl or '无'} |",
+          "",
+          "第 10 项脚踩地放宽到 7 mm 的理由（主窗口意见 A）：脚的网格比鞋底目标固定低 6.4 mm（全片同一个偏移，不是某一帧的动作问题），"
+          "所以脚踩地实测都是 6.4 mm 左右。逐个镜头算这 6.4 mm 在 1920×1080 上是几个像素（取镜头里落地且在画面内的脚的最大值）：" + (pxs or "（见 feet_px.json）") + "。"
+          f"≥ 2 px 的镜头（{'、'.join(big) or '无'}）只在这些镜头里把鞋底抬 6.4 mm，重渲这些镜头（B04 501–509 踩斧柄的帧按斧柄实测深度另放，不抬）；"
+          "其余镜头不到 2 px，不改，按 7 mm 验收。", "",
+          "拍数检查（第一节第 3 项 beats、拍数工具）不计尾巴，和头发一样：尾巴是次级动作，按跟随规则（v2 第 5 节第 7 条）要比身体晚 2–4 帧停，"
+          "1 拍的跟随帧必然落在身体的 2 拍、3 拍网格之外；身体本身仍按律表拍数逐帧检查。", "",
+          f"放松形状（A06 260 帧）：前 2/3 与竖直方向 {g(sh, 'first_two_thirds_deg_from_vertical')}°；尾尖高 {g(sh, 'tip_height_m')} m（膝盖 {g(sh, 'knee_height_m')}、大腿中部 {g(sh, 'mid_thigh_height_m')}）；"
+          f"尾尖离骨盆后表面 {g(sh, 'tip_behind_pelvis_back_m')} m，比最低点高 {g(sh, 'tip_higher_than_lowest_joint_m')} m（J 形）。"
+          f"A03 摆动：横向 {g(sw_, 'lateral_range_m')} m，周期约 {g(sw_, 'period_s_estimate')} s，奇数帧变化 {len(g(sw_, 'changes_on_odd_frames', default=[]) or [])} 次（按 2 拍）。C15 尾尖动作 {tv.get('C15_tip_events')} 次。", ""]
 L += ["## 一、v4 第 7 节（12 项）", "", "| # | 项目 | 结果 | 实测 |", "|---|---|---|---|"]
 r = R.get("length", {})
 L.append(f"| 1 | 总长 / cut 边界 | {p(r)} | 律表 {g(r, 'frames_in_sheet')} 帧；全局 cut 表与 v4 规格一致={g(r, 'global_cut_table_equals_v4_spec')}，连续 0–1800={g(r, 'contiguous_0_1800')}；"
@@ -107,7 +170,7 @@ L.append(f"| 5 声音 | {p(a)} | cue 表 {g(a, 'cue_rows')} 行（控制行 {g(a
 rp = R.get("repo", {})
 L.append(f"| 6 仓库 | {p(rp) if rp else '—'} | temp_audio.wav 仍在 git={g(rp, 'temp_audio_wav_tracked')}；audio/raw 进 git 的文件 {g(rp, 'raw_audio_tracked')}；任何 .wav {g(rp, 'wav_tracked')}；>50 MB 文件 {g(rp, 'files_over_50MB')} |")
 L.append("")
-L.append("C13 技名卡：**暂定「刻止メ　内陣」，等主理人选**（另一候选「刻止メ　御扉開キ」）。")
+L.append("C13 技名卡：「刻止メ　内陣」（v4.2 定名）。")
 L.append("")
 
 # ------------------------------------------------------------------ de-AI checklist (design doc v2 section 9, v1 section 6)

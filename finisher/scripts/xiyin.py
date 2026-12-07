@@ -108,17 +108,12 @@ def hair(head, p, ph):
 
 
 def tail(pel, p):
-    out = {}
-    amp = math.radians(p.get("tail_amp", 12.0))
-    curl = math.radians(p.get("tail_curl", 35.0))
-    ph = p.get("tail_ph", 0.0)
-    m = pel @ Matrix.Translation(Vector((0.0, -0.11, -0.06)) * S) @ Matrix.Rotation(math.pi / 2 + 0.35, 4, "X")
-    for i in range(models.N_TAIL):
-        side = amp * math.sin(ph - 0.55 * i)
-        m = m @ Matrix.Rotation(side, 4, "Y") @ Matrix.Rotation(-curl / models.N_TAIL, 4, "X")
-        out[f"hero_tail_{i}"] = m
-        m = m @ Matrix.Translation((0, 0, -models.TAIL_SEG * S))
-    return out
+    """v4.2: the J-shaped tail in its rest shape, rigid to the pelvis (tail42.local_dirs). The baked animation comes from
+    tail42.solve (follow-through, freezes, clearance) and overwrites these matrices in build.py. The v4 version rotated
+    the root by pi/2 + 0.35 about X, which sent the chain forwards through the pelvis."""
+    import tail42
+    perf = dict(lift=0.0, amp=0.0, period=72.0, bias=0.0, curl=0.0, puff=1.0, gain=1.0, phase=0.0)
+    return tail42.chain(pel, tail42.local_dirs(perf, {}), 1.0)[0]
 
 
 def sleeves(hsegs, p):
@@ -208,10 +203,70 @@ BEAD_AT_A = [0.38 + 0.028 * i for i in range(models.N_BEAD)]          # arc frac
 BEAD_AT_B = [0.12, 0.16, 0.20, 0.24, 0.72, 0.76, 0.80, 0.84]            # on the two strands of the X
 
 
+def cord_keep_out(pts, pel):
+    """v4.2: keep the sageo cord out of the tail root (two spheres around joint 0 and the first segment, pelvis space);
+    points inside are pushed out radially. Only frames where the hanging cord swings behind her pelvis change."""
+    import tail42
+    Pi = pel.inverted()
+    c0 = tail42.ROOT
+    c1 = tail42.ROOT + Vector((0.0, -0.045, -0.045))
+    out = []
+    for q in pts:
+        ql = Pi @ q
+        for c, r in ((c0, 0.068), (c1, 0.062)):
+            d = ql - c
+            if d.length < r:
+                ql = c + (d.normalized() if d.length > 1e-6 else Vector((1.0, 0.0, 0.0))) * r
+        out.append(pel @ ql)
+    return out
+
+
+CORD_R = 0.0032
+
+
+def cord_off_tail(pts, pel):
+    """v4.2 B08-B09 (main window): the cord lies on the floor in front of her, where the tail lies too: points near the
+    tail's floor path (tail42.SLUMP_REST_LOCAL, pelvis space, puffed radius + bead + 1 cm) are pushed aside in the floor
+    plane."""
+    import tail42
+    Pi = pel.inverted()
+    J = [Vector(j) for j in tail42.SLUMP_REST_LOCAL]
+    clear = 0.032 * S * 1.5 + models.BEAD_R + 0.010
+    out = []
+    for q in pts:
+        ql = Pi @ q
+        if ql.z < J[2].z + 0.03:
+            for _ in range(3):
+                best = None
+                for a, b in zip(J[2:], J[3:]):
+                    ab = Vector((b.x - a.x, b.y - a.y, 0.0))
+                    t = max(0.0, min(1.0, Vector((ql.x - a.x, ql.y - a.y, 0.0)).dot(ab) / max(ab.length_squared, 1e-9)))
+                    c = Vector((a.x, a.y, 0.0)) + ab * t
+                    d = Vector((ql.x, ql.y, 0.0)) - c
+                    if best is None or d.length < best[0].length:
+                        best = (d, c)
+                d, c = best
+                if d.length >= clear:
+                    break
+                n = d.normalized() if d.length > 1e-6 else Vector((0.0, 1.0, 0.0))
+                ql = Vector((c.x + n.x * clear, c.y + n.y * clear, ql.z))
+        out.append(pel @ ql)
+    return out
+
+
+def cord_on_floor(pts, floor_z=0.0):
+    """v4.2 (main window): the hanging loop never goes into the ground - points below it lie on it."""
+    return [Vector((q.x, q.y, max(q.z, floor_z + CORD_R + 0.001))) for q in pts]
+
+
 def cord_and_beads(hsegs, head, scab_m, p):
     out = {}
     t = min(max(p.get("tasuki", 0.0), 0.0), 1.0)
     pts = _resample(cord_points(hsegs, head, scab_m, t), models.N_CORD + 1)
+    pts = cord_keep_out(pts, hsegs["pelvis"])
+    if p.get("tail_floor"):
+        pts = cord_off_tail(pts, hsegs["pelvis"])
+    pts = cord_on_floor(pts)
     for i in range(models.N_CORD):
         out[f"hero_cord_{i:02d}"] = _seg(pts[i], pts[i + 1], models.CORD_SEG)
     dense = _resample(pts, 200)
@@ -223,7 +278,9 @@ def cord_and_beads(hsegs, head, scab_m, p):
         fa = BEAD_AT_A[i]
         fb = BEAD_AT_B[min(i, len(BEAD_AT_B) - 1)]
         f = fa + (fb - fa) * t
-        out[f"hero_bead_{i}"] = Matrix.Translation(dense[min(199, int(f * 199))])
+        bp = dense[min(199, int(f * 199))].copy()
+        bp.z = max(bp.z, models.BEAD_R + 0.001)                  # beads rest on the ground, not in it
+        out[f"hero_bead_{i}"] = Matrix.Translation(bp)
     return out
 
 

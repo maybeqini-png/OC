@@ -1,0 +1,4738 @@
+{
+ "what": "her parts (body, clothes, hair, tail, sword, scabbard, sageo cord, beads) against the scene objects (MUTE and its axe, the plaza ground / steps / pillars, props, bead fragments, inner sanctuary), every frame; depth both ways on the real keyed meshes; visible = the overlap can be seen in that frame's camera",
+ "limits": {
+  "designed contacts": "5 mm",
+  "feet on the ground": "7 mm (fixed 6.4 mm foot offset; main window A)",
+  "slash": "none (main window B)",
+  "everything else": "0"
+ },
+ "status_counts": {
+  "已改": 127,
+  "设计接触（限内）": 12,
+  "看不见，不影响": 29,
+  "斩击": 2
+ },
+ "visible_not_fixed": [],
+ "feet_offset_px_per_cut": {
+  "A01": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "A02": {
+   "px_1920": 12.59,
+   "px_960": 6.29,
+   "frame": 74,
+   "lifted_mm": 6.4
+  },
+  "A03": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "A04": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "A05": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "A06": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "A07": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B01": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B02": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B03": {
+   "px_1920": 3.78,
+   "px_960": 1.89,
+   "frame": 459,
+   "lifted_mm": 6.4
+  },
+  "B04": {
+   "px_1920": 3.09,
+   "px_960": 1.54,
+   "frame": 539,
+   "lifted_mm": 6.4
+  },
+  "B05": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B06": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B07": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B08": {
+   "px_1920": 1.73,
+   "px_960": 0.87,
+   "frame": 647,
+   "lifted_mm": 0.0
+  },
+  "B09": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B10": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B11": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B12": {
+   "px_1920": 0.86,
+   "px_960": 0.43,
+   "frame": 821,
+   "lifted_mm": 0.0
+  },
+  "B13": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B14": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B15": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B16": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "B17": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "C01": {
+   "px_1920": 1.23,
+   "px_960": 0.61,
+   "frame": 1115,
+   "lifted_mm": 0.0
+  },
+  "C02": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "C03": {
+   "px_1920": 1.13,
+   "px_960": 0.57,
+   "frame": 1140,
+   "lifted_mm": 0.0
+  },
+  "C04": {
+   "px_1920": 3.7,
+   "px_960": 1.85,
+   "frame": 1184,
+   "lifted_mm": 6.4
+  },
+  "C05": {
+   "px_1920": 1.89,
+   "px_960": 0.95,
+   "frame": 1200,
+   "lifted_mm": 0.0
+  },
+  "C06": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "C07": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "C08": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "C09": {
+   "px_1920": 2.94,
+   "px_960": 1.47,
+   "frame": 1391,
+   "lifted_mm": 6.4
+  },
+  "C10": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "C11": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "C12": {
+   "px_1920": 3.34,
+   "px_960": 1.67,
+   "frame": 1607,
+   "lifted_mm": 6.4
+  },
+  "C13": {
+   "px_1920": 1.0,
+   "px_960": 0.5,
+   "frame": 1608,
+   "lifted_mm": 0.0
+  },
+  "C14": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  },
+  "C15": {
+   "px_1920": 3.33,
+   "px_960": 1.67,
+   "frame": 1732,
+   "lifted_mm": 6.4
+  },
+  "C16": {
+   "px_1920": 0.0,
+   "px_960": 0.0,
+   "frame": null,
+   "lifted_mm": 0.0
+  }
+ },
+ "places": [
+  {
+   "her": "hero_ahoge",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1398,
+      1398
+     ]
+    ],
+    "max_mm": 38.8,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_ahoge",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      625,
+      626
+     ]
+    ],
+    "max_mm": 67.0,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 2
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_0",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 195.8,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 74
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_1",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 208.9,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 74
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_2",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 219.2,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 74
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_3",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 226.2,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 74
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_3",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      646
+     ]
+    ],
+    "max_mm": 4.4,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_bead_4",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 231.9,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 73
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_5",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 233.5,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 74
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_5",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      646
+     ]
+    ],
+    "max_mm": 0.4,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_bead_6",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 231.3,
+    "over_limit_frames": 169,
+    "visible_over_limit_frames": 73
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_7",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 228.9,
+    "over_limit_frames": 169,
+    "visible_over_limit_frames": 71
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_bead_8",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      671
+     ]
+    ],
+    "max_mm": 47.2,
+    "over_limit_frames": 25,
+    "visible_over_limit_frames": 25
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_chest",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1425,
+      1431
+     ]
+    ],
+    "max_mm": 64.4,
+    "over_limit_frames": 11,
+    "visible_over_limit_frames": 6
+   },
+   "now": {
+    "frames": [
+     [
+      1426,
+      1426
+     ]
+    ],
+    "max_mm": 2.0,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_chest",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      719
+     ]
+    ],
+    "max_mm": 0.0,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      647,
+      719
+     ]
+    ],
+    "max_mm": 0.0,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_chest",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      627,
+      630
+     ]
+    ],
+    "max_mm": 88.1,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_00",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      474,
+      475
+     ]
+    ],
+    "max_mm": 11.0,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_00",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 6.7,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_00",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 2.5,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_cord_01",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 54.5,
+    "over_limit_frames": 169,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_01",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 26.9,
+    "over_limit_frames": 169,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_02",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      472,
+      473
+     ]
+    ],
+    "max_mm": 17.2,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_02",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 100.6,
+    "over_limit_frames": 169,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_02",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 26.9,
+    "over_limit_frames": 169,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_03",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      470,
+      471
+     ],
+     [
+      524,
+      524
+     ],
+     [
+      526,
+      526
+     ]
+    ],
+    "max_mm": 11.8,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_03",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 144.2,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_03",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      646
+     ]
+    ],
+    "max_mm": 0.0,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_cord_04",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      526,
+      526
+     ]
+    ],
+    "max_mm": 11.3,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_04",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 183.4,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 49
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_05",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 21.4,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_05",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 214.8,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 74
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_06",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 21.6,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_06",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 231.5,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 74
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_06",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      646
+     ]
+    ],
+    "max_mm": 14.0,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_07",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 231.6,
+    "over_limit_frames": 170,
+    "visible_over_limit_frames": 73
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_07",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      719
+     ]
+    ],
+    "max_mm": 21.3,
+    "over_limit_frames": 73,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_08",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 22.7,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_08",
+   "scene": "fx_frag",
+   "kind": "B09 the fragments are born on the cord",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      672,
+      672
+     ]
+    ],
+    "max_mm": 2.0,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      672,
+      672
+     ]
+    ],
+    "max_mm": 2.5,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_cord_08",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 226.0,
+    "over_limit_frames": 169,
+    "visible_over_limit_frames": 71
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_08",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      719
+     ]
+    ],
+    "max_mm": 21.0,
+    "over_limit_frames": 73,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_09",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 20.5,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_09",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      815
+     ]
+    ],
+    "max_mm": 201.5,
+    "over_limit_frames": 169,
+    "visible_over_limit_frames": 73
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_09",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      719
+     ]
+    ],
+    "max_mm": 1.6,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_cord_10",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 165.9,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_11",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 124.5,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_11",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 3.5,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_cord_12",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 79.5,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_13",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 32.6,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_cord_13",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 0.4,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_ear_l",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1398,
+      1398
+     ]
+    ],
+    "max_mm": 37.9,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_ear_l",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      627,
+      627
+     ],
+     [
+      630,
+      630
+     ]
+    ],
+    "max_mm": 61.8,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_ear_r",
+   "scene": "MUTE",
+   "kind": "B07 the axe meets her head",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      606,
+      606
+     ]
+    ],
+    "max_mm": 7.7,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_ear_r",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      627,
+      627
+     ]
+    ],
+    "max_mm": 11.3,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_b1",
+   "scene": "MUTE",
+   "kind": "B07 the axe meets her head",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      606,
+      606
+     ]
+    ],
+    "max_mm": 40.0,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_b1",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 68.2,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 4
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_b1",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      647,
+      719
+     ]
+    ],
+    "max_mm": 24.7,
+    "over_limit_frames": 73,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      647,
+      719
+     ]
+    ],
+    "max_mm": 24.7,
+    "over_limit_frames": 73,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_hair_b1",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      629,
+      630
+     ]
+    ],
+    "max_mm": 26.7,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_b2",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ]
+    ],
+    "max_mm": 59.1,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_b2",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 33.5,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 33.5,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_hair_b2",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 80.0,
+    "over_limit_frames": 166,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      646,
+      815
+     ]
+    ],
+    "max_mm": 80.0,
+    "over_limit_frames": 166,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_hair_b2",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      645,
+      645
+     ]
+    ],
+    "max_mm": 6.4,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      644,
+      645
+     ]
+    ],
+    "max_mm": 20.5,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_hair_l1",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1426,
+      1429
+     ]
+    ],
+    "max_mm": 26.6,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_l1",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      627,
+      630
+     ]
+    ],
+    "max_mm": 107.7,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_l2",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ],
+     [
+      1426,
+      1431
+     ]
+    ],
+    "max_mm": 46.7,
+    "over_limit_frames": 7,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_l2",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 50.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 50.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_hair_l2",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 11.9,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 11.9,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_hair_l2",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      629,
+      630
+     ]
+    ],
+    "max_mm": 38.8,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_r1",
+   "scene": "MUTE",
+   "kind": "B07 the axe meets her head",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      606,
+      606
+     ]
+    ],
+    "max_mm": 32.7,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_r1",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 29.5,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_r1",
+   "scene": "enemy_axe",
+   "kind": "B07 the axe meets her head",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      607,
+      607
+     ]
+    ],
+    "max_mm": 12.4,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_r2",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 45.2,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_hair_r2",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 53.5,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 53.5,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_hair_r2",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 26.5,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 26.5,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_head",
+   "scene": "MUTE",
+   "kind": "B07 the axe meets her head",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      606,
+      606
+     ]
+    ],
+    "max_mm": 9.3,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_head",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1427,
+      1429
+     ]
+    ],
+    "max_mm": 20.2,
+    "over_limit_frames": 5,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_head",
+   "scene": "enemy_axe",
+   "kind": "B07 the axe meets her head",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      606,
+      607
+     ]
+    ],
+    "max_mm": 28.8,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 2
+   },
+   "now": {
+    "frames": [
+     [
+      606,
+      607
+     ]
+    ],
+    "max_mm": 0.0,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_head",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      626,
+      630
+     ]
+    ],
+    "max_mm": 142.6,
+    "over_limit_frames": 5,
+    "visible_over_limit_frames": 2
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_jaw",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1426,
+      1429
+     ]
+    ],
+    "max_mm": 12.9,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_jaw",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      627,
+      629
+     ]
+    ],
+    "max_mm": 34.0,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_cuff",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1430,
+      1431
+     ]
+    ],
+    "max_mm": 57.1,
+    "over_limit_frames": 5,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_foot",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 66.3,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      503,
+      509
+     ]
+    ],
+    "max_mm": 13.2,
+    "over_limit_frames": 7,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_l_foot",
+   "scene": "enemy_axe",
+   "kind": "B04 feet on the haft",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 16.2,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_foot",
+   "scene": "enemy_axe",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1387,
+      1397
+     ]
+    ],
+    "max_mm": 20.5,
+    "over_limit_frames": 11,
+    "visible_over_limit_frames": 8
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_foot",
+   "scene": "ground",
+   "kind": "feet on the ground (fixed 6.4 mm foot offset)",
+   "limit_mm": 7.0,
+   "before": {
+    "frames": [
+     [
+      0,
+      107
+     ],
+     [
+      118,
+      129
+     ],
+     [
+      142,
+      153
+     ],
+     [
+      166,
+      500
+     ],
+     [
+      534,
+      605
+     ],
+     [
+      647,
+      1034
+     ],
+     [
+      1077,
+      1187
+     ],
+     [
+      1256,
+      1345
+     ],
+     [
+      1359,
+      1385
+     ],
+     [
+      1387,
+      1397
+     ],
+     [
+      1399,
+      1409
+     ],
+     [
+      1411,
+      1437
+     ],
+     [
+      1522,
+      1691
+     ],
+     [
+      1701,
+      1712
+     ],
+     [
+      1725,
+      1736
+     ],
+     [
+      1749,
+      1799
+     ]
+    ],
+    "max_mm": 151.7,
+    "over_limit_frames": 142,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      0,
+      71
+     ],
+     [
+      118,
+      129
+     ],
+     [
+      142,
+      153
+     ],
+     [
+      166,
+      443
+     ],
+     [
+      540,
+      605
+     ],
+     [
+      647,
+      1034
+     ],
+     [
+      1077,
+      1151
+     ],
+     [
+      1256,
+      1345
+     ],
+     [
+      1359,
+      1367
+     ],
+     [
+      1428,
+      1437
+     ],
+     [
+      1522,
+      1559
+     ],
+     [
+      1608,
+      1679
+     ],
+     [
+      1752,
+      1799
+     ]
+    ],
+    "max_mm": 151.7,
+    "over_limit_frames": 142,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_l_foot",
+   "scene": "ground_nj",
+   "kind": "feet on the ground (fixed 6.4 mm foot offset)",
+   "limit_mm": 7.0,
+   "before": {
+    "frames": [
+     [
+      1188,
+      1255
+     ]
+    ],
+    "max_mm": 7.9,
+    "over_limit_frames": 68,
+    "visible_over_limit_frames": 56
+   },
+   "now": {
+    "frames": [
+     [
+      1200,
+      1255
+     ]
+    ],
+    "max_mm": 5.9,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_foot",
+   "scene": "nj_floor",
+   "kind": "feet on the ground (fixed 6.4 mm foot offset)",
+   "limit_mm": 7.0,
+   "before": {
+    "frames": [
+     [
+      1188,
+      1255
+     ]
+    ],
+    "max_mm": 7.9,
+    "over_limit_frames": 68,
+    "visible_over_limit_frames": 68
+   },
+   "now": {
+    "frames": [
+     [
+      1200,
+      1255
+     ]
+    ],
+    "max_mm": 5.9,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_foot",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "feet on the ground (fixed 6.4 mm foot offset)",
+   "limit_mm": 7.0,
+   "before": {
+    "frames": [
+     [
+      72,
+      107
+     ],
+     [
+      118,
+      129
+     ],
+     [
+      142,
+      153
+     ],
+     [
+      166,
+      500
+     ],
+     [
+      534,
+      605
+     ],
+     [
+      647,
+      1034
+     ],
+     [
+      1077,
+      1232
+     ],
+     [
+      1679,
+      1691
+     ],
+     [
+      1701,
+      1712
+     ],
+     [
+      1725,
+      1736
+     ],
+     [
+      1749,
+      1799
+     ]
+    ],
+    "max_mm": 27.1,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      118,
+      129
+     ],
+     [
+      142,
+      153
+     ],
+     [
+      166,
+      443
+     ],
+     [
+      540,
+      605
+     ],
+     [
+      647,
+      1034
+     ],
+     [
+      1077,
+      1151
+     ],
+     [
+      1200,
+      1232
+     ],
+     [
+      1679,
+      1679
+     ],
+     [
+      1752,
+      1799
+     ]
+    ],
+    "max_mm": 27.1,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_l_forearm",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1426,
+      1431
+     ]
+    ],
+    "max_mm": 45.9,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 5
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_forearm",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      628,
+      629
+     ],
+     [
+      631,
+      631
+     ],
+     [
+      634,
+      640
+     ]
+    ],
+    "max_mm": 140.1,
+    "over_limit_frames": 10,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_hand",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      522,
+      522
+     ],
+     [
+      526,
+      526
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1425,
+      1429
+     ]
+    ],
+    "max_mm": 46.5,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 3
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_hand",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      628,
+      635
+     ]
+    ],
+    "max_mm": 63.1,
+    "over_limit_frames": 6,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_shin",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 38.2,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_shin",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 95.2,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 95.2,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_l_shin",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 27.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 27.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_l_sleeve",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      517,
+      517
+     ],
+     [
+      522,
+      523
+     ],
+     [
+      526,
+      526
+     ]
+    ],
+    "max_mm": 40.0,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 2
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_sleeve",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 6.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 6.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_l_sleeve",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 2.1,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 2.1,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_l_sleeve",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      627,
+      640
+     ]
+    ],
+    "max_mm": 145.1,
+    "over_limit_frames": 14,
+    "visible_over_limit_frames": 7
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_thigh",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 14.4,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_thigh",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 93.7,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 93.7,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_l_thigh",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 27.1,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 27.1,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_l_thumb",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      526,
+      526
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1425,
+      1425
+     ]
+    ],
+    "max_mm": 25.2,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_thumb",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      629,
+      636
+     ]
+    ],
+    "max_mm": 34.5,
+    "over_limit_frames": 6,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_upperarm",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1426,
+      1431
+     ]
+    ],
+    "max_mm": 48.8,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 2
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_l_upperarm",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      628,
+      631
+     ],
+     [
+      637,
+      640
+     ]
+    ],
+    "max_mm": 151.2,
+    "over_limit_frames": 8,
+    "visible_over_limit_frames": 4
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_lid_l",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      626,
+      626
+     ]
+    ],
+    "max_mm": 4.2,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_lid_r",
+   "scene": "enemy_axe",
+   "kind": "B07 the axe meets her head",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      607,
+      607
+     ]
+    ],
+    "max_mm": 5.3,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_lid_r",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      627,
+      628
+     ]
+    ],
+    "max_mm": 26.6,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_mouth",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      628,
+      629
+     ]
+    ],
+    "max_mm": 21.2,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_pelvis",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      526,
+      527
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1430,
+      1431
+     ]
+    ],
+    "max_mm": 55.0,
+    "over_limit_frames": 7,
+    "visible_over_limit_frames": 3
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_pelvis",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 16.0,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 16.0,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_pelvis",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 2.4,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 2.4,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_r_cuff",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 57.0,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_foot",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      522,
+      522
+     ],
+     [
+      524,
+      525
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 73.4,
+    "over_limit_frames": 5,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_foot",
+   "scene": "enemy_axe",
+   "kind": "B04 feet on the haft",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 13.4,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 9
+   },
+   "now": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 0.0,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_foot",
+   "scene": "ground",
+   "kind": "feet on the ground (fixed 6.4 mm foot offset)",
+   "limit_mm": 7.0,
+   "before": {
+    "frames": [
+     [
+      9,
+      71
+     ],
+     [
+      74,
+      117
+     ],
+     [
+      130,
+      141
+     ],
+     [
+      154,
+      493
+     ],
+     [
+      534,
+      605
+     ],
+     [
+      647,
+      1139
+     ],
+     [
+      1256,
+      1437
+     ],
+     [
+      1522,
+      1700
+     ],
+     [
+      1713,
+      1724
+     ],
+     [
+      1737,
+      1799
+     ]
+    ],
+    "max_mm": 151.7,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      9,
+      71
+     ],
+     [
+      108,
+      117
+     ],
+     [
+      130,
+      141
+     ],
+     [
+      154,
+      443
+     ],
+     [
+      540,
+      605
+     ],
+     [
+      647,
+      1139
+     ],
+     [
+      1256,
+      1367
+     ],
+     [
+      1428,
+      1437
+     ],
+     [
+      1522,
+      1559
+     ],
+     [
+      1608,
+      1679
+     ],
+     [
+      1752,
+      1799
+     ]
+    ],
+    "max_mm": 151.7,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_foot",
+   "scene": "ground_nj",
+   "kind": "feet on the ground (fixed 6.4 mm foot offset)",
+   "limit_mm": 7.0,
+   "before": {
+    "frames": [
+     [
+      1200,
+      1255
+     ]
+    ],
+    "max_mm": 7.9,
+    "over_limit_frames": 56,
+    "visible_over_limit_frames": 56
+   },
+   "now": {
+    "frames": [
+     [
+      1200,
+      1255
+     ]
+    ],
+    "max_mm": 5.9,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_foot",
+   "scene": "nj_floor",
+   "kind": "feet on the ground (fixed 6.4 mm foot offset)",
+   "limit_mm": 7.0,
+   "before": {
+    "frames": [
+     [
+      1200,
+      1255
+     ]
+    ],
+    "max_mm": 7.9,
+    "over_limit_frames": 56,
+    "visible_over_limit_frames": 56
+   },
+   "now": {
+    "frames": [
+     [
+      1200,
+      1255
+     ]
+    ],
+    "max_mm": 5.9,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_foot",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "feet on the ground (fixed 6.4 mm foot offset)",
+   "limit_mm": 7.0,
+   "before": {
+    "frames": [
+     [
+      76,
+      117
+     ],
+     [
+      130,
+      141
+     ],
+     [
+      154,
+      493
+     ],
+     [
+      534,
+      605
+     ],
+     [
+      632,
+      633
+     ],
+     [
+      647,
+      1139
+     ],
+     [
+      1200,
+      1232
+     ],
+     [
+      1679,
+      1700
+     ],
+     [
+      1713,
+      1724
+     ],
+     [
+      1737,
+      1799
+     ]
+    ],
+    "max_mm": 27.1,
+    "over_limit_frames": 98,
+    "visible_over_limit_frames": 2
+   },
+   "now": {
+    "frames": [
+     [
+      108,
+      117
+     ],
+     [
+      130,
+      141
+     ],
+     [
+      154,
+      443
+     ],
+     [
+      454,
+      454
+     ],
+     [
+      540,
+      605
+     ],
+     [
+      647,
+      1139
+     ],
+     [
+      1200,
+      1232
+     ],
+     [
+      1679,
+      1679
+     ],
+     [
+      1752,
+      1799
+     ]
+    ],
+    "max_mm": 27.1,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_forearm",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      470,
+      471
+     ],
+     [
+      522,
+      522
+     ],
+     [
+      527,
+      527
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1425,
+      1426
+     ]
+    ],
+    "max_mm": 39.6,
+    "over_limit_frames": 8,
+    "visible_over_limit_frames": 4
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_hand",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      470,
+      471
+     ],
+     [
+      522,
+      522
+     ],
+     [
+      526,
+      526
+     ],
+     [
+      1424,
+      1429
+     ]
+    ],
+    "max_mm": 55.4,
+    "over_limit_frames": 10,
+    "visible_over_limit_frames": 4
+   },
+   "now": {
+    "frames": [
+     [
+      1392,
+      1395
+     ],
+     [
+      1425,
+      1425
+     ]
+    ],
+    "max_mm": 5.1,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_shin",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      522,
+      522
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 82.3,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 2
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_shin",
+   "scene": "enemy_axe",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      505
+     ]
+    ],
+    "max_mm": 26.9,
+    "over_limit_frames": 5,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_shin",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 95.2,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 95.2,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_shin",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 27.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 27.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_sleeve",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      470,
+      473
+     ],
+     [
+      522,
+      522
+     ],
+     [
+      526,
+      527
+     ]
+    ],
+    "max_mm": 38.8,
+    "over_limit_frames": 7,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_sleeve",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 6.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 6.4,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_sleeve",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 2.1,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 2.1,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "designed contact within its limit",
+   "label": "设计接触（限内）"
+  },
+  {
+   "her": "hero_r_thigh",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      526,
+      526
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 75.9,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 1
+   },
+   "now": {
+    "frames": [
+     [
+      506,
+      509
+     ]
+    ],
+    "max_mm": 7.2,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_thigh",
+   "scene": "enemy_axe",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      504
+     ]
+    ],
+    "max_mm": 23.6,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_r_thigh",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 93.7,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 93.7,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_thigh",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 27.1,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      720,
+      815
+     ]
+    ],
+    "max_mm": 27.1,
+    "over_limit_frames": 96,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "hero_r_upperarm",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ],
+     [
+      1386,
+      1386
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ]
+    ],
+    "max_mm": 52.6,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "MUTE",
+   "kind": "B03 kojiri on the knee",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      469,
+      471
+     ]
+    ],
+    "max_mm": 55.3,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "MUTE",
+   "kind": "B03 kojiri on the wrist",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      455,
+      457
+     ]
+    ],
+    "max_mm": 33.0,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "MUTE",
+   "kind": "B04 kojiri on the helmet",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      510,
+      513
+     ]
+    ],
+    "max_mm": 12.5,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      456,
+      479
+     ],
+     [
+      501,
+      509
+     ],
+     [
+      523,
+      523
+     ],
+     [
+      533,
+      599
+     ],
+     [
+      1430,
+      1431
+     ]
+    ],
+    "max_mm": 159.4,
+    "over_limit_frames": 103,
+    "visible_over_limit_frames": 62
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "enemy_axe",
+   "kind": "B16 kojiri on the haft",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      1038,
+      1041
+     ]
+    ],
+    "max_mm": 13.2,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 4
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "enemy_axe",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      456,
+      456
+     ],
+     [
+      546,
+      599
+     ]
+    ],
+    "max_mm": 27.2,
+    "over_limit_frames": 55,
+    "visible_over_limit_frames": 30
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "ground",
+   "kind": "kojiri on the slab",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      719
+     ],
+     [
+      1164,
+      1187
+     ]
+    ],
+    "max_mm": 308.7,
+    "over_limit_frames": 98,
+    "visible_over_limit_frames": 30
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "ground_nj",
+   "kind": "kojiri on the slab",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      1188,
+      1199
+     ]
+    ],
+    "max_mm": 12.1,
+    "over_limit_frames": 12,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "nj_floor",
+   "kind": "kojiri on the slab",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      1188,
+      1199
+     ]
+    ],
+    "max_mm": 24.1,
+    "over_limit_frames": 12,
+    "visible_over_limit_frames": 12
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_scabbard",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "kojiri on the slab",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      719
+     ],
+     [
+      1164,
+      1199
+     ]
+    ],
+    "max_mm": 27.2,
+    "over_limit_frames": 88,
+    "visible_over_limit_frames": 14
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_0",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ]
+    ],
+    "max_mm": 0.4,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_0",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      719
+     ]
+    ],
+    "max_mm": 13.0,
+    "over_limit_frames": 74,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_0",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      645,
+      645
+     ]
+    ],
+    "max_mm": 14.1,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_1",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ]
+    ],
+    "max_mm": 51.2,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_1",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      719
+     ]
+    ],
+    "max_mm": 72.0,
+    "over_limit_frames": 74,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_1",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      642,
+      645
+     ]
+    ],
+    "max_mm": 76.2,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_2",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ]
+    ],
+    "max_mm": 61.7,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_2",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      642,
+      644
+     ]
+    ],
+    "max_mm": 23.0,
+    "over_limit_frames": 3,
+    "visible_over_limit_frames": 2
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_3",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      527
+     ]
+    ],
+    "max_mm": 34.5,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_3",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      643,
+      644
+     ]
+    ],
+    "max_mm": 16.2,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_4",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      528
+     ]
+    ],
+    "max_mm": 37.0,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_4",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      719
+     ]
+    ],
+    "max_mm": 52.2,
+    "over_limit_frames": 74,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_4",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      645,
+      645
+     ]
+    ],
+    "max_mm": 88.9,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_4",
+   "scene": "prop_lantern_base",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      819,
+      819
+     ]
+    ],
+    "max_mm": 2.9,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_5",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      527,
+      528
+     ]
+    ],
+    "max_mm": 38.9,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 1
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_5",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      645,
+      645
+     ]
+    ],
+    "max_mm": 13.3,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_5",
+   "scene": "prop_lantern_base",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      820,
+      820
+     ]
+    ],
+    "max_mm": 16.5,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "hero_tail_6",
+   "scene": "prop_lantern_base",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      820,
+      821
+     ]
+    ],
+    "max_mm": 45.3,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "sword_blade",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      456,
+      479
+     ],
+     [
+      501,
+      513
+     ],
+     [
+      523,
+      523
+     ],
+     [
+      533,
+      599
+     ],
+     [
+      1360,
+      1369
+     ],
+     [
+      1399,
+      1399
+     ]
+    ],
+    "max_mm": 152.6,
+    "over_limit_frames": 116,
+    "visible_over_limit_frames": 18
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "sword_blade",
+   "scene": "MUTE",
+   "kind": "slash C09",
+   "limit_mm": null,
+   "before": {
+    "frames": [
+     [
+      1380,
+      1383
+     ],
+     [
+      1392,
+      1395
+     ],
+     [
+      1403,
+      1407
+     ],
+     [
+      1416,
+      1419
+     ]
+    ],
+    "max_mm": 135.2,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      1380,
+      1383
+     ],
+     [
+      1392,
+      1395
+     ],
+     [
+      1403,
+      1407
+     ],
+     [
+      1416,
+      1419
+     ]
+    ],
+    "max_mm": 135.2,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "slash (designed, main window B)",
+   "label": "斩击"
+  },
+  {
+   "her": "sword_blade",
+   "scene": "enemy_axe",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      456,
+      456
+     ],
+     [
+      549,
+      551
+     ]
+    ],
+    "max_mm": 18.9,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "sword_blade",
+   "scene": "ground",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      719
+     ]
+    ],
+    "max_mm": 276.1,
+    "over_limit_frames": 74,
+    "visible_over_limit_frames": 26
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "sword_blade",
+   "scene": "ground",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      1421,
+      1421
+     ]
+    ],
+    "max_mm": 1.9,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      1421,
+      1421
+     ]
+    ],
+    "max_mm": 1.9,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  },
+  {
+   "her": "sword_blade",
+   "scene": "nj_ema",
+   "kind": "slash C11 (MUTE is the painting on the big ema)",
+   "limit_mm": null,
+   "before": {
+    "frames": [
+     [
+      1500,
+      1504
+     ]
+    ],
+    "max_mm": 30.0,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      1500,
+      1504
+     ]
+    ],
+    "max_mm": 30.0,
+    "over_limit_frames": 0,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "slash (designed, main window B)",
+   "label": "斩击"
+  },
+  {
+   "her": "sword_blade",
+   "scene": "plaza (ground / steps / pillars)",
+   "kind": "B08-B11 sitting / lying on the ground",
+   "limit_mm": 5.0,
+   "before": {
+    "frames": [
+     [
+      646,
+      719
+     ]
+    ],
+    "max_mm": 26.5,
+    "over_limit_frames": 74,
+    "visible_over_limit_frames": 0
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "sword_hilt",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      470,
+      471
+     ],
+     [
+      517,
+      517
+     ],
+     [
+      522,
+      522
+     ],
+     [
+      526,
+      526
+     ],
+     [
+      1398,
+      1398
+     ],
+     [
+      1410,
+      1410
+     ],
+     [
+      1424,
+      1429
+     ]
+    ],
+    "max_mm": 39.9,
+    "over_limit_frames": 13,
+    "visible_over_limit_frames": 3
+   },
+   "status": "fixed",
+   "label": "已改"
+  },
+  {
+   "her": "sword_tsuba",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      470,
+      473
+     ],
+     [
+      522,
+      522
+     ],
+     [
+      526,
+      526
+     ],
+     [
+      1392,
+      1395
+     ],
+     [
+      1424,
+      1426
+     ]
+    ],
+    "max_mm": 42.5,
+    "over_limit_frames": 13,
+    "visible_over_limit_frames": 4
+   },
+   "now": {
+    "frames": [
+     [
+      1392,
+      1395
+     ]
+    ],
+    "max_mm": 28.9,
+    "over_limit_frames": 4,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
+  }
+ ]
+}

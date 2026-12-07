@@ -30,6 +30,7 @@ def fist(side, mat):
 
 N_TAIL = 7            # tail segments (0.6 m)
 TAIL_SEG = 0.10        # per segment, 1.60 m units (x HERO_S -> 0.085 m)
+TAIL_STUB = 0.0563     # v4.2 root stub, 1.60 m units (x HERO_S -> 0.048 m: joint 0 to 4 mm off the shorts)
 N_CORD = 14            # sageo cord segments (real units)
 CORD_SEG = 0.045
 N_BEAD = 9
@@ -81,13 +82,17 @@ def hero_defs():
     for k_, (l1, l2, w, dpt) in HAIR_SEGS.items():
         d[f"hero_hair_{k_}1"] = [P_(box(w, dpt, l1, cz=-l1 / 2, taper=1.08), HR)]
         d[f"hero_hair_{k_}2"] = [P_(box(w * 1.08, dpt * 0.9, l2, cz=-l2 / 2, taper=0.55), HR)]
-    # tail: tapered chain + tuft
+    # tail (v4.2): tapered chain ending in a round cap of the last segment's radius (the v4 tuft ellipsoid read as a
+    # ball on a stick); a short root stub (+ ball joint) reaches from joint 0 forward to 4 mm off the shorts
     for i in range(N_TAIL):
         r0 = 0.032 - 0.0015 * i
         parts = [P_(cyl(r0, r0 - 0.0015, TAIL_SEG, seg=10), HR)]
         if i == N_TAIL - 1:
-            parts.append(P_(ellipsoid(0.04, 0.04, 0.06, cz=-TAIL_SEG - 0.03), HR))
+            re = r0 - 0.0015
+            parts.append(P_(ellipsoid(re, re, re, cz=-TAIL_SEG), HR))
         d[f"hero_tail_{i}"] = parts
+    d["hero_tail_root"] = [P_(cyl(0.027, 0.027, TAIL_STUB, seg=10), HR), P_(ellipsoid(0.032, 0.032, 0.032), HR)]   # thinner than the
+    # tail so the thigh, swung far back (B16 lunge), and the cord (B07) pass it
     for side, sx in (("l", -1), ("r", 1)):
         d[f"hero_{side}_upperarm"] = [P_(ellipsoid(0.065, 0.065, 0.065), CL), P_(cyl(0.062, 0.058, 0.27), CL)]
         d[f"hero_{side}_forearm"] = [P_(cyl(0.041, 0.034, 0.24), SK)]

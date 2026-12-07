@@ -103,11 +103,13 @@ def measure(S, v3_axe_rest=None):
     touch, _ = mesh_dist(S, ["enemy_axe"], hero(gmin), gmin)
     R["B01_axe_nose"] = {"min_dist_m": round(dmin, 4), "frame": gmin, "touches_her": touch,
                          "pass": 0.05 <= dmin <= 0.15 and not touch}
-    # ---- B03: the sheathed sword intersects MUTE's wrist (456) and knee (470)
+    # ---- B03: the sheathed sword touches MUTE's wrist / forearm (456) and knee / shin (470)
     for key, f, parts in (("B03_wrist", T.EV["b03_wrist"], ["enemy_r_forearm", "enemy_r_hand"]),
                           ("B03_knee", T.EV["b03_knee"], ["enemy_r_thigh", "enemy_r_shin"])):
         hit, d = mesh_dist(S, ["hero_scabbard"], [p for p in parts if p in S.LV], f)
-        R[key] = {"frame": f, "intersects": hit, "min_dist_m": round(d, 4), "pass": hit}
+        # v4.2 (main window, contact scan): a designed tap touches (<= 5 mm in - measured in scene_contacts.json) instead
+        # of passing through; touching = intersecting or within 1 cm, as the B04 helmet / B07 checks
+        R[key] = {"frame": f, "intersects": hit, "min_dist_m": round(d, 4), "pass": hit or d <= 0.01}
     # ---- B04: right foot planted on the haft 501..509 without sliding (<= 1 cm), on the haft surface
     f0, f1 = T.EV["b04_foot_on"], T.EV["b04_foot_off"]
     t0 = S.bvh("enemy_axe", f0)

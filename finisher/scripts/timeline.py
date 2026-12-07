@@ -76,7 +76,7 @@ def hitstop_time(g):
 
 CARDS = list(range(204, 228)) + list(range(984, 1008)) + [f + OFF for f in C.CARDS]
 CARD_TEXT = {"A05": "逢魔が時", "B15": "——余裕、だもん。", "C03": "止", "C13": "刻止メ　内陣"}
-CARD_PROVISIONAL = {"C13": "provisional - the director picks: 刻止メ　内陣 / 刻止メ　御扉開キ"}
+CARD_PROVISIONAL = {}          # v4.2: C13 settled as 刻止メ　内陣 (the director left the name to us)
 B07_HIT = 606
 IMPACT = [606, 607, 1038] + [f + OFF for f in C.IMPACT]      # review-only impact markers (B07 2f, B16 1f, C11 4f)
 IMPACT_KIND = {606: "magenta_neg", 607: "magenta_neg", 1038: "magenta_neg"}

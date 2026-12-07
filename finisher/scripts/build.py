@@ -527,11 +527,42 @@ def main():
     dm.vertex_group = "wave"
     objs["fx_cut"] = mesh_obj("fx_cut", cut_wedge(anim.camera_state(C.CUT_F)["eye"], anim.camera_state(479)["eye"]), mats, smooth=False, coll=cols["Domain"])
 
+    # v4.2 tail: solve the whole film first (follow-through needs past frames, the clearance smoothing future ones)
+    import tail42
+    from mathutils.bvhtree import BVHTree
+    geo = {n: (local_verts[n], [tuple(p.vertices) for p in objs[n].data.polygons]) for n in local_verts
+           if n.startswith(tail42.OBSTACLE_PREFIX + tail42.SCENE_PREFIX)}
+    for n, ob in objs.items():                       # scene props / inner sanctuary: local mesh from the object
+        if n not in geo and ob.type == "MESH" and n.startswith(tail42.SCENE_PREFIX):
+            geo[n] = (np.array([list(v.co) + [1.0] for v in ob.data.vertices]), [tuple(p.vertices) for p in ob.data.polygons])
+    evs, efs = [], []
+    for n, ob in objs.items():
+        if n.startswith("env_layer") and ob.type == "MESH":
+            off = len(evs)
+            evs.extend(tuple(ob.matrix_world @ v.co) for v in ob.data.vertices)
+            efs.extend(tuple(i + off for i in p.vertices) for p in ob.data.polygons)
+    env_bvh = BVHTree.FromPolygons(evs, efs) if efs else None
+    tstates = {}
+    zero = Matrix.Diagonal((0, 0, 0, 1))
+    for g in range(T.NFRAMES):
+        st_, _, env_ = scene.state(g)[:3]
+        tstates[g] = {k: v for k, v in st_.items() if k.startswith(("hero_", "sword_"))}
+        for n in geo:                                # same rule as the keyed matrices below: absent = hidden
+            if n.startswith(tail42.SCENE_PREFIX):
+                tstates[g][n] = st_.get(n, env_.get(n, zero))
+    TAIL, TINFO = tail42.solve(tstates, geo, env_bvh)
+    json.dump({"joints": {g: [list(map(lambda x: round(x, 5), j)) for j in TINFO["joints"][g]] for g in TINFO["joints"]},
+               "puff": TINFO["puff"], "need_lift": TINFO["need_lift"], "need_wrap": TINFO["need_wrap"],
+               "lift": {g: round(v, 4) for g, v in TINFO["lift"].items()}, "wrap": {g: round(v, 4) for g, v in TINFO["wrap"].items()},
+               "env_contact": TINFO["env_contact"], "slump": TINFO["slump"], "free_search": TINFO["free_search"], "back_y": tail42.BACK_Y}, open(os.path.join(C.OUT, "tail_solve.json"), "w"))
+    del tstates
+
     # afterimages: merged hero meshes at the slash frames (grey, 33% alpha), frozen in the air
     GHOSTS = {f"fx_ghost{k}": (h, h + 4) for k, (h, _, _) in enumerate(anim.SLASH_SLOTS)}
     GHOSTS.update({f"fx_dashghost{k}": (f0, f0 + 1) for k, f0 in enumerate((267, 269, 271))})
     for gname, (gf, _) in GHOSTS.items():
-        gst = anim.char_state(C.sample_frame(gf))[0]
+        gst = dict(anim.char_state(C.sample_frame(gf))[0])
+        gst.update(TAIL[gf + T.OFF])                 # v4.2: the solved tail at that frame
         parts = []
         for oname, ob in list(objs.items()):
             if not (oname.startswith("hero_") or oname.startswith("sword_")) or oname not in gst:
@@ -569,6 +600,8 @@ def main():
     sheet, meta_rows = [], []
     for g in range(T.NFRAMES):
         st, meta, env, c, f, sf = scene.state(g)
+        st = dict(st)
+        st.update(TAIL[g])                           # v4.2 tail (tail42.solve)
         for gname, (gf, gon) in GHOSTS.items():
             st[gname] = Matrix.Identity(4) if gon <= f < 594 else Matrix.Diagonal((0, 0, 0, 1))
         for k in objs:

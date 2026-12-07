@@ -138,8 +138,9 @@ def hero_change(f):
     return max(float(np.max(np.abs(M[n][f] - M[n][f - 1]))) for n in HERO_BODY)
 
 
-# v4: beats over the whole film (global), hero and MUTE on their own exposure grids (hair = secondary motion, excluded)
-HB = [n for n in LV if (n.startswith("hero_") or n.startswith("sword_")) and not n.startswith(("hero_hair", "hero_lock"))]
+# v4: beats over the whole film (global), hero and MUTE on their own exposure grids (hair = secondary motion, excluded;
+# v4.2: so is the tail - it follows the body 2-4 frames late by design, brief v4.2 2.2 / design doc v2 5 rule 7)
+HB = [n for n in LV if (n.startswith("hero_") or n.startswith("sword_")) and not n.startswith(("hero_hair", "hero_lock", "hero_tail"))]
 EB = [n for n in LV if n.startswith("enemy_") and not n.endswith(("_L", "_R"))]
 GM = {n: np.zeros((T.NFRAMES, 4, 4)) for n in HB + EB}
 for g in range(T.NFRAMES):
@@ -751,6 +752,11 @@ v3_rest = [1.35, -0.85, 0.032]           # v3 / wrap-up axe at C01 f30 (read fro
 R["v4_contacts"] = contacts12.measure(S, v3_rest)
 # ------------------------------------------------------------------ v4.1: halo, enso, naijin, ears
 R["v41"] = checks41.measure(S)
+# ------------------------------------------------------------------ v4.2: the tail (direction, no intersection, acting)
+import checks_tail
+R["tail_v42"] = checks_tail.measure(S, O)
+R["tail_v42"]["strip"] = {"file": "tail_fix_strip.png", "pass": os.path.exists(os.path.join(O, "tail_fix_strip.png"))}
+R["tail_v42"]["pass"] = bool(R["tail_v42"]["pass"]) and R["tail_v42"]["strip"]["pass"]
 # ------------------------------------------------------------------ v4: beat tool on the new clean video
 bp = os.path.join(O, "beat_report_v41.json")
 if os.path.exists(bp):

@@ -10,6 +10,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 from rig import (HERO, ENEMY, P, mix, ease, track, solve, base_matrix, scab_matrix, sheathed_sword_matrix,
                  GRIP_R, D2R, frame_down, frame_from)
+from rig import sole_lift as rig_sole_lift
 import common as C
 import xiyin
 import naijin
@@ -528,11 +529,17 @@ def enso_pose(lift):
     if lift not in _ENSO:
         import act12
         goal = H0 + Vector((math.cos(ENSO_THETA0) * ENSO_R, math.sin(ENSO_THETA0) * ENSO_R, lift + 0.003))
-        tgt = goal.copy()
-        for _ in range(5):
-            p = act12.club_strike(tgt, H0, 180.0, ENSO_STANCE, reach=0.78)
-            tip = solve(HERO, p, ("hand",))[0]["sword"] @ Vector((0, 0, 0.78))
-            tgt = tgt + (goal - tip)
+        for _ in range(3 if lift == 0.0 else 1):     # (only the kojiri resting on the slab needs the rim correction;
+            tgt = goal.copy()                          #  the drip pose at 0.30 m keeps its kojiri - the mote falls from it)
+            for _ in range(5):
+                p = act12.club_strike(tgt, H0, 180.0, ENSO_STANCE, reach=0.78)
+                sm = solve(HERO, p, ("hand",))[0]["sword"]
+                tip = sm @ Vector((0, 0, 0.78))
+                tgt = tgt + (goal - tip)
+            # v4.2 (contact scan): the kojiri's rim, not its axis, rests on the slab (it went 11-24 mm in)
+            rim = min((sm @ Vector((0.028 * math.cos(a), 0.028 * math.sin(a), 0.78))).z for a in [k * math.pi / 8 for k in range(16)])
+            if lift == 0.0:
+                goal.z += (lift + 0.002) - rim
         _ENSO[lift] = p
     return dict(_ENSO[lift])
 
@@ -1043,6 +1050,7 @@ def char_state(sf):
         sw = ("sheath", sword[1])
     hpose = dict(hpose)
     hpose.update(FINISHER_FORM)
+    hpose["sole_lift"] = rig_sole_lift(1080 + sf)
     hpose.setdefault("tail_ph", 0.0)
     hpose["tail_ph"] = hpose.get("tail_ph", 0.0) + sf * 0.07
     hsegs, hinfo = solve(HERO, hpose, sw)

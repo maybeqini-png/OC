@@ -1,7 +1,8 @@
 """Re-mux the review videos with a new temp mix (no re-render, video stream copied) and measure the sound on the
 decoded track of the finished mp4 (main window, 2b86367 acceptance).
 
-python remux_audio.py            (python remux_audio.py measure: only measure the current mp4s)
+python remux_audio.py            (python remux_audio.py measure: only measure the current mp4s;
+                                  python remux_audio.py remux: re-mux the existing mix into new pictures, then measure)
   1. sfx_mix.py -> ../audio_mix/previs_mix_75s.wav (one static master gain: highest peak -1 dBFS)
   2. previs_review_75s.mp4 and previs_review_finisher_30s.mp4: video copied, audio AAC 160k from the new mix
   3. decode the AAC track of the 75 s video and measure: silences, C13 samples before 1608 and onset error, wind RMS
@@ -114,6 +115,19 @@ def measure():
 
 
 def main():
+    if sys.argv[-1] == "remux":                    # v4.2: new picture, same mix - re-mux the existing wav, then measure
+        import hashlib
+        old = json.load(open(os.path.join(O, "audio_mp4_report.json")))
+        for name, start, dur in VIDEOS:
+            remux(name, start, dur)
+        m = measure()
+        m["trim_iterations"] = old.get("trim_iterations")
+        m["codec"] = old.get("codec")
+        m["mix"] = {"reused": "a4b4e64 mix, not remixed", "md5": hashlib.md5(open(WAV, "rb").read()).hexdigest()}
+        conv = lambda o: o.item() if hasattr(o, "item") else str(o)
+        json.dump(m, open(os.path.join(O, "audio_mp4_report.json"), "w"), indent=1, default=conv)
+        print(json.dumps(m["pass"], default=conv))
+        return
     if sys.argv[-1] == "measure":                  # measure the current mp4s only (no remix, no remux)
         m = json.load(open(os.path.join(O, "audio_mp4_report.json")))
         keep = {k: m[k] for k in ("trim_iterations", "codec") if k in m}

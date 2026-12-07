@@ -26,7 +26,8 @@ TOP = ["finisher_previs.blend", "cameras.json", "exposure_sheet.csv", "checks.js
        "previs_review_finisher_30s.mp4", "contact_sheet.png", "keyposes_contact.png", "afterimages.json", "seedance_refs.csv",
        "c07_silhouette.json", "c07_silhouette_strip.png", "audio_anchors.json", "audio_report.json", "audio_mp4_report.json", "beat_report_v41.json",
        "camera_words_removed.json", "rerender_region_log.json",
-       "rerender_region_shadow_log.json", "rerender_region_ao_log.json"]
+       "rerender_region_shadow_log.json", "rerender_region_ao_log.json", "tail_fix_strip.png", "tail_solve.json",
+       "scene_contacts.json", "feet_px.json", "contact_fix_strip.png"]
 DIRS = {"prompts": ("*.md", "*.csv"), "seedance_refs": ("*.mp4",),
         "tools_test": ("*.json", "*.txt", "l0/*.png", "l0/*.json", "camera_compare_*/*.json", "camera_compare_*/overlay_sheet.png")}
 # our own files from the v3 / wrap-up archive that v4.1 replaces (removed from the repo with git rm)
@@ -34,7 +35,7 @@ OBSOLETE = ["temp_audio.wav", "previs_review_30s.mp4", "previs_clean_30s.mp4", "
             "daily_cut_8s.csv", "daily_cut_8s_preview.mp4", "probe_test.png",
             "scripts/domain_v4.py", "scripts/render_wrapup.sh", "scripts/render_all.sh", "scripts/render_fixup.sh",
             "scripts/render_part1.sh", "scripts/render_part2.sh"]
-NOT_OURS = ("design/", "audio/", "finisher_A_brief_v4_1.md")
+NOT_OURS = ("design/", "audio/", "finisher_A_brief_v4_1.md", "finisher_A_brief_v4_2.md")
 
 
 def sh(cmd):
@@ -45,23 +46,34 @@ def sh(cmd):
 
 
 def render_times():
-    """Per render call ('RENDER DONE mode n Ns') and per queue step (STEP_START / STEP_END) from ../render_v41.log."""
-    rows, steps = [], {}
-    p = os.path.join(O, "render_v41.log")
-    if os.path.exists(p):
+    """v4.2 round: per render call ('RENDER DONE mode n Ns') and per queue step (STEP_START / STEP_END) from
+    ../render_v42.log (full re-render), ../render_v42b.log (tail fix re-render) and ../final_v42.log (edit, checks).
+    render_v42.sh was paused after its beauty step while the tail was fixed: that step's time is the render call's own."""
+    rows, st = [], []
+    for log, tag in (("render_v42.log", ""), ("render_v42b.log", "v42b_"), ("final_v42.log", "final_")):
+        p = os.path.join(O, log)
+        if not os.path.exists(p):
+            continue
+        steps, calls = {}, {}
+        cur = None
         for line in open(p, errors="replace"):
             m = re.match(r"RENDER DONE (\w+) (\d+) (\d+)s", line)
             if m:
-                rows.append(dict(mode=m.group(1), frames=int(m.group(2)), seconds=int(m.group(3))))
+                rows.append(dict(log=log, mode=m.group(1), frames=int(m.group(2)), seconds=int(m.group(3))))
+                if cur:
+                    calls[cur] = calls.get(cur, 0) + int(m.group(3))
             m = re.match(r"STEP_(START|END) (\w+) (\d\d):(\d\d):(\d\d)", line)
             if m:
                 t = int(m.group(3)) * 3600 + int(m.group(4)) * 60 + int(m.group(5))
                 steps.setdefault(m.group(2), {})[m.group(1)] = t
-    st = []
-    for k, v in steps.items():
-        if "START" in v and "END" in v:
-            d = v["END"] - v["START"]
-            st.append(dict(step=k, seconds=d + (86400 if d < 0 else 0)))
+                cur = m.group(2) if m.group(1) == "START" else None
+        for k, v in steps.items():
+            if "START" in v and "END" in v:
+                d = v["END"] - v["START"]
+                d += 86400 if d < 0 else 0
+                if log == "render_v42.log" and k == "beauty" and k in calls:
+                    d = calls[k]                    # (the queue was paused after this step)
+                st.append(dict(step=tag + k, seconds=d))
     return dict(calls=rows, steps=st)
 
 
@@ -70,13 +82,27 @@ def readme(times):
     ff = sh("ffmpeg -version | head -1")
     steps = "\n".join(f"| {s['step']} | {s['seconds'] / 60:.1f} |" for s in times["steps"])
     total = sum(s["seconds"] for s in times["steps"]) / 60
-    return f"""# finisher/ — XIYIN 战斗场面 Step A 白模预演（v4.1）
+    return f"""# finisher/ — XIYIN 战斗场面 Step A 白模预演（v4.2）
 
 75 秒（1800 帧 @24 fps）原创日式动画战斗场面的 Blender 灰模预演：序（0–359）、破（360–1079）、急（1080–1799 = 原 30 秒处决，帧号整体 +1080）。
 用于 Step B（关键帧重绘、换画原画、Seedance 视频生成）。画面、几何体、材质、动画都由 `scripts/` 里的程序生成；
 临时音轨只用真实录音（见 `audio/`，由主窗口整理），本目录不含任何录音文件。
 
-设计依据：`design/combat_scene_v1.md`、`design/combat_scene_v2.md`（v2 在冲突处取代 v1）；任务：`finisher_A_brief_v4.md`、`finisher_A_brief_v4_1.md`。
+设计依据：`design/combat_scene_v1.md`、`design/combat_scene_v2.md`（v2 在冲突处取代 v1）；任务：`finisher_A_brief_v4.md`、`finisher_A_brief_v4_1.md`、`finisher_A_brief_v4_2.md`。
+
+v4.2：猫尾巴修正。旧的尾巴根部旋转把链条转成朝前，穿过骨盆从身前戳出；现在是从骶骨朝后出来的 J 形（`scripts/tail42.py`），
+尾尖为同半径圆头，按段表演（A03 低而慢、A07 停住、B03–B04 抬平、B05 甩尾、E4 炸毛、跟随晚身体 2–4 帧停），
+全片用真实网格检测不穿模；C13 技名定为「刻止メ　内陣」。全部画面重渲，声音沿用 a4b4e64 的混音。
+主窗口看过第一次汇报后：B08–B09 她靠柱瘫坐时尾巴不再插进柱子，改为从右侧绕出来平放在地上、贴着右大腿往前弯，尾尖落在身前地上
+（B08 远景和 B09 特写里都看得见）；尾巴的避让和验收加上她在全片里碰到的场景物体（MUTE 身体和斧子、广场地面 / 台阶 / 拜殿柱、
+石灯笼等道具、珠子碎片、内阵），全片 0 帧相交。
+主窗口第二轮意见：B08–B09 鞘平放在地上、下げ緒和珠子落地不悬空，和尾巴不交叉；B04 527 翻越时骨盆和胸离 MUTE 胸甲 ≥ 1 cm、
+路径连续；B08 632 撞柱时背贴柱（≤ 5 mm），滑下时挺直；C09 定格和 1424–1431 手、臂、胸的互穿用最小的姿势调整解开（拍数、定格帧、
+打击帧、机位不变）；新增全片场景接触验收（checks.md 尾巴表第 10 项、`scene_contacts.json`）：她的所有部件对所有场景物体逐帧算
+穿透深度，设计接触 ≤ 5 mm、脚踩地 ≤ 7 mm（脚网格固定低 6.4 mm，≥ 2 px 的 7 个镜头里把鞋底抬 6.4 mm，`feet_px.json`）、
+斩击不限、其余 0；看得见的都改了（B03 455 右脚出台阶侧面、B04 501–509 右膝改朝前上方离开斧柄等），看不见的留着并列出。
+只重渲矩阵有变化的成片帧：两批共 774 帧（`render_v42b.sh` 572 帧 + 鞋底抬高 / B03 455 / B04 右膝 380 帧，有重叠），
+关键帧、passes、分层、Seedance 参考按新工程全部重出。
 
 ## 目录
 
@@ -89,7 +115,12 @@ def readme(times):
 | `previs_review_finisher_30s.mp4` | 可选：急段 30 秒单独导出（审片版，带对应段的音轨） |
 | `exposure_sheet.csv` | 律表：逐帧 cut、幕、她和 MUTE 的拍数、采样帧、时间状态、空间、事件、声音、焦距、干净版切片、处决局部帧 |
 | `cameras.json` | 每个 cut 的机位首尾、灯光方向，和“3Dのウソ”作弊清单 |
-| `checks.json`, `checks.md` | 全部验收的实测数字（v4 第 7 节 12 项、v4.1 第 8 节、去 AI 感清单（设计 v2 第 9 节）、教程结论（brief v1 第 2 节）、沿用的 v2/v3/收尾检查） |
+| `checks.json`, `checks.md` | 全部验收的实测数字（v4.2 尾巴 9 项、v4 第 7 节 12 项、v4.1 第 8 节、去 AI 感清单（设计 v2 第 9 节）、教程结论（brief v1 第 2 节）、沿用的 v2/v3/收尾检查） |
+| `tail_fix_strip.png` | 尾巴修改前后对照（130、160、336、548、564、700、1584、1700 帧） |
+| `tail_solve.json` | 尾巴解算记录：每帧关节位置（骨盆坐标）、炸毛倍数、避让需要的抬高 / 侧绕和平滑后的值、B08–B09 落地段每帧的间隙和水平偏转、局部搜索的帧 |
+| `scene_contacts.json` | 全片场景接触：她的身体、衣服、头发、尾巴、刀、鞘、下げ緒、珠子对场景物体逐帧的双向穿透深度（`scripts/scene_contacts.py` 扫描、`scene_contacts_merge.py` 归类），每处标“已改 / 看不见，不影响 / 设计接触（限内）/ 斩击”，附修改前后的帧段和最深值 |
+| `contact_fix_strip.png` | 场景接触修改前后对照（74、455、502、527、632、660、1398、1428 帧；修改前用 v4.2a 工程渲染，右边两格放大变化区域） |
+| `feet_px.json` | 脚网格固定低 6.4 mm 在每个镜头 1920×1080 / 960×540 上的像素数，和哪些镜头把鞋底抬了 6.4 mm |
 | `contact_sheet.png`, `keyposes_contact.png` | 联系表（每 cut 一张 + Step B 关键帧）；一拍三段落每 3 帧的剪影表 |
 | `audio_anchors.json` | 声音锚点：从动画实测的接触、落地、睁眼等帧（`sfx_cues.csv` 的 `anchor` 列） |
 | `audio_report.json` | 混音报告：每个声音实例的目标帧和起音实测误差、静音段电平、来源核对、每个源文件的电平匹配（−20 LUFS 或短文件峰值 −1 dBFS）和整轨增益 |
@@ -119,12 +150,16 @@ def readme(times):
 
 | 步骤 | 命令 | 产物 |
 |---|---|---|
-| 1 建工程 | `$PY build.py` | `finisher_previs.blend`、`exposure_sheet.csv`、`cameras.json`（约 25 s） |
-| 2 渲染队列 | `./render_v41.sh`，之后 `./render_v41b.sh`（可断点续渲） | ID 蒙版、成片帧（960×540，4 采样）、关键帧（1920×1080）、passes、分层关键帧（char / fx / bg / 光影 shadow / 接触影 ao / 纹样线稿 pline-*）、Seedance 参考 |
+| 1 建工程 | `$PY build.py` | `finisher_previs.blend`、`exposure_sheet.csv`、`cameras.json`、`tail_solve.json`（约 35 s，含全片尾巴解算） |
+| 2 渲染队列 | `./render_v42.sh`（v4.2 全部重渲；v4.1 当时是 `./render_v41.sh` + `./render_v41b.sh`，可断点续渲） | ID 蒙版、成片帧（960×540，4 采样）、关键帧（1920×1080）、passes、分层关键帧（char / fx / bg / 光影 shadow / 接触影 ao / 纹样线稿 pline-*）、Seedance 参考 |
+| 2a 补渲 | `./render_v42b.sh FRAMES > ../render_v42b.log`（v4.2b：重建工程，FRAMES 是和全量成片所用工程逐物体比矩阵后有变化的帧；之后关键帧、passes、分层、Seedance 参考全部重出）；后来的修改同样比矩阵，`$PY render.py beauty ../frames/beauty FRAMES 960 540 4` 只补这些帧 | 成片帧、`passes/tailid/`、关键帧和分层 |
+| 2c 场景接触 | `SC_BLEND=… SC_TAG=before_ $PY scene_contacts.py F0 F1`（修改前的工程）；`$PY scene_contacts.py F0 F1`；`$PY scene_contacts.py feetpx`；`$PY scene_contacts.py merge` | `scene_contacts.json`、`feet_px.json` |
 | 2b 局部重渲 | `$PY rerender_region.py OLD.npz NEW.npz FRAMES.txt` | 只重渲有变化的屏幕区域并贴回原帧；蒙版用 `RR_MODE=shadow RR_W=1920 RR_H=1080 RR_DIR=keyframes_layers RR_NAME='{{f:04d}}_{{cut}}_{{mode}}.png'` |
 | 3 C07 剪影 | `$PY c07_silhouette.py` | `c07_silhouette.*` |
 | 4 声音 | `cd ../audio && python3 fetch_sfx.py`；`$PY audio_anchors.py`；`python3 sfx_mix.py` | `raw/`（不进 git）、`audio_anchors.json`、`audio_mix/previs_mix_75s.wav`（不进 git）、`audio_report.json` |
-| 4b 只换音轨 | `$PY remux_audio.py`（post.py 之后；不重渲画面） | 重混音轨，复制视频流重新封装两个审片版，在解码后的音轨上实测 → `audio_mp4_report.json` |
+| 4b 只换音轨 | `$PY remux_audio.py`（post.py 之后；不重渲画面）；`$PY remux_audio.py remux`：不重混，把现有混音封装进新画面 | 复制视频流重新封装两个审片版，在解码后的音轨上实测 → `audio_mp4_report.json` |
+| 5b 尾巴对照 | `$PY tail_strip.py` | `tail_fix_strip.png` |
+| 收尾一键 | `./final_pipeline_v42.sh` | id 低清、律表、提示词、剪辑、音轨封装、对照图、B08 / B09 尾巴 id 帧、场景接触扫描（`scene_contacts.py`）、拍数工具、验收 |
 | 5 剪辑 | `$PY post.py` | 75 s 两版、三幕切片、30 s 急段导出、联系表 |
 | 6 拍数工具 | `$PY tools/beat_measure.py ../previs_clean_75s.mp4 --sheet ../exposure_sheet.csv --masks ../frames/id_lo --out ../beat_report_v41.json` | `beat_report_v41.json` |
 | 6b 实测拍数进律表 | `python3 beats_to_sheet.py` | `exposure_sheet.csv` 的 beat_measured / beat_match 两列 |

@@ -303,6 +303,25 @@ def sheathed_sword_matrix(cd, p, k):
     return sm @ Matrix.Translation((0, 0, -k))
 
 
+# v4.2 (main window, A): the foot mesh sits a fixed 6.4 mm under its sole target. Where that comes to >= 2 px at
+# 1920 x 1080 (feet_px.json, measured on the unlifted build) the soles are raised by it, in those cuts only.
+SOLE_LIFT = 0.0064
+SOLE_LIFT_CUTS = ("A02", "B03", "B04", "C04", "C09", "C12", "C15")
+SOLE_LIFT_SKIP = ((501, 509),)      # B04 feet on the haft: placed by their own measured depth (act12.feet_on_haft)
+
+
+def sole_lift(g):
+    """Sole lift (m) at global frame g."""
+    import timeline as T
+    g = int(math.floor(g + 1e-6))
+    if any(a <= g <= b for a, b in SOLE_LIFT_SKIP):
+        return 0.0
+    try:
+        return SOLE_LIFT if T.cut_of(g)[0] in SOLE_LIFT_CUTS else 0.0
+    except ValueError:
+        return 0.0
+
+
 def solve(cd, p, sword=None):
     """Return dict segment_name -> world Matrix, plus 'info'.
 
@@ -376,7 +395,7 @@ def solve(cd, p, sword=None):
         fpitch = p[side + "f_pitch"]
         frot = Brot @ Matrix.Rotation(fyaw * D2R, 3, "Z") @ Matrix.Rotation(fpitch * D2R, 3, "X")
         sole = B @ (Vector((fx, fy, fz)) * cd.k)
-        ankle = sole + frot @ Vector((0, -cd.foot_fwd, cd.ankle_h))
+        ankle = sole + frot @ Vector((0, -cd.foot_fwd, cd.ankle_h)) + Vector((0, 0, p.get("sole_lift", 0.0)))
         hip = pel @ Vector((sx * cd.hip_off, 0, cd.hip_z))
         kp = p[side + "k_pole"]
         pole_w = (Brot @ Vector(kp)) if kp is not None else (frot @ Vector((0, 1, 0)))

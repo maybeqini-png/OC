@@ -11,7 +11,7 @@ import common as C
 import anim
 import xiyin
 import axe_v4
-from rig import HERO, ENEMY, solve, scab_matrix, GRIP_R, frame_from
+from rig import HERO, ENEMY, solve, scab_matrix, GRIP_R, frame_from, sole_lift
 from anim import hp, hand_pose, ep, hero_base, enemy_base, track, mix, ease, lerpv, walk_pose, solve_enemy
 
 V = Vector
@@ -51,7 +51,8 @@ HIT_A = hand_pose(pel=(0, -0.05, 0.75), pel_rot=(0, 0, 25), spine=(-35, 10, 30),
                   lh=(-0.35, -0.20, 0.95), lh_dir=(-0.6, -0.5, 0.3), rh=(0.40, 0.10, 0.95), rh_dir=(0.6, 0.4, 0.4), rh_up=(0, 0, 1),
                   lf=(-0.10, 0.15, 0.25, 0), rf=(0.12, -0.20, 0.30, 0))
 SLUMP = hand_pose(pel=(0, -0.05, 0.22), spine=(18, 0, 0), head=(-30, 0, 12), lf=(-0.16, 0.55, 0, 0), rf=(0.18, 0.48, 0.0, -10),
-                  lh_on_hilt=0, lh=(-0.30, 0.15, 0.10), lh_dir=(0, 0.6, -0.8), rh=(0.28, 0.20, 0.10), rh_dir=(0.2, 0.8, -0.5), rh_up=(0, 0, 1))
+                  lh_on_hilt=0, lh=(-0.30, 0.15, 0.10), lh_dir=(0, 0.6, -0.8), rh=(0.28, 0.20, 0.10), rh_dir=(0.2, 0.8, -0.12), rh_up=(0, 0, 1))
+# v4.2 (main window): the club rests with its kojiri on the ground (was 31 deg down, 0.31 m into the slab)
 # PRONE is authored in the body frame and used with pitch = -82 (face down): body +z -> world forward, body -y -> world up
 PRONE = hand_pose(pel=(0, 0, 0.82), spine=(10, 0, 0), head=(50, 0, 0), lf=(-0.12, 0.0, 0.0, 0), rf=(0.12, 0.0, 0.0, 0),
                   lf_pitch=-75, rf_pitch=-75, lh_on_hilt=0, lh=(-0.25, 0.07, 1.0), lh_dir=(-0.29, 0.13, 0.95), lh_up=(0, -0.99, 0.14),
@@ -171,13 +172,24 @@ def hero_pose_g(g):
         p = hb(dict(TILT_A, head=(-6, 0, -45 if 405 <= g < 423 else 10)), H_A06, north)     # blinks 396-404, 414-422
         return form(p, g), ("sheath", 0.0), "waist"
     if g < 492:                                     # B03: sheathed sword as a club - wrist (456), knee (470)
-        return form(b03(g), g), ("hand",), "club"
+        p = b03(g)
+        if g in B03_FOOT:                           # v4.2 (contact scan): mid-dash the right foot clipped the side of a step block
+            key, off = B03_FOOT[g]
+            M = anim.base_matrix(p)
+            w = M @ (V(p[key][:3]) * HERO.k) + V(off)
+            loc = M.inverted() @ w
+            p[key] = (loc.x / HERO.k, loc.y / HERO.k, loc.z / HERO.k) + tuple(p[key][3:])
+        return club_fixed("B03", g, form(p, g)), ("hand",), "club"
     if g < 540:                                     # B04: runs up the haft, kojiri on the helmet (510, held 4 frames), flips over
         p = b04(g)
+        if g < 510:
+            return club_fixed("B04", g, form(p, g)), ("hand",), "club"
         return form(p, g), ("hand",), "club"
     if g < 600:                                     # B05-B06: lands with her back to it, looks back, tail flick
         y = yaw_to(M_STAND, H_B05) + 180.0
         p = track([(540, hb(CROUCH_A, H_B05, y), "io"), (552, hb(CLUB_HOLD, H_B05, y), "io"), (558, hb(LOOKBACK, H_B05, y), "io")], g)
+        if B05_RH_DIR is not None:
+            p["rh_dir"] = B05_RH_DIR                # v4.2: the club points off MUTE (it lay in its forearm / axe 534-599)
         p["tail_amp"] = 35.0 if 561 <= g < 570 else 8.0
         p["tail_ph"] = 1.6 if 561 <= g < 564 else (-1.4 if 564 <= g < 570 else 0.0)
         return form(p, g), ("hand",), "club"
@@ -185,7 +197,12 @@ def hero_pose_g(g):
         y = yaw_to(M_STAND, H_B05) + 180.0
         p = track([(600, hb(LOOKBACK, H_B05, y), "io"), (606, hb(LOOKBACK, H_B05, y), "io"), (608, hb(HIT_A, H_B05, y), "out")], g)
         if g >= 606:
-            p = fly(g, y)
+            # v4.2 (contact scan): the axe went 27 mm through her head on the hit (606-607). The two impact frames now
+            # hold one pose (607's, eased 5 cm up and back off the blade): the haft meets her head (<= 5 mm) and holds
+            # for the two impact frames; the flight goes on from 608 as before
+            p = fly(607 if g == 606 else g, y)
+            if g in B07_PUSH:
+                p["base"] = tuple(V(p["base"]) + V(B07_PUSH[g]))
         if 603 <= g < 606:                          # E3: ears snap up and forward 3 frames before the blow lands (ears lead)
             p["ear_l"] = p["ear_r"] = -18.0
             p["ear_flat"] = -0.2
@@ -196,6 +213,7 @@ def hero_pose_g(g):
             p = fly(g, y)
         else:
             p = track([(632, slump_pose(0.0), "io"), (647, slump_pose(1.0), "in"), (660, slump_pose(1.0), "io")], g)
+            p["tail_floor"] = 1                     # v4.2: the sageo cord keeps off the tail's floor path
         return form(p, g), ("hand",), "club"
     if g < 816:                                     # B10-B11: prone, ears flat; one ear twitches (801)
         p = hb(PRONE, PRONE_BASE, yaw_to(PRONE_BASE, H_PRONE))
@@ -391,6 +409,128 @@ def club_strike(target, base_pos, yaw, frame_pose, reach=0.48, base_z=None):
     return p
 
 
+_EGEO = {}
+
+
+def enemy_surface(part, g, centre_local, from_w, gap=0.002):
+    """v4.2: the point where a line from `from_w` to a point inside MUTE's `part` (part space) meets that part's mesh,
+    moved `gap` m back towards `from_w` - where a kojiri tap touches the surface instead of going in."""
+    from mathutils.bvhtree import BVHTree
+    import models
+    if part not in _EGEO:
+        d = models.enemy_defs()["enemy_" + part]
+        vs, fs = [], []
+        for pt in d:
+            off = len(vs)
+            vs += [V(v) for v in pt[0]]
+            fs += [tuple(i + off for i in f) for f in pt[1]]
+        _EGEO[part] = BVHTree.FromPolygons(vs, fs)
+    M = _emats(g)[part]
+    Mi = M.inverted()
+    a, c = Mi @ from_w, V(centre_local)
+    hit = _EGEO[part].ray_cast(a, (c - a).normalized(), (c - a).length + 0.5)
+    if hit[0] is None:
+        return M @ c
+    w = M @ hit[0]
+    return w + (from_w - w).normalized() * gap
+
+
+# v4.2 (main window, contact scan): windows where the club is turned about her hand so it keeps off MUTE (club_fix.py);
+# the taps listed touch only their target part
+CLUB_WINDOWS = {"B03": (444, 492, lambda h: form(b03(h), h), {456: {"r_forearm"}, 470: {"r_shin", "r_thigh"}}),
+                "B04": (492, 510, lambda h: form(b04(h), h), {}, True)}   # (B04: the run ends in the tap pose at 510)
+_CLUB_TURN = {}
+CLUB_REPORT = {}
+
+
+def _emats(g):
+    m = {k: v for k, v in eseg(g).items() if k != "sword" and v is not None}
+    m["kuwagata"] = m["head"]
+    for side in ("l", "r"):                       # (as char_state places them)
+        m[f"plate_{side}"] = m["chest"] @ Matrix.Translation((0, 0.115 * ENEMY.s * ENEMY.t + 0.02, 0.28 * ENEMY.s))
+    m["axe"] = axe_world(g)
+    return m
+
+
+def club_fixed(win, g, p):
+    import club_fix
+    if win not in _CLUB_TURN:
+        a, b, fn, taps = CLUB_WINDOWS[win][:4]
+        end_free = CLUB_WINDOWS[win][4] if len(CLUB_WINDOWS[win]) > 4 else False
+        frames = sorted({T.sample_frame(h) for h in range(a, b)})
+        _CLUB_TURN[win], CLUB_REPORT[win] = club_fix.solve_window(frames, fn, lambda h: _emats(h), taps, clear=0.003,
+                                                                  max_ang=90, max_delta=20, end_free=end_free)
+    sv = _CLUB_TURN[win].get(g)
+    return club_fix.apply(p, sv) if sv else p
+
+
+_TAP = {}
+TAP_REPORT = {}
+
+
+def tap_pose(part, g_tap, centre_local, pos0, frame_pose, ts=(1.0, 0.85, 0.7, 0.55), also=(), phis=range(-90, 91, 10)):
+    """Kojiri tap on MUTE's `part` at g_tap: club_strike with reach 0.78 at the part's surface (seen from her shoulder),
+    her base turned about the target by the smallest angle (0, +-10 .. +-60 deg) for which the club touches only that
+    part (in <= 5 mm, off <= 10 mm) and stays off every other MUTE part (>= 2 mm; the hand and the haft sit next to
+    the wrist, the shin next to the knee). The point may also move up the forearm / thigh (t = 1 .. 0.55)."""
+    import club_fix
+    key = (part, g_tap)
+    if key in _TAP:
+        return dict(_TAP[key])
+    em = _emats(g_tap)
+    best = None
+    cands = [(abs(phi) + 40 * abs(t - 1.0), phi, t) for phi in phis for t in ts]
+    for _, phi, t in sorted(cands):
+        cl = V(centre_local) * t
+        c = _emats(g_tap)[part] @ cl
+        off = Matrix.Rotation(math.radians(phi), 3, "Z") @ V((pos0.x - c.x, pos0.y - c.y, 0.0))
+        pos = V((c.x + off.x, c.y + off.y, 0.0))
+        for gap in (0.005, 0.015, 0.025, 0.035):
+            sh = anim.base_matrix(hb(frame_pose, pos, yaw_to(pos, c))) @ (V((0.18, 0.0, 1.30)) * HERO.k)
+            tgt = enemy_surface(part, g_tap, tuple(cl), sh, gap=gap)
+            p = club_strike(tgt, pos, yaw_to(pos, c), frame_pose, reach=0.78)
+            dep = club_fix.club_depths(solve(HERO, p, ("hand",))[0]["sword"], em)
+            allowed = {part, *also}
+            tap = max([v for q, v in dep.items() if q in allowed] or [-9.0])
+            other = max([v for q, v in dep.items() if q not in allowed] or [-9.0])
+            if -0.010 <= tap <= 0.005 and other <= -0.002:
+                best = (p, (phi, t), gap, tap, other)
+                break
+        if best:
+            break
+    if best is None:
+        c = _emats(g_tap)[part] @ V(centre_local)
+        best = (club_strike(c, pos0, yaw_to(pos0, c), frame_pose), None, None, None, None)
+    _TAP[key] = best[0]
+    TAP_REPORT[key] = {"turn_deg": best[1], "gap_m": best[2], "tap_mm": round(1000 * best[3], 1) if best[3] is not None else None,
+                       "other_mm": round(1000 * best[4], 1) if best[4] is not None else None}
+    return dict(best[0])
+
+
+def b03_arc(pos_w, pos_k, t):
+    """v4.2: stances between the taps go round MUTE on an arc (angle interpolated about its pelvis, 0.15 m further out
+    than the farther tap stance) - the taps now come from different sides of it."""
+    c = eseg(462)["pelvis"].translation
+    c = V((c.x, c.y, 0.0))
+    a, b = V((pos_w.x - c.x, pos_w.y - c.y, 0.0)), V((pos_k.x - c.x, pos_k.y - c.y, 0.0))
+    aa, ab = math.atan2(a.y, a.x), math.atan2(b.y, b.x)
+    d = (ab - aa + math.pi) % (2 * math.pi) - math.pi
+    r = max(a.length, b.length) + 0.15
+    an = aa + d * t
+    return c + V((math.cos(an), math.sin(an), 0.0)) * r
+
+
+def b03_mid(pos_w, pos_k):
+    """v4.2: the stance between the two taps goes round MUTE (the taps now come from either side of it), 0.1 m further
+    out than the farther tap stance."""
+    c = eseg(462)["pelvis"].translation
+    c = V((c.x, c.y, 0.0))
+    m = (pos_w + pos_k) * 0.5 - c
+    m.z = 0.0
+    r = max((pos_w - c).length, (pos_k - c).length) + 0.10
+    return c + (m.normalized() if m.length > 1e-6 else V((1.0, 0.0, 0.0))) * r
+
+
 def b03(g):
     yaw = 0.0
     wrist = eseg(456)["r_forearm"] @ V((0, 0, -ENEMY.forearm * 0.85))
@@ -398,12 +538,22 @@ def b03(g):
     pos_w = V((wrist.x + 0.55, wrist.y - 0.85, 0.0))
     pos_k = V((knee.x + 0.55, knee.y - 0.80, 0.0))
     k0 = hb(CLUB_HOLD, H_A06, yaw)
-    k1 = club_strike(wrist, pos_w, yaw_to(pos_w, wrist), dict(CLUB_HOLD, pel=(0, 0.10, 0.74), spine=(-18, 0, -20)))
-    k2 = club_strike(knee, pos_k, yaw_to(pos_k, knee), dict(CROUCH_A, rh_on_hilt=0), reach=0.55)
+    # v4.2 (main window, contact scan): the taps were struck with the middle of the club, which went on through MUTE's
+    # wrist / thigh into its other arm and hips. Now the kojiri meets the part's surface; her stance turns about the
+    # target by the smallest angle that leaves the club clear of everything else (tap_pose).
+    k1 = tap_pose("r_forearm", 456, (0, 0, -ENEMY.forearm * 0.85), pos_w, dict(CLUB_HOLD, pel=(0, 0.10, 0.74), spine=(-18, 0, -20)))
+    # (MUTE's kusazuri - the tassets of its pelvis mesh - hang over the knee all round: the kojiri meets the top of the
+    # shin just under them)
+    k2 = tap_pose("r_shin", 470, (0, 0, -ENEMY.shin * 0.12), pos_k, dict(CROUCH_A, rh_on_hilt=0), ts=(1.0, 1.5, 2.0, 2.5),
+                  also=("r_thigh",), phis=range(-120, 121, 10))
+    pos_w = V(k1["base"][:2] + (0.0,))
+    pos_k = V(k2["base"][:2] + (0.0,))
     k3 = hb(CLUB_HOLD, pos_k + V((0.3, -0.5, 0)), yaw)
     # tame-tsume: each tap accelerates into the contact frame (ease in), so the first touch is the hit frame
     return track([(444, k0, "io"), (450, hb(CROUCH_A, H_A06.lerp(pos_w, 0.5), yaw), "io"), (456, k1, "in"),
-                  (462, hb(CROUCH_A, pos_w.lerp(pos_k, 0.5) + V((0.15, -0.40, 0)), yaw_to(pos_w, knee)), "io"), (470, k2, "in"), (484, k3, "io")], g)
+                  (459, hb(CROUCH_A, b03_arc(pos_w, pos_k, 0.25), yaw_to(b03_arc(pos_w, pos_k, 0.25), knee)), "io"),
+                  (462, hb(CROUCH_A, b03_arc(pos_w, pos_k, 0.5), yaw_to(b03_arc(pos_w, pos_k, 0.5), knee)), "io"),
+                  (466, hb(CROUCH_A, b03_arc(pos_w, pos_k, 0.8), yaw_to(b03_arc(pos_w, pos_k, 0.8), knee)), "io"), (470, k2, "in"), (484, k3, "io")], g)
 
 
 def haft_line(g):
@@ -413,8 +563,14 @@ def haft_line(g):
     return a, b, m
 
 
+B03_FOOT = {455: ("rf", (0.018, 0.0, 0.0))}        # frame -> (foot key, world offset m): out of the block face at x = 0.9
+B07_PUSH = {606: (-0.0306, -0.0177, 0.0354), 607: (-0.0306, -0.0177, 0.0354)}   # base offset (m), searched
+B04_R_POLE = (0.4, 0.9, 0.2)                     # right knee direction (her frame) while she runs up the haft: forward, a little out and up (keeps the leg off the haft)
+B04_RUN_LIFT = 0.0                                 # m: her body raised while she runs up the haft
+B04_RUN_SIDE = 0.0                                 # m: her body offset across the haft while she runs up it
+B04_FOOT_LIFT = (0.011, 0.018)                     # v4.2: right / left foot raised by their measured depth in the haft - 2-3 mm
 B04_TOP = (-0.2, -0.75, 0.75)                      # her body relative to the helmet at the tap (x, y, drop below); clears her head/arm
-B04_FLIP_RH = ((0.4, -0.8, 0.3), (0, 0, 1))          # sword direction / up in the tucked flip
+B04_FLIP_RH = ((0.633, -0.754, -0.174), (0, 0, 1))  # sword direction / up in the tucked flip (v4.2: 31 deg round, off MUTE)
 B04_TAP = dict(spine=(0, 0, 30), head=(-10, 0, 40))  # frame-pose overrides for the tap (head / spine clear of the sword)
 B04_FLIP_HAND = (0.45, 0.30, 0.95)                   # right hand held out in the tucked flip (sword clear of the upper arm)
 
@@ -422,7 +578,7 @@ B04_FLIP_HAND = (0.45, 0.30, 0.95)                   # right hand held out in th
 def b04(g):
     yaw = 0.0
     a, b, m = haft_line(501)
-    foot = a.lerp(b, 0.35) + V((0, 0, 0.035))
+    foot = a.lerp(b, 0.35) + V((0, 0, 0.035 + B04_FOOT_LIFT[0]))
     up = (b - a).normalized()
     yaw_run = yaw_to(V((a.x, a.y, 0)), V((b.x, b.y, 0)))
     run0 = hand_pose(pel=(0, 0.05, 0.66), spine=(-30, 0, 0), head=(20, 0, 0), lf=(-0.14, -0.30, 0.0, 10), rf=(0.14, 0.35, 0.10, -6),
@@ -432,16 +588,53 @@ def b04(g):
         return p
     if g < 510:                                     # right foot planted on the haft (no slide) while the body moves up
         k = (g - 501) / 9.0
-        base = foot + up * (0.18 * k)
+        side = V((-up.y, up.x, 0.0)).normalized() if abs(up.x) + abs(up.y) > 1e-6 else V((1.0, 0.0, 0.0))
+        base = foot + up * (0.18 * k) + side * B04_RUN_SIDE + V((0.0, 0.0, B04_RUN_LIFT))   # v4.2: right leg off the haft
         p = hb(run0, V((base.x, base.y, 0.0)), yaw_run)
         p["base"] = (base.x, base.y, base.z)
+        if B04_R_POLE is not None:
+            p["rk_pole"] = B04_R_POLE
         inv = anim.base_matrix(p).inverted()
         rf = inv @ foot
         p["rf"] = (rf.x / HERO.k, rf.y / HERO.k, rf.z / HERO.k, -6)
-        lf = inv @ (foot + up * (0.32 + 0.20 * k) + V((0.0, 0.0, 0.05)))
+        lf = inv @ (foot + up * (0.32 + 0.20 * k) + V((0.0, 0.0, 0.05 + B04_FOOT_LIFT[1] - B04_FOOT_LIFT[0])))
         p["lf"] = (lf.x / HERO.k, lf.y / HERO.k, lf.z / HERO.k, 10)
-        return p
-    helmet = eseg(T.EV["b04_helmet"])["head"] @ V((0, 0.0, 0.40))
+        return feet_on_haft(p, g)
+    return b04_air(g, a, b, foot, up, yaw_run, run0)
+
+
+_FEET_HAFT_GEO = {}
+
+
+def feet_on_haft(p, g):
+    """v4.2 (contact scan): the soles stand on the round, sloping haft (<= 5 mm in) instead of 13-20 mm in it, and the
+    left leg keeps off MUTE's hands on the haft: a foot target is raised by the measured depth (both ways, as the scan
+    measures it) + 3 mm, up to 6 passes."""
+    import contact_depth as CD
+    import models
+    hd, ed = models.hero_defs(), models.enemy_defs()
+    em = _emats(g)
+    parts = ("axe", "r_hand", "r_forearm")
+    for _ in range(6):
+        segs = solve(HERO, p, ("hand",))[0]
+        inv = anim.base_matrix(p).inverted()
+        moved = False
+        for key, names in (("rf", ("r_foot",)), ("lf", ("l_foot", "l_shin"))):
+            dmax = max(CD.depth("hero_" + n, hd["hero_" + n], segs[n], "enemy_" + q, ed["enemy_" + q], em[q])
+                       for n in names for q in parts)
+            if dmax > 0.0005:
+                f = p[key]
+                w = anim.base_matrix(p) @ (V(f[:3]) * HERO.k) + V((0.0, 0.0, dmax + 0.003))
+                l = inv @ w
+                p[key] = (l.x / HERO.k, l.y / HERO.k, l.z / HERO.k, f[3])
+                moved = True
+        if not moved:
+            break
+    return p
+
+
+def b04_air(g, a, b, foot, up, yaw_run, run0):
+    helmet = eseg(T.EV["b04_helmet"])["head"] @ V(B04_KOJIRI_ON_HELMET)
     top = V((helmet.x + B04_TOP[0], helmet.y + B04_TOP[1], 0.0))
     tap = club_strike(helmet, top, yaw_to(top, helmet), dict(anim.TUCK, pel=(0, 0, 0.8), **B04_TAP), reach=0.78,
                       base_z=helmet.z - 0.55 * HERO.k - B04_TOP[2])
@@ -455,10 +648,55 @@ def b04(g):
     flip1["pitch"] = -300.0
     land = hb(CROUCH_A, H_B05, yaw_to(M_STAND, H_B05) + 180.0)
     land["pitch"] = -360.0
+    if B05_RH_DIR is not None:
+        land["rh_dir"] = B05_RH_DIR
     q = track([(510, tap, "io"), (513, tap, "io"), (519, flip0, "io"), (526, flip1, "io"), (534, land, "out")], g)   # apex hold 510-513 (4 frames)
     if g >= 534:
         q["pitch"] = 0.0
+    if 513 < g < 534:
+        # v4.2 (main window): the flip turned about the base point, so her pelvis swung round a 0.7 m circle (0.4-0.8 m a
+        # frame, and through MUTE's breastplate at 527). Now the pelvis follows one smooth arc over MUTE's right shoulder
+        # (B04_ARC, ~0.19 m a frame) and the body turns about it; the pitch keys are unchanged.
+        def pel_w(pp):
+            return anim.base_matrix(pp) @ (V(pp["pel"]) * HERO.k)
+        a = track([(510, tap, "io"), (513, tap, "io")], 513)
+        b = dict(land)
+        b["pitch"] = 0.0
+        pts = [(513.0, pel_w(a))] + [(t_, V(p_)) for t_, p_ in B04_ARC] + [(534.0, pel_w(b))]
+        c = _catmull(pts, g)
+        R = anim.base_matrix(dict(q, base=(0.0, 0.0, 0.0)))
+        q["base"] = tuple(c - R @ (V(q["pel"]) * HERO.k))
     return q
+
+
+B04_ARC = [(519.5, (-0.55, 3.60, 2.75)), (526.0, (-0.98, 4.35, 1.85))]   # pelvis over MUTE's right shoulder (world)
+# v4.2 (main window): the kojiri touched (0, 0, 0.40) inside the helmet, 3 cm deep, through the kuwagata; it now meets
+# the helmet's front face beside the right horn (head space; the point is moved off the face along its normal by the
+# scabbard rim at the 15 deg approach), so it touches without going in and the club passes outside the horn
+B04_KOJIRI_ON_HELMET = (0.204, 0.168, 0.319)
+B05_RH_DIR = (0.0, 0.342, 0.94)                  # club direction (her frame) from the B04 landing through B06 (18 deg up)
+
+
+def _catmull(pts, t):
+    """Catmull-Rom through (time, point) pairs (ends: tangent of the first / last segment)."""
+    ts = [p_[0] for p_ in pts]
+    i = max(0, min(len(pts) - 2, next(k for k in range(len(ts) - 1) if ts[k] <= t <= ts[k + 1])))
+    p0, p1, p2, p3 = (pts[max(0, i - 1)][1], pts[i][1], pts[i + 1][1], pts[min(len(pts) - 1, i + 2)][1])
+    t0, t1, t2, t3 = (ts[max(0, i - 1)], ts[i], ts[i + 1], ts[min(len(pts) - 1, i + 2)])
+    h = t2 - t1
+    m1 = (p2 - p0) / max(t2 - t0, 1e-6) * h if i > 0 else (p2 - p1)
+    m2 = (p3 - p1) / max(t3 - t1, 1e-6) * h if i + 2 < len(pts) else (p2 - p1)
+    u = (t - t1) / h
+    h00, h10, h01, h11 = 2 * u ** 3 - 3 * u ** 2 + 1, u ** 3 - 2 * u ** 2 + u, -2 * u ** 3 + 3 * u ** 2, u ** 3 - u ** 2
+    return p1 * h00 + m1 * h10 + p2 * h01 + m2 * h11
+
+
+# v4.2 (main window): nothing of her goes into the haiden pillar. In the last third of the flight she straightens (the
+# backward pitch eases out, so her back - not her head - meets the pillar at 632) and the left arm, flung behind her,
+# swings out to her side.
+HIT_W = dict(HIT_A, lh=(-0.32, 0.32, 0.80), lh_dir=(-0.3, 0.7, -0.6), rf=(0.12, -0.05, 0.30, 0))
+FLY_STRAIGHTEN = (0.50, 0.42)           # t (0..1 of 606-632) where the pitch starts to ease out, and over how long
+SLUMP_LEAN = 4.5                        # deg back from the impact (632): her upper back - not a hand - meets the pillar
 
 
 def fly(g, y):
@@ -467,18 +705,21 @@ def fly(g, y):
     stop = PILLAR + (H_B05 - PILLAR).normalized() * PILLAR_GAP
     t = (g - 606) / 26.0
     pos = start.lerp(stop, ease(min(1.0, t)) if t < 1 else 1.0)
-    p = hb(HIT_A, V((pos.x, pos.y, 0.0)), y)
+    w = ease((t - FLY_STRAIGHTEN[0]) / FLY_STRAIGHTEN[1])
+    p = hb(mix(HIT_A, HIT_W, w), V((pos.x, pos.y, 0.0)), y)
     p["base"] = (pos.x, pos.y, 0.25 + 0.55 * math.sin(math.pi * min(1.0, t)))
-    p["pitch"] = 55.0 * math.sin(math.pi * min(1.0, t))
+    p["pitch"] = 55.0 * math.sin(math.pi * min(1.0, t)) * (1.0 - w)
     return p
 
 
 def slump_pose(k):
     spot = PILLAR + (H_B05 - PILLAR).normalized() * PILLAR_GAP
     y = yaw_to(PILLAR, spot)
-    a = hb(HIT_A, V((spot.x, spot.y, 0)), y)
+    a = hb(HIT_W, V((spot.x, spot.y, 0)), y)
     a["base"] = (spot.x, spot.y, 0.25)
+    a["pitch"] = SLUMP_LEAN
     b = hb(SLUMP, V((spot.x, spot.y, 0)), y)
+    b["pitch"] = 0.0
     return mix(a, b, k)
 
 
@@ -493,7 +734,9 @@ def b16(g):
     hm = eseg(1038)["r_hand"]
     haft_pt = hm @ V((0, 0, 0.35))          # thinnest point of the haft, just above the grip
     pos = V((H_B16.x, H_B16.y + 0.55, 0.0))
-    lunge = club_strike(haft_pt, pos, yaw_to(pos, haft_pt), LUNGE_B, reach=0.80)
+    # v4.2 (main window, contact scan): the kojiri went 27 mm into the haft (reach 0.80 to its axis); it now meets the
+    # haft's surface (tap_pose: <= 5 mm in, clear of MUTE's hand just below)
+    lunge = tap_pose("axe", 1038, tuple(axe_world(1038).inverted() @ haft_pt), pos, LUNGE_B, ts=(1.0,))
     # the kojiri springs back off the haft: she settles out of the lunge (body back / up, arm and club unchanged in her frame)
     recover = dict(lunge)
     b0 = V(lunge["base"])
@@ -610,10 +853,13 @@ _CS = {}
 def char_state(g):
     """Characters at global frame g < 1080 -> (dict name -> Matrix, meta)."""
     sh = T.sample_frame(g)
-    key = (sh, T.enemy_sample_frame(g))
+    lift = sole_lift(g)
+    key = (sh, T.enemy_sample_frame(g), lift)
     if key in _CS:
         return _CS[key]
     hpose, sw, mode = hero_pose_g(sh)
+    if lift:
+        hpose = dict(hpose, sole_lift=lift)
     hsegs, hinfo = solve(HERO, hpose, sw)
     out = {}
     for k, m in hsegs.items():

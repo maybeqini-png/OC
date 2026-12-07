@@ -1,7 +1,9 @@
 """Render passes from finisher_previs.blend.
 
 python render.py MODE OUTDIR FRAMES [W H SPP]
-  MODE: beauty | id | depth | line | char | fx | bg | shadow | ao | pline-<group>
+  MODE: beauty | id | tailid | depth | line | char | fx | bg | shadow | ao | pline-<group>
+    tailid: the id pass with the tail (hero_tail_*) in its own colour (yellow) and everything else black (still
+            occluding): v4.2 acceptance counts the tail's visible pixels
     shadow: light / shadow mask - white diffuse everywhere, direct light from the scene lights only (no world, no emission)
     ao:     contact-shadow / occlusion mask - ambient occlusion (0.4 m) on white
     pline-<group>: Freestyle line art of one rule-pattern group only (lattice, coffer, misu, pillars, halo), occluded by
@@ -54,7 +56,7 @@ def flat_material(kind):
     outn = nt.nodes.new("ShaderNodeOutputMaterial")
     em = nt.nodes.new("ShaderNodeEmission")
     em.inputs["Strength"].default_value = 1.0
-    if kind == "id":
+    if kind in ("id", "tailid"):
         oi = nt.nodes.new("ShaderNodeObjectInfo")
         nt.links.new(oi.outputs["Color"], em.inputs["Color"])
     elif kind == "depth":
@@ -228,7 +230,7 @@ def setup(mode, w, h, spp):
     sc.cycles.use_denoising = False
     sc.cycles.samples = spp
     sc.cycles.max_bounces = 0
-    sc.render.filter_size = 0.01 if mode in ("id",) else 1.0
+    sc.render.filter_size = 0.01 if mode in ("id", "tailid") else 1.0
     sc.view_settings.view_transform = "Standard"
     sc.view_settings.look = "None"
     sc.world = None
@@ -237,8 +239,10 @@ def setup(mode, w, h, spp):
             ob.color = ID_COL[ob.get("idgroup", "env")]
             if ob.name.startswith("fx_"):
                 ob.color = ID_COL["env"]
-                if mode == "id":
+                if mode in ("id", "tailid"):
                     ob.hide_render = True     # masks measure characters only (FX are compositing layers)
+            if mode == "tailid":
+                ob.color = (1, 1, 0, 1) if ob.name.startswith("hero_tail") else (0, 0, 0, 1)
     vl = sc.view_layers[0]
     vl.material_override = flat_material(mode)
     if mode == "depth":
@@ -282,7 +286,7 @@ def main():
     h = int(sys.argv[5]) if len(sys.argv) > 5 else 540
     spp = int(sys.argv[6]) if len(sys.argv) > 6 else (12 if mode in ("beauty", "char", "fx", "bg") else 1)
     pattern = os.environ.get("NAME", "{mode}_{f:04d}.png")
-    bpy.ops.wm.open_mainfile(filepath=os.path.join(C.OUT, "finisher_previs.blend"))
+    bpy.ops.wm.open_mainfile(filepath=os.environ.get("RENDER_BLEND", os.path.join(C.OUT, "finisher_previs.blend")))   # RENDER_BLEND: an earlier .blend (before images)
     setup(mode, w, h, spp)
     os.makedirs(outdir, exist_ok=True)
     sc = bpy.context.scene
