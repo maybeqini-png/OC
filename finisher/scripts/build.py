@@ -621,13 +621,14 @@ def main():
         cut = T.cut_of(g)
         sheet.append({
             "frame": g, "time_s": f"{g / T.FPS:.4f}", "timecode": f"{g // T.FPS // 60:02d}:{(g // T.FPS) % 60:02d}+{g % T.FPS:02d}",
-            "cut": cut[0], "act": T.ACTS[cut[3]][0], "beat": T.beat_of(g), "beat_enemy": (T._run(T.ENEMY_BEATS, g)[2] if g < T.OFF else T.beat_of(g)),
+            "cut": cut[0], "act": T.ACTS[cut[3]][0], "beat": "1h" if T.hold_in_1s(g) else T.beat_of(g), "beat_enemy": (T._run(T.ENEMY_BEATS, g)[2] if g < T.OFF else T.beat_of(g)),
             "sample_frame": T.sample_frame(g), "enemy_sample_frame": T.enemy_sample_frame(g),
             "time": "RUN" if T.time_running(g) else "STOP",
             "space": "shrine" if dom == 0 else ("domain" if dom == 1 else "transition"),
             "events": ";".join(T.events_of(g)),
             "sound": ";".join(T.sound_cues(g)), "focal_mm": cut[5] if cut[5] else "",
             "clean_slice": f"clean_act{cut[3]}", "finisher_local_frame": f if g >= T.OFF else "",
+            "hold_note": T.hold_in_1s(g) or "",
         })
         meta_rows.append({"f": g, "sf": T.sample_frame(g), "hero_reach_err": meta["hero_info"]["reach_err"],
                           "enemy_reach_err": meta["enemy_info"]["reach_err"],

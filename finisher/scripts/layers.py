@@ -33,7 +33,24 @@ SEEDANCE_CUTS = ["A03", "A06", "B01", "B03", "B04", "B08", "B13", "B16",        
 REF_FRAMES = 96          # 4.0 s at 24 fps (Seedance minimum generation length)
 
 
+def _only():
+    """LAYERS_ONLY=FRAMES (comma list / ranges): re-render only these frames (the others are already current)."""
+    spec = os.environ.get("LAYERS_ONLY")
+    if not spec:
+        return None
+    out = set()
+    for t in spec.split(","):
+        a, _, b = t.partition("-")
+        out |= set(range(int(a), int(b or a) + 1))
+    return out
+
+
 def run_render(mode, outdir, frames, w, h, spp, name):
+    only = _only()
+    if only is not None:
+        frames = [f for f in frames if f in only]
+        if not frames:
+            return
     env = dict(os.environ, NAME=name)
     fl = ",".join(str(f) for f in frames)
     subprocess.run([PY, os.path.join(HERE, "render.py"), mode, outdir, fl, str(w), str(h), str(spp)], check=True, env=env)

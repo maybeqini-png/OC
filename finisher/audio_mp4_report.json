@@ -65,5 +65,9 @@
    "decoded_peak_dbfs": -0.98
   }
  ],
- "codec": "AAC-LC 160 kb/s 48 kHz stereo (identical channels); video stream copied, not re-encoded"
+ "codec": "AAC-LC 160 kb/s 48 kHz stereo (identical channels); video stream copied, not re-encoded",
+ "mix": {
+  "reused": "a4b4e64 mix, not remixed",
+  "md5": "2a452e02a315c01c8ffd75552da9665f"
+ }
 }

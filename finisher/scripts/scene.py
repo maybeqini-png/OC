@@ -45,7 +45,7 @@ def bird_mats_act12(i, g):
             "wr": base @ Matrix.Translation((0.03, 0, 0)) @ Matrix.Rotation(flap, 4, "Y")}
 
 
-NAIJIN_FLOOR_LIFT = (1188, 1256, 0.002)
+NAIJIN_FLOOR_LIFT = (1188, 1257, 0.002)
 C09_ARC = {306: 1.14, 318: 1.02, 330: 0.98}             # C09 dash frame (local) -> radius from MUTE (m), measured
 _C09C = []
 

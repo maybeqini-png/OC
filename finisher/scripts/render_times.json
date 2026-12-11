@@ -1,152 +1,140 @@
 {
  "calls": [
   {
-   "mode": "id",
-   "frames": 1800,
-   "seconds": 155
+   "log": "render_v42.log",
+   "mode": "tailid",
+   "frames": 15,
+   "seconds": 2
   },
   {
-   "mode": "id",
-   "frames": 1800,
-   "seconds": 0
-  },
-  {
-   "mode": "id",
-   "frames": 1800,
-   "seconds": 0
-  },
-  {
-   "mode": "id",
-   "frames": 1800,
-   "seconds": 0
-  },
-  {
+   "log": "render_v42.log",
    "mode": "beauty",
    "frames": 1716,
-   "seconds": 2693
+   "seconds": 9164
   },
   {
+   "log": "render_v42b.log",
+   "mode": "beauty",
+   "frames": 572,
+   "seconds": 3459
+  },
+  {
+   "log": "render_v42b.log",
+   "mode": "tailid",
+   "frames": 21,
+   "seconds": 3
+  },
+  {
+   "log": "render_v42b.log",
    "mode": "id",
    "frames": 4,
    "seconds": 1
   },
   {
-   "mode": "id",
-   "frames": 4,
-   "seconds": 0
-  },
-  {
+   "log": "render_v42b.log",
    "mode": "beauty",
    "frames": 152,
-   "seconds": 3007
+   "seconds": 4723
   },
   {
+   "log": "render_v42b.log",
    "mode": "id",
    "frames": 98,
-   "seconds": 45
+   "seconds": 41
   },
   {
+   "log": "render_v42b.log",
    "mode": "depth",
    "frames": 98,
-   "seconds": 59
+   "seconds": 52
   },
   {
+   "log": "render_v42b.log",
    "mode": "line",
    "frames": 98,
-   "seconds": 216
+   "seconds": 195
   },
   {
-   "mode": "char",
-   "frames": 98,
-   "seconds": 1660
-  },
-  {
-   "mode": "fx",
-   "frames": 98,
-   "seconds": 963
-  },
-  {
-   "mode": "bg",
-   "frames": 98,
-   "seconds": 1284
-  },
-  {
+   "log": "final_v42.log",
    "mode": "id",
-   "frames": 3,
-   "seconds": 1
+   "frames": 1800,
+   "seconds": 322
   },
   {
-   "mode": "shadow",
-   "frames": 98,
-   "seconds": 18
-  },
-  {
-   "mode": "ao",
-   "frames": 98,
-   "seconds": 1197
-  },
-  {
-   "mode": "char",
-   "frames": 816,
-   "seconds": 2962
-  },
-  {
-   "mode": "hero",
-   "frames": 132,
-   "seconds": 490
-  },
-  {
-   "mode": "enemy",
-   "frames": 132,
-   "seconds": 469
-  },
-  {
-   "mode": "bg",
-   "frames": 72,
-   "seconds": 305
-  },
-  {
-   "mode": "id",
-   "frames": 72,
-   "seconds": 13
+   "log": "final_v42.log",
+   "mode": "tailid",
+   "frames": 6,
+   "seconds": 2
   }
  ],
  "steps": [
   {
-   "step": "id_lo",
-   "seconds": 2
+   "step": "tailid",
+   "seconds": 4
   },
   {
-   "step": "beauty",
-   "seconds": 2694
+   "step": "v42b_build",
+   "seconds": 208
   },
   {
-   "step": "id960",
+   "step": "v42b_beauty",
+   "seconds": 3460
+  },
+  {
+   "step": "v42b_tailid",
+   "seconds": 5
+  },
+  {
+   "step": "v42b_id960",
    "seconds": 1
   },
   {
-   "step": "keyframes",
-   "seconds": 3009
+   "step": "v42b_keyframes",
+   "seconds": 4723
   },
   {
-   "step": "passes",
-   "seconds": 324
+   "step": "v42b_passes",
+   "seconds": 293
   },
   {
-   "step": "kf_layers",
-   "seconds": 3913
+   "step": "final_contacts",
+   "seconds": 105
   },
   {
-   "step": "masks",
-   "seconds": 1464
+   "step": "final_id_lo",
+   "seconds": 328
   },
   {
-   "step": "seedance",
-   "seconds": 4268
+   "step": "final_sheet",
+   "seconds": 1
   },
   {
-   "step": "c07",
-   "seconds": 8
+   "step": "final_post",
+   "seconds": 770
+  },
+  {
+   "step": "final_cstrip",
+   "seconds": 2
+  },
+  {
+   "step": "final_remux",
+   "seconds": 5
+  },
+  {
+   "step": "final_strip",
+   "seconds": 2
+  },
+  {
+   "step": "final_tailid2",
+   "seconds": 4
+  },
+  {
+   "step": "final_beats",
+   "seconds": 203
+  },
+  {
+   "step": "final_checks",
+   "seconds": 247
   }
  ]
 }

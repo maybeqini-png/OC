@@ -4,6 +4,7 @@ Positions follow v4_plan.md (act 1-2 layout).  Hero poses are authored in 1.60 m
 MUTE is drawn on 3s (timeline.ENEMY_BEATS) except its one fast backhand (B07) and the final swing (B16-B17).
 """
 import math
+import os
 from mathutils import Matrix, Vector
 
 import timeline as T
@@ -173,7 +174,7 @@ def hero_pose_g(g):
         return form(p, g), ("sheath", 0.0), "waist"
     if g < 492:                                     # B03: sheathed sword as a club - wrist (456), knee (470)
         p = b03(g)
-        if g in B03_FOOT:                           # v4.2 (contact scan): mid-dash the right foot clipped the side of a step block
+        if g in B03_FOOT:                           # v4.2 (contact scan): mid-arc the left foot clipped a stone block corner
             key, off = B03_FOOT[g]
             M = anim.base_matrix(p)
             w = M @ (V(p[key][:3]) * HERO.k) + V(off)
@@ -184,6 +185,8 @@ def hero_pose_g(g):
         p = b04(g)
         if g < 510:
             return club_fixed("B04", g, form(p, g)), ("hand",), "club"
+        if 514 <= g < 522:
+            return club_fixed("B04F", g, form(p, g)), ("hand",), "club"
         return form(p, g), ("hand",), "club"
     if g < 600:                                     # B05-B06: lands with her back to it, looks back, tail flick
         y = yaw_to(M_STAND, H_B05) + 180.0
@@ -310,6 +313,20 @@ def form(p, g):
 
 
 # ----------------------------------------------------------------------------- MUTE track
+# v4.2 (main window, option B): in B03 MUTE no longer just raises the axe - it lifts it to its right shoulder (not over
+# the helmet: the old overhead raise put the hands and axe through it) and chops; at 456 its right
+# wrist comes down in front of it (seen from the B03 camera, south) and her kojiri cuts it (kote); the wrist is knocked
+# out to its right, the axe off its line, and it is back on the old raise by 474 (E_RAISE at 480, B04 unchanged).
+# Arms and axe only (pelvis / legs as before: the knee tap at 470 is unchanged). MUTE is on 3s here: 444-456 has only 4
+# drawings before the hit (B02 is not touched); 6 after it.
+B03_CHOP = (444, 474)
+B03_CHOP_ARMS = [
+    (450, dict(lh=(0.22, 0.05, 1.55), lh_dir=(0.3, -0.3, 0.9), **axe_hand((0.45, -0.05, 1.80), (0.15, -0.45, 0.88), (0, 1, 0)))),
+    (456, dict(lh=(0.02, 0.55, 1.42), lh_dir=(0.1, 0.6, 0.8), **axe_hand((0.14, 0.52, 1.55), (0.0, 0.45, 0.89), (0, 1, 0)))),
+    (462, dict(lh=(0.05, 0.48, 1.30), lh_dir=(0.4, 0.5, 0.75), **axe_hand((0.50, 0.50, 1.32), (0.70, 0.30, 0.65), (0, 1, 0)))),
+]
+
+
 def enemy_pose_g(g):
     """-> (pose, axe mode 'hand'|'embed'|'flight'|'gone')"""
     face_s = 180.0
@@ -328,7 +345,14 @@ def enemy_pose_g(g):
         stp = track_scalar([(396, B01_STEP), (432, 0.0)], g)
         return eb(e_sweep(195.0, B01_H, B01_R), M_STAND + V((0, -stp, 0)), face_s), "hand"
     if g < 492:                                     # B03: raises the axe for a chop
-        return track([(444, eb(e_sweep(195.0, B01_H, B01_R), M_STAND, face_s), "io"), (480, eb(E_RAISE, M_STAND, face_s), "io")], g), "hand"
+        orig = [(444, eb(e_sweep(195.0, B01_H, B01_R), M_STAND, face_s), "io"), (480, eb(E_RAISE, M_STAND, face_s), "io")]
+        if B03_CHOP[0] < g < B03_CHOP[1]:            # v4.2 (main window, option B): the kojiri cuts the wrist mid-chop
+            keys = [(B03_CHOP[0], track(orig, B03_CHOP[0]), "io")]
+            for h, arms in B03_CHOP_ARMS:
+                keys.append((h, dict(track(orig, h), **arms), "io"))
+            keys.append((B03_CHOP[1], track(orig, B03_CHOP[1]), "io"))
+            return track(keys, g), "hand"
+        return track(orig, g), "hand"
     if g < 540:                                     # B04: chop lands at 498, held while she runs up the haft
         p = track([(492, eb(E_RAISE, M_STAND, face_s), "in"), (498, eb(E_CHOP, M_STAND, face_s), "out"), (528, eb(E_CHOP, M_STAND, face_s), "io"),
                    (539, eb(E_STAND_HEAD, M_STAND, face_s), "io")], g)
@@ -438,7 +462,8 @@ def enemy_surface(part, g, centre_local, from_w, gap=0.002):
 # v4.2 (main window, contact scan): windows where the club is turned about her hand so it keeps off MUTE (club_fix.py);
 # the taps listed touch only their target part
 CLUB_WINDOWS = {"B03": (444, 492, lambda h: form(b03(h), h), {456: {"r_forearm"}, 470: {"r_shin", "r_thigh"}}),
-                "B04": (492, 510, lambda h: form(b04(h), h), {}, True)}   # (B04: the run ends in the tap pose at 510)
+                "B04": (492, 510, lambda h: form(b04(h), h), {}, True),   # (B04: the run ends in the tap pose at 510)
+                "B04F": (514, 522, lambda h: form(b04(h), h), {})}         # v4.2: start of the flip, club off her forearm
 _CLUB_TURN = {}
 CLUB_REPORT = {}
 
@@ -466,14 +491,20 @@ def club_fixed(win, g, p):
 
 _TAP = {}
 TAP_REPORT = {}
+TAP_VIEW = {}
+TAP_DEBUG = None                                    # a list: every tap candidate tried (diagnostics)
+TAP_CHECK = {"r_forearm": ("r_forearm", "r_hand"), "r_shin": ("r_thigh", "r_shin"), "axe": ("axe",)}   # contacts12's parts
 
 
-def tap_pose(part, g_tap, centre_local, pos0, frame_pose, ts=(1.0, 0.85, 0.7, 0.55), also=(), phis=range(-90, 91, 10)):
+def tap_pose(part, g_tap, centre_local, pos0, frame_pose, ts=(1.0, 0.85, 0.7, 0.55), also=(), phis=range(-90, 91, 10), view=None):
     """Kojiri tap on MUTE's `part` at g_tap: club_strike with reach 0.78 at the part's surface (seen from her shoulder),
     her base turned about the target by the smallest angle (0, +-10 .. +-60 deg) for which the club touches only that
     part (in <= 5 mm, off <= 10 mm) and stays off every other MUTE part (>= 2 mm; the hand and the haft sit next to
     the wrist, the shin next to the knee). The point may also move up the forearm / thigh (t = 1 .. 0.55)."""
     import club_fix
+    import contact_depth as CD
+    import models
+    HD_, ED_ = models.hero_defs(), models.enemy_defs()
     key = (part, g_tap)
     if key in _TAP:
         return dict(_TAP[key])
@@ -485,15 +516,39 @@ def tap_pose(part, g_tap, centre_local, pos0, frame_pose, ts=(1.0, 0.85, 0.7, 0.
         c = _emats(g_tap)[part] @ cl
         off = Matrix.Rotation(math.radians(phi), 3, "Z") @ V((pos0.x - c.x, pos0.y - c.y, 0.0))
         pos = V((c.x + off.x, c.y + off.y, 0.0))
+        if in_stairs(pos):                              # v4.2: never a stance on the haiden stairs
+            continue
         for gap in (0.005, 0.015, 0.025, 0.035):
             sh = anim.base_matrix(hb(frame_pose, pos, yaw_to(pos, c))) @ (V((0.18, 0.0, 1.30)) * HERO.k)
             tgt = enemy_surface(part, g_tap, tuple(cl), sh, gap=gap)
             p = club_strike(tgt, pos, yaw_to(pos, c), frame_pose, reach=0.78)
-            dep = club_fix.club_depths(solve(HERO, p, ("hand",))[0]["sword"], em)
+            segs = solve(HERO, p, ("hand",))[0]
+            dep = club_fix.club_depths(segs["sword"], em)
             allowed = {part, *also}
             tap = max([v for q, v in dep.items() if q in allowed] or [-9.0])
             other = max([v for q, v in dep.items() if q not in allowed] or [-9.0])
-            if -0.010 <= tap <= 0.005 and other <= -0.002:
+            # v4.2 (main window): touching by the acceptance measure (mesh overlap or <= 10 mm, the parts it checks),
+            # <= 5 mm in, off every other MUTE part, and not through her own body
+            if TAP_DEBUG is not None:
+                TAP_DEBUG.append((g_tap, phi, t, gap, round(tap, 4), round(other, 4),
+                                  round(club_fix.tap_gap(segs["sword"], TAP_CHECK.get(part, (part,)), em), 4), club_fix.self_clip(segs)))
+            if other > -0.002:
+                continue
+            tg = club_fix.tap_gap(segs["sword"], TAP_CHECK.get(part, (part,)), em)
+            if tg > 0.010 or tg <= 0.0:                 # v4.2: a near touch (0-10 mm), not into the part - the
+                continue                                # sampled depth can miss a shallow overlap (the scan found 6.5 mm)
+            tap = max(CD.depth("hero_scabbard", HD_["hero_scabbard"], segs["sword"], "enemy_" + q, ED_["enemy_" + q], em[q])
+                      for q in TAP_CHECK.get(part, (part,)) if q in em)       # mesh depth, as scene_contacts measures it
+            if tap <= 0.003 and not club_fix.self_clip(segs):     # 2 mm under the 5 mm limit (the scan samples finer)
+                if view is not None:                    # v4.2 (main window): the contact is seen in the shot
+                    hm = {"hero_" + k: m for k, m in segs.items() if k != "sword"}
+                    hm.update({k: m for k, m in xiyin.extras(segs, p, segs["sword"], p.get("hair", 0.0)).items()
+                               if k.startswith("hero_")})
+                    vw = club_fix.tap_view(hm, segs["sword"], TAP_CHECK.get(part, (part,)), em,
+                                           view[0](segs["pelvis"].translation), view[1])
+                    if not (vw[0] and vw[1] >= view[2] and vw[2] >= 1):
+                        continue
+                    TAP_VIEW[key] = {"ray_unblocked": vw[0], "scabbard_px": vw[1], "part_px": vw[2], "contact_px": vw[3]}
                 best = (p, (phi, t), gap, tap, other)
                 break
         if best:
@@ -507,6 +562,14 @@ def tap_pose(part, g_tap, centre_local, pos0, frame_pose, ts=(1.0, 0.85, 0.7, 0.
     return dict(best[0])
 
 
+STAIRS = (0.9, 4.5)          # build.SHRINE stairs_x, stairs_y0: the haiden's central stairs, |x| <= 0.9, y >= 4.5
+
+
+def in_stairs(pos, margin=0.35):
+    """v4.2 (contact scan): a stance whose body (~0.35 m round her base) would stand in the haiden's central stairs."""
+    return abs(pos.x) < STAIRS[0] + margin and pos.y > STAIRS[1] - margin
+
+
 def b03_arc(pos_w, pos_k, t):
     """v4.2: stances between the taps go round MUTE on an arc (angle interpolated about its pelvis, 0.15 m further out
     than the farther tap stance) - the taps now come from different sides of it."""
@@ -516,8 +579,15 @@ def b03_arc(pos_w, pos_k, t):
     aa, ab = math.atan2(a.y, a.x), math.atan2(b.y, b.x)
     d = (ab - aa + math.pi) % (2 * math.pi) - math.pi
     r = max(a.length, b.length) + 0.15
-    an = aa + d * t
-    return c + V((math.cos(an), math.sin(an), 0.0)) * r
+
+    def pt(dd, s):
+        an = aa + dd * s
+        return c + V((math.cos(an), math.sin(an), 0.0)) * r
+    if any(in_stairs(pt(d, s / 20.0)) for s in range(21)):          # v4.2: round the other side, off the haiden stairs
+        d2 = d - math.copysign(2 * math.pi, d)
+        if not any(in_stairs(pt(d2, s / 20.0)) for s in range(21)):
+            d = d2
+    return pt(d, t)
 
 
 def b03_mid(pos_w, pos_k):
@@ -541,11 +611,15 @@ def b03(g):
     # v4.2 (main window, contact scan): the taps were struck with the middle of the club, which went on through MUTE's
     # wrist / thigh into its other arm and hips. Now the kojiri meets the part's surface; her stance turns about the
     # target by the smallest angle that leaves the club clear of everything else (tap_pose).
-    k1 = tap_pose("r_forearm", 456, (0, 0, -ENEMY.forearm * 0.85), pos_w, dict(CLUB_HOLD, pel=(0, 0.10, 0.74), spine=(-18, 0, -20)))
+    k1 = tap_pose("r_forearm", 456, (0, 0, -ENEMY.forearm * 0.85), pos_w,
+                  dict(CLUB_HOLD, pel=(0, 0.10, 0.74), spine=(-18, 0, -20), head=(15, -30, 0)),
+                  phis=range(-180, 180, 10), ts=(1.0, 0.85, 1.15, 0.7, 0.55, 0.4, 0.3),   # v4.2: head off the club line
+                  view=(lambda pel: anim.cam_matrix(anim.look(pel + V((0.6, -3.0, 0.70)), pel.lerp(V((0, 4.4, 1.2)), 0.45), 32)),
+                        32, 30))                # the B03 camera (camera_state): contact seen, >= 30 scabbard px round it
     # (MUTE's kusazuri - the tassets of its pelvis mesh - hang over the knee all round: the kojiri meets the top of the
     # shin just under them)
-    k2 = tap_pose("r_shin", 470, (0, 0, -ENEMY.shin * 0.12), pos_k, dict(CROUCH_A, rh_on_hilt=0), ts=(1.0, 1.5, 2.0, 2.5),
-                  also=("r_thigh",), phis=range(-120, 121, 10))
+    k2 = tap_pose("r_shin", 470, (0, 0, -ENEMY.shin * 0.12), pos_k, dict(CROUCH_A, rh_on_hilt=0), ts=(1.0, 1.5, 2.0, 2.5, 0.8, 3.0),
+                  also=("r_thigh",), phis=range(-180, 180, 10))
     pos_w = V(k1["base"][:2] + (0.0,))
     pos_k = V(k2["base"][:2] + (0.0,))
     k3 = hb(CLUB_HOLD, pos_k + V((0.3, -0.5, 0)), yaw)
@@ -563,7 +637,7 @@ def haft_line(g):
     return a, b, m
 
 
-B03_FOOT = {455: ("rf", (0.018, 0.0, 0.0))}        # frame -> (foot key, world offset m): out of the block face at x = 0.9
+B03_FOOT = {465: ("lf", (0.02, 0.04, 0.0))}        # frame -> (foot key, world offset m): off the corner of the stone block to her south-west
 B07_PUSH = {606: (-0.0306, -0.0177, 0.0354), 607: (-0.0306, -0.0177, 0.0354)}   # base offset (m), searched
 B04_R_POLE = (0.4, 0.9, 0.2)                     # right knee direction (her frame) while she runs up the haft: forward, a little out and up (keeps the leg off the haft)
 B04_RUN_LIFT = 0.0                                 # m: her body raised while she runs up the haft
@@ -575,7 +649,7 @@ B04_TAP = dict(spine=(0, 0, 30), head=(-10, 0, 40))  # frame-pose overrides for 
 B04_FLIP_HAND = (0.45, 0.30, 0.95)                   # right hand held out in the tucked flip (sword clear of the upper arm)
 
 
-def b04(g):
+def b04(g, raw=False):
     yaw = 0.0
     a, b, m = haft_line(501)
     foot = a.lerp(b, 0.35) + V((0, 0, 0.035 + B04_FOOT_LIFT[0]))
@@ -596,40 +670,84 @@ def b04(g):
             p["rk_pole"] = B04_R_POLE
         inv = anim.base_matrix(p).inverted()
         rf = inv @ foot
+        # v4.2 (main window): the planted sole follows the haft's 51 deg slope a little (toe up 15 % of it, ~8 deg) and is
+        # brought down onto it (feet_on_haft) - a flat sole had its toe 6 mm in; more tilt puts the ankle out of reach
         p["rf"] = (rf.x / HERO.k, rf.y / HERO.k, rf.z / HERO.k, -6)
+        p["rf_pitch"] = B04_RF_PITCH * math.degrees(math.atan2(up.z, math.hypot(up.x, up.y)))
         lf = inv @ (foot + up * (0.32 + 0.20 * k) + V((0.0, 0.0, 0.05 + B04_FOOT_LIFT[1] - B04_FOOT_LIFT[0])))
         p["lf"] = (lf.x / HERO.k, lf.y / HERO.k, lf.z / HERO.k, 10)
-        return feet_on_haft(p, g)
+        return p if raw else feet_on_haft(p, g)
     return b04_air(g, a, b, foot, up, yaw_run, run0)
 
 
 _FEET_HAFT_GEO = {}
 
 
+_HAFT_RF = {}
+B04_RF_PITCH = float(os.environ.get("B04_RF_PITCH", "0.15"))  # share of the 51 deg haft slope the planted right sole follows (toe up)
+
+
 def feet_on_haft(p, g):
     """v4.2 (contact scan): the soles stand on the round, sloping haft (<= 5 mm in) instead of 13-20 mm in it, and the
-    left leg keeps off MUTE's hands on the haft: a foot target is raised by the measured depth (both ways, as the scan
-    measures it) + 3 mm, up to 6 passes."""
+    left leg keeps off MUTE's hands on the haft: a foot target is raised just enough (bisection) for the measured depth
+    (both ways, as the scan measures it) to be <= 0.5 mm."""
     import contact_depth as CD
     import models
     hd, ed = models.hero_defs(), models.enemy_defs()
     em = _emats(g)
     parts = ("axe", "r_hand", "r_forearm")
-    for _ in range(6):
-        segs = solve(HERO, p, ("hand",))[0]
-        inv = anim.base_matrix(p).inverted()
-        moved = False
-        for key, names in (("rf", ("r_foot",)), ("lf", ("l_foot", "l_shin"))):
-            dmax = max(CD.depth("hero_" + n, hd["hero_" + n], segs[n], "enemy_" + q, ed["enemy_" + q], em[q])
-                       for n in names for q in parts)
-            if dmax > 0.0005:
-                f = p[key]
-                w = anim.base_matrix(p) @ (V(f[:3]) * HERO.k) + V((0.0, 0.0, dmax + 0.003))
-                l = inv @ w
-                p[key] = (l.x / HERO.k, l.y / HERO.k, l.z / HERO.k, f[3])
-                moved = True
-        if not moved:
-            break
+    def dmax(q, key, names):
+        segs = solve(HERO, q, ("hand",))[0]
+        ps = ("axe",) if key == "rf" else parts         # v4.2: the planted right sole is lifted off the haft only
+        return max(CD.depth("hero_" + n, hd["hero_" + n], segs[n], "enemy_" + r, ed["enemy_" + r], em[r])
+                   for n in names for r in ps)
+
+    def raised(q, key, z):
+        f = q[key]
+        M = anim.base_matrix(q)
+        l = M.inverted() @ (M @ (V(f[:3]) * HERO.k) + V((0.0, 0.0, z)))
+        out = dict(q)
+        out[key] = (l.x / HERO.k, l.y / HERO.k, l.z / HERO.k, f[3])
+        return out
+
+    def need(q, key, names):
+        d0 = dmax(q, key, names)
+        if d0 <= 0.0005:
+            if key != "rf":
+                return 0.0
+            # v4.2: the planted right sole is also brought DOWN onto the haft (it floated 23 mm above it once its toe
+            # followed the slope): the lowest offset (>= -4 cm) that keeps it <= 0.5 mm in
+            lo, hi = -0.04, 0.0
+            if dmax(raised(q, key, lo), key, names) <= 0.0005:
+                return lo
+            for _ in range(8):
+                mid = 0.5 * (lo + hi)
+                if dmax(raised(q, key, mid), key, names) > 0.0005:
+                    lo = mid
+                else:
+                    hi = mid
+            return hi
+        lo, hi = 0.0, d0 + 0.003
+        while dmax(raised(q, key, hi), key, names) > 0.0005 and hi < 0.08:
+            lo, hi = hi, hi * 2.0
+        for _ in range(8):
+            mid = 0.5 * (lo + hi)
+            if dmax(raised(q, key, mid), key, names) > 0.0005:
+                lo = mid
+            else:
+                hi = mid
+        return hi
+
+    # v4.2 (main window): raise a foot target only as far as needed (bisection to <= 0.5 mm in) - adding the measured
+    # depth + 3 mm per pass overshot to a 13.6 mm gap above the haft. The planted right foot gets one lift for the
+    # whole run (the largest any frame needs), so it does not slide on the haft; the stepping left foot per frame.
+    if "rf" not in _HAFT_RF:
+        _HAFT_RF["rf"] = max(need(b04(h, raw=True), "rf", ("r_foot",)) for h in range(501, 510))
+    if _HAFT_RF["rf"] != 0.0:
+        p = raised(p, "rf", _HAFT_RF["rf"])
+    z = need(p, "lf", ("l_foot", "l_shin"))
+    if z > 0.0:
+        p = raised(p, "lf", z)
     return p
 
 
@@ -736,7 +854,8 @@ def b16(g):
     pos = V((H_B16.x, H_B16.y + 0.55, 0.0))
     # v4.2 (main window, contact scan): the kojiri went 27 mm into the haft (reach 0.80 to its axis); it now meets the
     # haft's surface (tap_pose: <= 5 mm in, clear of MUTE's hand just below)
-    lunge = tap_pose("axe", 1038, tuple(axe_world(1038).inverted() @ haft_pt), pos, LUNGE_B, ts=(1.0,))
+    lunge = tap_pose("axe", 1038, tuple(axe_world(1038).inverted() @ haft_pt), pos, LUNGE_B, ts=(1.0, 0.8, 1.2, 0.6, 1.4),
+                     phis=range(-180, 180, 10))
     # the kojiri springs back off the haft: she settles out of the lunge (body back / up, arm and club unchanged in her frame)
     recover = dict(lunge)
     b0 = V(lunge["base"])
@@ -847,6 +966,30 @@ def props(g, layer_off=None):
 
 
 # ----------------------------------------------------------------------------- state
+# v4.2 (main window, option B): frames where her body AND tail were still inside a 1s run (whole-body dead frames) get a
+# moving hold - the pelvis settles 5 mm and the chest leans 1.5 deg, eased over the hold, so every frame moves a little
+MOVING_HOLD = ((361, 369), (378, 386), (539, 539), (604, 605), (1052, 1055))
+
+
+# v4.2 (de-AI item 4): B01's ear pin-back started on the same frame as her body (370); the ears now lead it by 3 frames
+EAR_LEAD = {(360, 396): 3}
+EAR_OVERSHOOT = {370: -6.0, 371: -3.0}               # deg: -40 at 369, -46, -43, back to -40 at 372 (her body holds 371-372)
+
+
+def moving_hold(g, hpose):
+    for a, b in MOVING_HOLD:
+        if a <= g <= b:
+            s = (g - a + 1) / float(b - a + 2)
+            s = s * s * (3 - 2 * s)
+            hp = dict(hpose)
+            px, py, pz = hp["pel"]
+            hp["pel"] = (px, py, pz - 0.005 / HERO.k * s)
+            sp = tuple(hp.get("spine", (0.0, 0.0, 0.0)))
+            hp["spine"] = (sp[0] + 1.5 * s, sp[1], sp[2])
+            return hp
+    return hpose
+
+
 _CS = {}
 
 
@@ -860,6 +1003,13 @@ def char_state(g):
     hpose, sw, mode = hero_pose_g(sh)
     if lift:
         hpose = dict(hpose, sole_lift=lift)
+    hpose = moving_hold(g, hpose)
+    for (ea, eb_), k in EAR_LEAD.items():            # v4.2: the ears anticipate the body by k frames (design: 2-4)
+        if ea <= g < eb_:
+            ep_ = hero_pose_g(T.sample_frame(min(g + k, eb_ - 1)))[0]
+            hpose = dict(hpose, **{n: ep_[n] for n in ("ear_l", "ear_r", "ear_flat", "ear_ika") if n in ep_})
+            if g in EAR_OVERSHOOT:                  # pinned back early, they overshoot and settle while her body holds
+                hpose = dict(hpose, ear_l=hpose.get("ear_l", 0.0) + EAR_OVERSHOOT[g], ear_r=hpose.get("ear_r", 0.0) + EAR_OVERSHOOT[g])
     hsegs, hinfo = solve(HERO, hpose, sw)
     out = {}
     for k, m in hsegs.items():

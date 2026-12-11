@@ -102,7 +102,7 @@ for k, lab in (("B01_axe_nose", "B01 斧刃离鼻尖"), ("B03_wrist", "B03 鞘�
                ("B04_kojiri_helmet", "B04 鞘尾点头盔"), ("B07_backhand_hit", "B07 反手打中"), ("B08_pillar", "B08 撞柱"),
                ("B12_axe_clearance", "B12 离斧"), ("B16_kojiri_haft", "B16 鞘尾点斧柄")):
     x = v.get(k, {})
-    det = {"B01_axe_nose": f"{g(x, 'min_dist_m')} m @{g(x, 'frame')}", "B04_foot_on_haft": f"滑 {g(x, 'max_slide_m')} m，离柄 {g(x, 'max_gap_to_haft_m')} m",
+    det = {"B01_axe_nose": f"{g(x, 'min_dist_m')} m @{g(x, 'frame')}", "B04_foot_on_haft": f"滑 {g(x, 'max_slide_m')} m，离柄（压进为负）{min(x.get('signed_gap_mm_per_frame') or [0])}～{max(x.get('signed_gap_mm_per_frame') or [0])} mm",
            "B08_pillar": f"间隙 {g(x, 'min_gap_m')} m", "B12_axe_clearance": f"最近 {g(x, 'min_dist_m')} m",
            "B16_kojiri_haft": f"鞘尾到斧 {g(x, 'kojiri_to_axe_m')} m"}.get(k, f"相交={g(x, 'intersects')} @{g(x, 'frame')}")
     rows.append(f"{lab} {'✅' if x.get('pass') else '❌'} {det}")
@@ -130,7 +130,8 @@ L.append(f"| 9 | 拍数测量工具（新干净版） | {p(b) if b else '—'} |
          f"而画面里 MUTE 按自己的拍数（beat_enemy 列）换画、头发一拍二二次运动、移动镜头被对比法读成 1 |")
 cv = R.get("coverage", {})
 low = {k: x2.get("frames_below_10pct", [])[:5] for k, x2 in cv.get("cuts", {}).items() if x2.get("frames_below_10pct") and not x2.get("exempt")}
-L.append(f"| 10 | 构图 ≥10%（豁免 C05、C07、A01、B10） | {p(cv)} | " + "；".join(f"{k} {x2.get('min_pct')}%" + ("(豁免)" if x2.get("exempt") else "") for k, x2 in cv.get("cuts", {}).items()) + f"。低于 10%：{low or '无'} |")
+ex1 = "；".join(f"{f} 帧：{why}" for x2 in cv.get("cuts", {}).values() for f, why in (x2.get("exempt_frames") or {}).items())
+L.append(f"| 10 | 构图 ≥10%（豁免 C05、C07、A01、B10；单帧例外见右；判定：除豁免外全过） | {p(cv)} | " + "；".join(f"{k} {x2.get('min_pct')}%" + ("(豁免)" if x2.get("exempt") else "") for k, x2 in cv.get("cuts", {}).items()) + f"。低于 10%：{low or '无'}。单帧例外：{ex1 or '无'} |")
 a = R.get("audio", {})
 L.append(f"| 11 | 声音同步 | {p(a)} | 见下方 v4.1 声音（v4 的程序合成音轨已按 v4.1 删除，改为实录素材按动画实测帧对齐） |")
 cl = R.get("clean", {})
@@ -152,6 +153,48 @@ if am.get("items"):
 
 # ------------------------------------------------------------------ v4.1
 v41 = R.get("v41", {})
+L += ["拍数工具（第 9 项）这一轮的修改（主窗口意见 5）：C09 1396–1404（第 2 次顿帧后）测成 3 拍，是工具读错，动画是逐帧动的。"
+      "证据（v4.2b 工程逐帧实测，1396 → 1404）：骨盆每帧位移 36、2、1008、785、40、26、5、20、38 mm，身体矩阵逐帧最大变化 "
+      "1.655、0.069、3.174、1.950、1.682、0.101、0.769、1.136、1.823，没有一帧不动。原来的判据只比较“换画帧”和“停格帧”两组的中位数"
+      "（相差 25 % 就判 2 拍 / 3 拍），冲刺那两帧一下移动约 1 m，旁边几帧只有几毫米，就被读成每 3 帧一换。"
+      "新判据另加一条：每组 2 帧或 3 帧里，第一帧必须是这一组变化最大的帧，至少 76 % 的组做到才判 2 拍 / 3 拍"
+      "（`tools/beat_measure.py` 的 CONSIST）。在已知答案的段上：C10（真 2 拍）0.77、C15（真 3 拍）0.92；"
+      "误读的 B03 444–467 为 0.67，B04 492–509 为 0.67，B04 514–539 为 0.75，C09 1396–1404 为 0.67。"
+      "C10 和 B04 514–539 只差 0.02，余量小，各段的数值都写在 `beat_report_v41.json` 的 groups 里。"
+      "改后全片一致的段从 50/66 升到 54/66，C09 四次顿帧都能测出来。", "",
+      "律表“1 拍内停”（主窗口意见 6，选项丁）：v4 律表里有几段写 1 拍、她的身体却停住。v4.1 时旧尾巴每帧都在晃，把它盖住了；"
+      "尾巴改成跟随身体以后露了出来。尾巴还在动的帧，律表这一栏记成 1h（1 拍内停），并写原因；采样和动画仍按 1 拍，画面不变；"
+      "拍数检查和拍数工具按停格判。逐帧证据（尾尖每帧位移）：" + "；".join(
+          f"{x['frames'][0]}–{x['frames'][1]} {x['reason']}：{'、'.join(str(v) for v in x['tail_tip_mm_per_frame'])} mm"
+          + ("" if x.get("pass") else "（有不到 1 mm 的帧 ❌）") for x in R.get("beats", {}).get("holds_in_1s", [])) + "。"
+      "身体和尾巴都停了的帧（全身死帧）改成动态停顿（选项乙）：在停住的帧里骨盆平滑地沉 5 mm、胸口前倾 1.5°，逐帧都在动，衔接下一个动作。这些帧是 "
+      + "、".join(f"{a}–{b}" if a != b else f"{a}" for a, b in R.get("beats", {}).get("moving_holds", [])) +
+      "。B01 两段（等斧子横扫）原来打算记 1h，但这 18 帧里有 13 帧尾尖不到 1 mm（其中 10 帧为 0），在大远景里看不出在动，所以整段改成动态停顿。", "",
+      "B03 补查（主窗口：站位改动后）：" + (lambda b: "；".join(
+          f"{g} 帧接触点 {'看得见' if v['seen'] else '看不见 ❌'}（相机射线先打到 {v['first_hit_from_camera'] or '无遮挡'}，"
+          f"接触点周围 {v['window_px']} px 里鞘 / 她 {v['scabbard_and_her_px']} px、MUTE {v['mute_px']} px），构图 {v['coverage_pct']} %"
+          for g, v in b.get("taps", {}).items()) + "。她在 MUTE 的哪一边（B03 机位，骨盆）：" + "、".join(
+          f"{g} {'左' if v['she_is'] == 'left' else '右'}" for g, v in b.get("sides", {}).items()) +
+          f"；B02 / B03 / B04 同一边 = {b.get('same_side_B02_B03_B04')}。")(
+          json.load(open(os.path.join(O, "b03_check.json"), encoding="utf-8")) if os.path.exists(os.path.join(O, "b03_check.json")) else {}), "",
+      "MUTE 的手臂和斧子穿他自己（主窗口选甲：代理护甲的已知局限，标准是“B03 新动作不比原来明显多”）：" + (lambda a, b: (
+          lambda sa, sb: f"改动的 444–473 帧，看得见的交线（相机先看到的穿插线）改前 v4.2a {sa[0]} 对 / {sa[1]} 帧次 / {sa[2]} 个点，"
+          f"改后 {sb[0]} 对 / {sb[1]} 帧次 / {sb[2]} 个点；B03 全段（444–491）改前 {sa[3]} 帧次、改后 {sb[3]} 帧次。"
+          "原来的举斧（双手和斧子过头）本来就穿过头盔和角、手臂穿过固定在肩上的大袖；新动作把举斧改成扛到右肩上方，剩下的主要是手臂穿大袖。"
+          "每一对、每一帧见 `mute_check.json`（改后）和 `mute_check_v42a.json`（改前）；受影响的关键帧在 prompts 里注明按设定重绘护甲。")(
+          *[(len(w), sum(len(x) for x in w.values()), sum(sum(x.values()) for x in w.values()), sum(len(x) for x in d.get("visible_seam_points", {}).values()))
+            for d in (a, b) for w in [{k: {g: n for g, n in x.items() if 444 <= int(g) <= 473} for k, x in d.get("visible_seam_points", {}).items()
+                                       if any(444 <= int(g) <= 473 for g in x)}]]))(
+          *[json.load(open(os.path.join(O, f))) if os.path.exists(os.path.join(O, f)) else {} for f in ("mute_check_v42a.json", "mute_check.json")]), "",
+      "这一轮验收回退的修正（主窗口意见 1–4）："
+      "鞘尾点击（B03 手腕 456、膝 470，B16 斧柄 1038）的站位搜索改用验收的量法：鞘的网格离目标 0–10 mm、不压进去"
+      "（采样算深度会漏掉很浅的重叠，扫描量到过 6.5 mm），离 MUTE 其他部位 ≥ 2 mm，刀和鞘不穿她自己的身体，站位不上拝殿中央台阶。"
+      "结果：B03 手腕这一下站位绕目标转 70°、点在前臂 55 % 处，头偏开 30°（原来刀鞘从她头上扫过）；B03 膝这一下站位转 −100°；"
+      "两次之间绕 MUTE 的弧线改走不经过台阶的一侧。棍子的逐帧转角求解（B03、B04 跑上斧柄，新加 B04 514–521 翻越开头）"
+      "也排除穿她自己的角度，点击帧用同样的网格量法。"
+      "B04 踩斧柄：右脚整段用同一个抬高量（各帧需要的最大值），不再在斧柄上滑。"
+      "鞋底抬高只抬踩进地面的脚、踩进多深抬多少（空中的脚、本来在地面以上的脚不动）。"
+      "内阵地板抬高的结束帧从 1256 挪到 1257（C05 的 3 拍格上）。", ""]
 L += ["## 二、v4.1 第 8 节", "", "| 项目 | 结果 | 实测 |", "|---|---|---|"]
 hl = v41.get("halo", {})
 rings = "；".join(f"{r['ring']}（{'顺' if r['dir_seen_from_south'] == 'cw' else '逆'}时针）{r['half_speed_from']} 减半、{r['stopped_from']} 停、标记偏 {r['marker_deg_from_up_at_1308']}°" for r in hl.get("rings", []))

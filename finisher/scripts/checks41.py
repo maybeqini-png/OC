@@ -170,9 +170,23 @@ def ears(S):
     ear = ["hero_ear_l", "hero_ear_r"]
     tail = [n for n in S.LV if n.startswith("hero_tail")]
 
-    def change(names, a, b):
+    import act12                                    # v4.2: a moving hold (act12.MOVING_HOLD) is a hold, not the next action
+    mh = {g for a_, b_ in act12.MOVING_HOLD for g in range(a_, b_ + 1)}
+
+    def change(names, a, b, skip=()):
         for f in range(a + 1, b):
+            if f in skip:
+                continue
             if any(np.max(np.abs(S.M(n, f) - S.M(n, f - 1))) > 1e-5 for n in names):
+                return f
+
+    def change_rel(names, parent, a, b):
+        """v4.2: first frame where the ears move on the head (their own flick) - not just carried by a head that moves,
+        e.g. in a moving hold"""
+        def rel(n, f):
+            return np.linalg.inv(S.M(parent, f)) @ S.M(n, f)
+        for f in range(a + 1, b):
+            if any(np.max(np.abs(rel(n, f) - rel(n, f - 1))) > 1e-5 for n in names):
                 return f
 
     def tail_change(a, b):
@@ -185,8 +199,8 @@ def ears(S):
             prev = d
     rows = {}
     for cid, a, b in (("B01", 360, 396), ("B07", 600, 624), ("B16", 1008, 1056)):
-        fb = change(body, a, b)
-        fe = change(ear, a, b)
+        fb = change(body, a, b, mh)
+        fe = change_rel(ear, "hero_head", a, b)
         ft = tail_change(a, b)
         lead_frame = fe if fe is not None else ft          # ears are the measured signal (the tail sways on the beat grid)
         rows[cid] = {"body_first_change": fb, "ear_first_change": fe, "tail_first_change": ft,

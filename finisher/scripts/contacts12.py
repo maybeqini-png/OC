@@ -122,8 +122,26 @@ def measure(S, v3_axe_rest=None):
         p = S.wv("hero_r_foot", g)[idx]
         drift = max(drift, float(np.linalg.norm(p - p0)))
         gap = max(gap, S.bvh("enemy_axe", g).find_nearest(Vector(p))[3])
-    R["B04_foot_on_haft"] = {"frames": [f0, f1], "max_slide_m": round(drift, 4), "max_gap_to_haft_m": round(gap, 4),
-                             "pass": drift <= 0.01 and gap <= 0.01}
+    # v4.2 (main window): the distance to the haft is signed - in the haft negative (deepest penetration, both ways), off it
+    # positive (closest mesh-to-mesh distance, every vertex both ways); every frame within -5 .. +10 mm. The old unsigned
+    # number (one vertex's distance to the surface) read 9 mm for a vertex beside a toe that was 6 mm in.
+    import contact_depth as CD
+    import models
+    from mathutils import Matrix
+    hd, ed = models.hero_defs(), models.enemy_defs()
+    signed = []
+    for g in range(f0, f1 + 1):
+        tf, ta = S.bvh("hero_r_foot", g), S.bvh("enemy_axe", g)
+        if tf.overlap(ta):
+            d = -CD.depth("hero_r_foot", hd["hero_r_foot"], Matrix(S.M("hero_r_foot", g).tolist()),
+                          "enemy_axe", ed["enemy_axe"], Matrix(S.M("enemy_axe", g).tolist()))
+        else:
+            d = min(min(ta.find_nearest(Vector(p))[3] for p in S.wv("hero_r_foot", g)),
+                    min(tf.find_nearest(Vector(p))[3] for p in S.wv("enemy_axe", g)))
+        signed.append(round(1000 * d, 1))
+    R["B04_foot_on_haft"] = {"frames": [f0, f1], "max_slide_m": round(drift, 4), "signed_gap_mm_per_frame": signed,
+                             "unsigned_vertex_gap_m_old_measure": round(gap, 4),
+                             "pass": drift <= 0.01 and all(-5.0 <= s <= 10.0 for s in signed)}
     f = T.EV["b04_helmet"]
     hit, d = mesh_dist(S, ["hero_scabbard"], [n for n in ("enemy_head", "enemy_kuwagata") if n in S.LV], f)
     R["B04_kojiri_helmet"] = {"frame": f, "intersects": hit, "min_dist_m": round(d, 4), "pass": hit or d <= 0.01}

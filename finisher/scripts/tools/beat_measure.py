@@ -6,7 +6,8 @@ For every frame: is it a NEW drawing or a HOLD of the previous one?
 Per beat run (from the exposure sheet, or per cut when no sheet is given):
   card  : all frames black
   hold  : d stays at the noise floor
-  B=2/3 : d spikes every 2nd / 3rd frame (best phase), contrast = (mean_on - mean_off) / mean_on >= CONTRAST
+  B=2/3 : d spikes every 2nd / 3rd frame (best phase), contrast = (mean_on - mean_off) / mean_on >= CONTRAST,
+          and the on frame is the biggest change in >= CONSIST of the B-frame groups
   1     : changes every frame without a 2/3 pattern
 'slow' runs (v3 hit-stops at 0.01x) are expected to read as 'hold' (tiny sub-level motion).
 
@@ -25,6 +26,7 @@ from PIL import Image
 
 W, H = 320, 180
 CONTRAST = 0.25        # on/off contrast needed to call a 2s/3s pattern
+CONSIST = 0.76         # share of the B-frame groups whose first (on) frame is the group's biggest change (C10, a real 2s: 0.77; uneven 1s misread as 2s / 3s: <= 0.75)
 HOLD_LEVEL = 0.06      # mean abs diff (8-bit levels) under which a frame is a hold (encoder noise floor)
 
 
@@ -208,7 +210,12 @@ def classify_run(d, lum, idx):
             if len(on) == 0 or len(off) == 0 or on.mean() <= 0:
                 continue
             c = (np.median(on) - np.median(off)) / max(np.median(on), 1e-6)
-            if c > best[0] + 0.05:      # prefer the smaller beat unless the larger one is clearly better
+            # v4.2: a real 2s / 3s also has its new drawing as the biggest change inside each group of B frames;
+            # very uneven 1s spacing (a 1 m dash frame next to 2 mm frames) can pass the median test without that
+            groups = [dd[k:k + B] for k in range(ph, len(dd) - B + 1, B)]
+            cons = float(np.mean([int(np.argmax(q) == 0) for q in groups])) if groups else 0.0
+            info.setdefault("groups", {})[f"{B}s{ph}"] = [round(float(c), 3), round(cons, 2)]
+            if c > best[0] + 0.05 and cons >= CONSIST:      # prefer the smaller beat unless the larger one is clearly better
                 best = (c, B, ph)
     if best[0] >= CONTRAST:
         info.update(method="contrast", contrast=round(float(best[0]), 3), phase=best[2])
@@ -249,6 +256,10 @@ def main():
     out_runs = []
     for r in runs:
         idx = [i for i in range(n) if r["start"] <= film[i] < r["end"]]
+        if len(idx) == 1:                   # v4.2: a 1-frame run is one drawing - nothing to measure, fits any beat
+            out_runs.append({"cut": r.get("cut", ""), "frames": f"{film[idx[0]]}-{film[idx[0]]}", "expected": r["beat"],
+                             "measured": "1帧", "match": True, "off_grid_changes": [], "note": "1-frame run, not measurable"})
+            continue
         if len(idx) < 2:
             continue
         m, info = classify_run(d, lum, idx)
@@ -258,6 +269,8 @@ def main():
             ok = str(m) in (exp, "hold")
         elif exp in ("slow", "hold"):
             ok = m == "hold"
+        elif exp == "1h":                   # v4.2: her body holds inside a 1s run, the tail keeps moving in the mask
+            ok = str(m) in ("hold", "1")
         else:
             ok = str(m) == exp
         # drawings that change OFF the sheet's own grid (sample_frame unchanged but the image jumps)

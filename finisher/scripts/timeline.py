@@ -114,6 +114,25 @@ ACT12_SOUNDS = [
 SOUNDS = ACT12_SOUNDS + [(f + OFF, k, t) for f, k, t in C.SOUNDS] + [(600 + OFF, "amb", "higurashi returns (MUTE is dead)")]
 
 
+# v4.2 (main window, option D): her body holds while the run is on 1s and the tail keeps moving (>= 1 mm / frame at the
+# tip, measured in checks.json beats.holds_in_1s). The sheet marks these frames "1h" with the reason; sampling and the
+# animation stay on 1s. Holds where the tail had stopped too got a moving hold instead (act12.MOVING_HOLD).
+HOLDS_IN_1S = [
+    (535, 538, "B04 翻越后落地定住"),
+    (601, 603, "B07 反手打中后的冲击停顿"),
+    (607, 607, "B07 第二个冲击帧，和 606 同一个姿势（两个冲击帧连着停）"),
+    (829, 833, "B12 斧子砍进石板后，她半跪在画面边上不动"),
+]
+
+
+def hold_in_1s(g):
+    """-> the reason (str) if global frame g is a hold inside a 1s run, else None."""
+    for a, b, why in HOLDS_IN_1S:
+        if a <= g <= b:
+            return why
+    return None
+
+
 def cut_of(g):
     for c in CUTS:
         if c[1] <= g < c[2]:

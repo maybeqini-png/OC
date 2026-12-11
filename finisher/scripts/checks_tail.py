@@ -218,10 +218,12 @@ def measure(S, O):
                    "pass": on is not None and on <= 608 and full_end is not None and 851 <= full_end <= 854
                    and back is not None and 905 <= back <= 912 and dec}
     # 7 follow-through
+    import act12
+    MH_ = {g for a_, b_ in act12.MOVING_HOLD for g in range(a_, b_ + 1)}
     rows = {}
     for cid, (a, b, ev) in FOLLOW.items():
-        def bchg(g):
-            return g in bodyM and g - 1 in bodyM and np.max(np.abs(bodyM[g] - bodyM[g - 1])) > 1e-5
+        def bchg(g):                                # v4.2: moving-hold frames (act12.MOVING_HOLD) count as a hold
+            return g not in MH_ and g in bodyM and g - 1 in bodyM and np.max(np.abs(bodyM[g] - bodyM[g - 1])) > 1e-5
         bch = [g for g in range(a + 1, b) if bchg(g)]
         bstop = bch[-1]
         while any(bchg(g) for g in range(bstop + 1, bstop + 4)):        # the body has not stopped yet (continues <= 3 frames on)

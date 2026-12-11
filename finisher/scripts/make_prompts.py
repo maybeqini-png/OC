@@ -20,7 +20,7 @@ import seedance_plan as SP
 OUT = os.path.join(C.OUT, "prompts")
 SUN = (0.8384, -0.5038, 0.2079)
 
-BEAT_ZH = {1: "一拍一（on 1s）", 2: "一拍二（on 2s）", 3: "一拍三（on 3s）", "hold": "停格（止め）",
+BEAT_ZH = {1: "一拍一（on 1s）", 2: "一拍二（on 2s）", 3: "一拍三（on 3s）", "hold": "停格（止め）", "1h": "1 拍内停（身体停、尾巴动）",
            "slow": "顿帧：0.01 倍速微动（ヒットストップ，不是死帧）", "card": "文字卡"}
 
 HERO_A = ("XIYIN（1.40 m、约 5.5 头身的猫耳少女剑士：及腰的藏青长直发 #5067AB（暗部 #37487F），头顶两只猫耳和一根呆毛，"
@@ -292,6 +292,13 @@ def six(cid, c, s, e, focus=None, acts=None):
     return out
 
 
+def mute_note(f):
+    """v4.2 (main window): keyframes where mute_check.py saw MUTE's arms / axe go through its own armour (proxy limit)."""
+    p = os.path.join(C.OUT, "mute_check.json")
+    vis = set(json.load(open(p)).get("visible_frames", [])) if os.path.exists(p) else set()
+    return ["**MUTE 护甲**：MUTE 的大袖随上臂抬起，不被手臂穿过；头盔和角完整（白模里代理护甲被手臂、斧子穿过，重绘按设定画）。", ""] if f in vis else []
+
+
 def write_cut(cid, c):
     cut = [x for x in T.CUTS if x[0] == cid][0]
     s, e = cut[1], cut[2]
@@ -323,11 +330,11 @@ def write_cut(cid, c):
         for f, what in c["drawings"].items():
             layer = "bg" if c["kind"] == "video-bg" else "char"
             L += [f"## 关键帧重绘：{frame_label(f)} — {what}", "", f"输入：`keyframes_layers/{f:04d}_{cid}_{layer}.png`（参考：同名 _bg / _fx / _shadow / _ao / _pline-*，线稿 `passes/line`）。", "", f"**重绘规则**：{REPAINT}", ""]
-            L += six(cid, c, s, e, focus=what)
+            L += mute_note(f) + six(cid, c, s, e, focus=what)
         for f, what in c.get("extra", {}).items():
             L += [f"## 合成用小人物原画：{frame_label(f)} — {what}", "", f"输入：`keyframes_layers/{f:04d}_{cid}_char.png` ＋ `{f:04d}_{cid}_id.png`（ID：红=她，绿=MUTE，蓝=刀）。", "",
                   f"**重绘规则**：{REPAINT} 只画人物，背景留空（纯色），按 ID 蒙版的位置和大小合成。", ""]
-            L += six(cid, c, s, e, focus=what)
+            L += mute_note(f) + six(cid, c, s, e, focus=what)
     else:
         L += ["## 原画清单", ""] + [f"- {frame_label(f)}：{w}" for f, w in c["drawings"].items()]
         L += [f"- （效果／合成）{w}" for f, w in c.get("extra", {}).items()] + [""]
@@ -339,7 +346,7 @@ def write_cut(cid, c):
             kf = f if f in (T.CUTS and [x for x in [f]]) else f
             L += [f"## 原画重绘：{frame_label(f)} — {what}", "", f"输入：`keyframes_layers/{kf:04d}_{cid}_char.png`（若无此帧，用本 cut 首帧图层；参考 _bg / _fx / _shadow / _ao / _pline-*、线稿 `passes/line`）。", "",
                   f"**重绘规则**：{REPAINT}", ""]
-            L += six(cid, c, s, e, focus=what)
+            L += mute_note(f) + six(cid, c, s, e, focus=what)
     open(os.path.join(OUT, f"{cid}.md"), "w", encoding="utf-8").write("\n".join(L))
 
 

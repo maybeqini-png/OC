@@ -11,11 +11,13 @@ from PIL import Image, ImageDraw, ImageChops
 O = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 ROWS = [
     (74, "A02 74: soles raised 6.4 mm in this cut (feet were 6.4 mm in the ground, 12.6 px at 1920)"),
-    (455, "B03 455: right foot out of the side of the step block (10 mm in -> 1.4 mm)"),
+    (456, "B03 456: MUTE now chops - its wrist comes down in front and her kojiri cuts it (seen, 4.8 mm off); v4.2a: arm held up, club through it"),
+    (470, "B03 470: kojiri 5-8 mm off MUTE's shin (v4.2a: the club went through the thigh into the hips); stance turned -100 deg"),
     (502, "B04 502: right knee points forward-up, leg off the axe haft (25.6 mm in -> 0)"),
     (527, "B04 527: vault path keeps pelvis / chest >= 1 cm off the breastplate"),
     (632, "B08 632: back on the pillar at impact (<= 5 mm), tail no longer in the pillar"),
     (660, "B08 660: scabbard flat on the floor, sageo cord and beads on the floor, tail round her right side"),
+    (1038, "B16 1038: kojiri 0.8 mm off the haft, blade and scabbard clear of her right forearm (1038-1057)"),
     (1398, "C09 1398 (hit-stop): ahoge out of MUTE (38.8 mm in -> 0), hit-stop frames unchanged"),
     (1428, "C09 1428: hands / forearms / chest no longer through each other (1424-1431)"),
 ]

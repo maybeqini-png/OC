@@ -1,0 +1,90 @@
+{
+ "taps": {
+  "456": {
+   "part": "enemy_r_forearm",
+   "gap_mm": 4.8,
+   "contact_px": [
+    480,
+    123
+   ],
+   "first_hit_from_camera": "enemy_r_forearm",
+   "window_px": "15x15",
+   "scabbard_and_her_px": 45,
+   "sword_px": 0,
+   "mute_px": 180,
+   "seen": true,
+   "coverage_pct": 18.9,
+   "coverage_pass": true
+  },
+  "470": {
+   "part": "enemy_r_shin",
+   "gap_mm": 5.0,
+   "contact_px": [
+    552,
+    325
+   ],
+   "first_hit_from_camera": null,
+   "window_px": "15x15",
+   "scabbard_and_her_px": 59,
+   "sword_px": 0,
+   "mute_px": 108,
+   "seen": true,
+   "coverage_pct": 25.8,
+   "coverage_pass": true
+  }
+ },
+ "sides": {
+  "443": {
+   "her_x": 388,
+   "mute_x": -1932,
+   "both_in_frame": false,
+   "she_is": "n/a"
+  },
+  "444": {
+   "her_x": 462,
+   "mute_x": 494,
+   "both_in_frame": true,
+   "she_is": "left"
+  },
+  "456": {
+   "her_x": 411,
+   "mute_x": 541,
+   "both_in_frame": true,
+   "she_is": "left"
+  },
+  "462": {
+   "her_x": 328,
+   "mute_x": 617,
+   "both_in_frame": true,
+   "she_is": "left"
+  },
+  "470": {
+   "her_x": 326,
+   "mute_x": 654,
+   "both_in_frame": true,
+   "she_is": "left"
+  },
+  "491": {
+   "her_x": 364,
+   "mute_x": 596,
+   "both_in_frame": true,
+   "she_is": "left"
+  },
+  "492": {
+   "her_x": -446,
+   "mute_x": 677,
+   "both_in_frame": false,
+   "she_is": "n/a"
+  },
+  "495": {
+   "her_x": 10,
+   "mute_x": 628,
+   "both_in_frame": true,
+   "she_is": "left"
+  }
+ },
+ "b02_last_both_in_frame": null,
+ "b04_first_both_in_frame": 495,
+ "same_side_B02_B03_B04": true,
+ "pass": true
+}
