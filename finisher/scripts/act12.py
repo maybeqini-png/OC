@@ -250,7 +250,7 @@ def hero_pose_g(g):
         return form(hb(STAND_B, H_DODGE, y), g), ("sheath", 0.0), "waist"
     if g < 1056:                                    # B16: steps in, kojiri on the thinnest point of the haft (1038)
         p = b16(g)
-        if g >= 1029:                               # ears lead the body (body moves from 1032 on 2s)
+        if g >= (1021 if V5 else 1029):             # ears lead the body (v5: the hand closes at 1024)
             p["ear_l"] = p["ear_r"] = -22.0
         return form(p, g), ("hand",), "club"
     # B17: dashes back to the C01 start
@@ -264,7 +264,7 @@ def hero_pose_g(g):
 # Every blink comes right before a gaze shift or a head turn (A04 slow blink -> gaze up 186; A07 -> side glance 336;
 # B02 -> glance 405 and back 423; B05 -> side glance 552 / look back 555; B13 -> head up 861, turn 879, turn 921).
 # No blinks in B01 (E0, no blink), B07-B12 (E4) and from B14 on (E6 / E7). (first drawing, beat, kind)
-BLINKS12 = [(171, 3, "slow"), (327, 3, "norm"), (396, 3, "norm"), (414, 3, "norm"), (543, 3, "norm"),
+BLINKS12 = [(171, 3, "slow"), (327, 3, "norm"), (396, 3, "norm"), (414, 3, "norm"), (540, 1, "norm"), (547, 1, "norm"),   # v5: B05 blinks before each turn
             (852, 3, "norm"), (870, 3, "norm"), (912, 3, "norm")]
 B13_HEAD = [(852, KNEEL_A["head"]), (861, KNEEL_A["head"]), (867, TIE_HOLD["head"]), (879, TIE_HOLD["head"]),
             (897, TIE_WRAP["head"]), (921, TIE_WRAP["head"]), (930, TIE_PULL["head"]), (942, STAND_B["head"])]
@@ -698,7 +698,7 @@ def b04(g, raw=False):
         lw = foot + up * (0.32 + 0.20 * k) + V((0.0, 0.0, 0.05 + B04_FOOT_LIFT[1] - B04_FOOT_LIFT[0]))
         lf_yaw = 10.0
         if V5:      # v5 (main window b): the run's end is his hands - her left foot is planted on the back of his right hand
-            lw = eseg(g)["r_hand"].translation - up * 0.05 + V((0.0, 0.0, 0.12))   # knuckle end: the shin stays off the forearm
+            lw = eseg(g)["r_hand"].translation - up * 0.10 + V((0.0, 0.0, 0.13))   # knuckle end: the shin stays off the forearm
             lf_yaw = 75.0                                                  # the foot across his hand, not along the forearm
         lf = inv @ lw
         p["lf"] = (lf.x / HERO.k, lf.y / HERO.k, lf.z / HERO.k, lf_yaw if V5 else 10)
@@ -1284,7 +1284,7 @@ def v5_hero_keys():
     K[537] = hb(LAND_LOW, pl + sl * 0.05, y5)
     K[539] = hb(LAND_LOW, pl + sl * 0.09, y5)
     K[540] = hb(LAND_LOW, pl + sl * 0.12, y5)
-    K[542] = hb(LAND_ZAN, pl + sl * 0.14, y5)
+    K[542] = hb(LAND_LOW, pl + sl * 0.14, y5)                              # head still down: she blinks (540-543), then turns on 544
     K[544] = hb(LAND_ZAN, pl + sl * 0.15, y5)                              # low zanshin, held 544-551 (ears / tail move)
     base5 = pl + sl * 0.15
     K[552] = hb(dict(CROUCH_A, pel=(0, -0.04, 0.56)), base5.lerp(H_B05, 0.4), y5)   # rises on 3s and takes the half step back
@@ -1373,7 +1373,7 @@ def v5_nod(g, p):
 
 
 # ---- cameras: one camera move per drawing frame (on 1s); the characters stay on their drawings
-V5_HITS = {456: (0.003, 3), 470: (0.006, 4), 498: (0.008, 4), 510: (0.004, 3),
+V5_HITS = {456: (0.003, 4), 470: (0.006, 4), 498: (0.008, 4), 510: (0.004, 4),
            606: (0.020, 6), 632: (0.008, 4), 822: (0.006, 4), 1039: (0.010, 8)}    # shake from the hit frame: amp (frame width), frames
 V5_FREEZE = [(456, 459), (470, 473), (510, 514), (608, 611), (632, 635), (1039, 1042)]                                   # hit-stops: the camera holds with them
 
@@ -1454,7 +1454,7 @@ def cam_b04(t):
         ang = 12.0 - 204.0 * k
         # close while she is tucked over its shoulder (k 0.15-0.42), then wide round the west stone lantern
         # (x -2.3..-1.7, y 2.9..3.5) and in again for the landing
-        r = (2.70 - 0.8 * _lin(k, 0.0, 0.15) + 0.55 * _lin(k, 0.42, 0.55) - 0.05 * _lin(k, 0.78, 1.0))
+        r = (2.70 - 1.05 * _lin(k, 0.0, 0.15) + 0.80 * _lin(k, 0.42, 0.55) - 0.05 * _lin(k, 0.78, 1.0))
         dz = 0.95 + 0.55 * math.sin(math.pi * k) - 1.15 * k
     a = math.radians(ang)
     eye = V((pel.x, pel.y, pel.z + dz)) + V((math.cos(a) * r, math.sin(a) * r, 0.0))
@@ -1473,7 +1473,8 @@ def cam_b04(t):
     aim0 = V((pel.x, pel.y, 0.80)).lerp(V((0.0, 3.3, 1.2)), 0.30)         # her and the falling axe
     aim1 = pel + V((0, 0, 0.12))
     tgt = aim0.lerp(aim1, ease(_lin(t, 499, 505), "io"))
-    return anim.look(eye, tgt, 28)
+    zoom = ease(_lin(t, 514, 517), "io") - ease(_lin(t, 522, 526), "io")    # 28 -> 31.5 mm over the tuck (514-526)
+    return anim.look(eye, tgt, 28.0 * (1.0 + 0.125 * zoom))
 
 
 def v5_camera(g):
@@ -1507,7 +1508,7 @@ def v5_camera(g):
         a = math.radians(30 + 16 * k)      # her screen-left of MUTE; MUTE further right of her; the west lantern stays under the line to MUTE
         r = V((d.x * math.cos(a) - d.y * math.sin(a), d.x * math.sin(a) + d.y * math.cos(a), 0.0))
         tgt = V((pel.x, pel.y, 0.62)).lerp(mute, 0.18)                    # her whole figure, feet in
-        c = anim.look(V((pel.x, pel.y, 0.0)) + r * 3.1 + V((0, 0, 0.50)), tgt, 35)
+        c = anim.look(V((pel.x, pel.y, 0.0)) + r * 2.75 + V((0, 0, 0.50)), tgt, 35)
         hx, hy = _hand(t, 0.002)
     c["shift_x"] += sx + hx
     c["shift_y"] += sy + hy
@@ -1565,21 +1566,21 @@ def v5_camera_act2(g):
         elif t < 640:           # the pillar: low, beside it (hit-stop 632-634 frozen)
             p = _her(632)
             cc = anim.look(V((PILLAR.x + 1.25, PILLAR.y - 1.55, 0.45)), p + V((0, 0, 0.15)), 28)
-        elif t < 656:           # B08b: MUTE swung round by its own blow comes back, slow and heavy (insert)
+        elif t < 650:           # B08b: MUTE swung round by its own blow comes back, slow and heavy (insert)
             ch = char_state(t)[0]["enemy_chest"].translation
-            k = _lin(t, 640, 655)
+            k = _lin(t, 640, 649)
             cc = anim.look(ch + V((-1.3, -1.6, -0.9)) * (1.0 - 0.05 * k), ch + V((0, 0, 0.35)), 40)
         else:                   # B08c: she slides down the pillar; the camera tilts down with her, then holds and drifts
-            k = ease(_lin(t, 656, 664), "io")
+            k = ease(_lin(t, 650, 660), "io")           # (from 650: her tail lands on the floor in this shot, 651-671)
             p = _her(t)
-            eye = V((PILLAR.x + 1.6, PILLAR.y - 2.1, 0.85 - 0.35 * k)) + V((0.12, 0.0, 0.0)) * _lin(t, 664, 671)
-            cc = anim.look(eye, V((p.x, p.y, 0.95 - 0.55 * k)), 35)
+            eye = V((PILLAR.x + 1.25, PILLAR.y - 1.65, 0.80 - 0.30 * k)) + V((0.12, 0.0, 0.0)) * _lin(t, 660, 671)
+            cc = anim.look(eye, V((p.x, p.y, 0.50 - 0.20 * k)), 28)   # tail tip in frame from 651
     elif cid == "B09":          # the bead: follows the fragment's second bounce (680, 691), 0.1 w/s
         p0 = FRAG_REST[0]
         st = char_state(t)[0]
         fp = st["fx_frag_0"].translation if "fx_frag_0" in st else p0
         aim = p0.lerp(V(fp), 0.35) + V((0, 0, 0.03))
-        cc = anim.look(aim + V((0.42, -0.55, 0.20)), aim, 100)
+        cc = anim.look(aim + (V((0.42, -0.55, 0.20)) + V((-0.10, 0.06, 0.0)) * u) * (1.0 - 0.08 * u), aim, 100)   # drifts and pushes
     elif cid == "B10":          # POV push (as v4.2b) + her breathing (0.3 % of the frame height, ~23f); no handheld
         cc = dict(camera_state_v42(g))
         cc["shift_y"] += 0.0017 * math.sin(2 * math.pi * (g - 720) / 23.0)
@@ -1597,7 +1598,7 @@ def v5_camera_act2(g):
             if 822 <= t < 824:
                 cc["eye"] = cc["eye"] + V((0, 0, -0.07))
             if t > 830:         # the hold breathes: a very slow pull-out (she stays at the frame edge, in)
-                cc["lens"] = cc["lens"] - 2.0 * _lin(t, 831, 851)
+                cc["lens"] = cc["lens"] - 5.0 * _lin(t, 831, 851)
     elif cid == "B13":          # the slowest shot: a very slow drift round her
         cc = dict(camera_state_v42(g))
         cc["eye"] = cc["eye"] + V((0.18, -0.10, 0.0)) * u

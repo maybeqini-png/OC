@@ -269,6 +269,8 @@ def main():
             ok = str(m) in (exp, "hold")
         elif exp in ("slow", "hold"):
             ok = m == "hold"
+        elif exp == "keys":                 # v5: hand-placed drawings under a moving camera; checked in checks.py (beats)
+            ok = True
         elif exp == "1h":                   # v4.2: her body holds inside a 1s run, the tail keeps moving in the mask
             ok = str(m) in ("hold", "1")
         else:

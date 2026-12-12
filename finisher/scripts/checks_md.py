@@ -85,7 +85,7 @@ if tv:
           f"≥ 2 px 的镜头（{'、'.join(big) or '无'}）只在这些镜头里把鞋底抬 6.4 mm，重渲这些镜头（B04 501–509 踩斧柄的帧按斧柄实测深度另放，不抬）；"
           "其余镜头不到 2 px，不改，按 7 mm 验收。", "",
           "拍数检查（第一节第 3 项 beats、拍数工具）不计尾巴，和头发一样：尾巴是次级动作，按跟随规则（v2 第 5 节第 7 条）要比身体晚 2–4 帧停，"
-          "1 拍的跟随帧必然落在身体的 2 拍、3 拍网格之外；身体本身仍按律表拍数逐帧检查。", "",
+          "1 拍的跟随帧必然落在身体的 2 拍、3 拍网格之外；身体本身仍按律表拍数逐帧检查。v5 的按键定格段（keys：444–500、535–575、1030–1038）按她骨盆坐标读姿势，只许在画稿帧上变；鞘上的珠串跟头发、尾巴一样是次级摆动不计，袖口和鞘尾尘这类在世界里不动的辅助物体也不计（骨盆在滑，它们相对骨盆的读数会跟着变）。", "",
           f"放松形状（A06 260 帧）：前 2/3 与竖直方向 {g(sh, 'first_two_thirds_deg_from_vertical')}°；尾尖高 {g(sh, 'tip_height_m')} m（膝盖 {g(sh, 'knee_height_m')}、大腿中部 {g(sh, 'mid_thigh_height_m')}）；"
           f"尾尖离骨盆后表面 {g(sh, 'tip_behind_pelvis_back_m')} m，比最低点高 {g(sh, 'tip_higher_than_lowest_joint_m')} m（J 形）。"
           f"A03 摆动：横向 {g(sw_, 'lateral_range_m')} m，周期约 {g(sw_, 'period_s_estimate')} s，奇数帧变化 {len(g(sw_, 'changes_on_odd_frames', default=[]) or [])} 次（按 2 拍）。C15 尾尖动作 {tv.get('C15_tip_events')} 次。", ""]

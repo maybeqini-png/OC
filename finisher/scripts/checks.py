@@ -175,6 +175,18 @@ def grid_check(names, table, a_max=T.NFRAMES):
             if held:
                 row["holds_in_1s"] = held
             good = not static
+        elif bt == "keys":     # v5: hand-placed drawings; the root may glide (tsuke-PAN), so the pose is read
+            # relative to her pelvis and may change only on the authored drawing frames
+            drw = {g for g in range(a, b) if T.sample_frame(g) == g}
+            def relc(g):
+                P0, P1 = np.linalg.inv(GM["hero_pelvis"][g - 1]), np.linalg.inv(GM["hero_pelvis"][g])
+                ns = [n for n in names if n in GM and not n.startswith("hero_bead")              # beads: secondary swing
+                      and float(np.max(np.abs(GM[n][g] - GM[n][g - 1]))) > 1e-6]               # world-static helpers
+                return max([float(np.max(np.abs(P1 @ GM[n][g] - P0 @ GM[n][g - 1]))) for n in ns] or [0.0])
+            off = [g for g in frames if g not in drw and relc(g) > 1e-4]
+            row["drawings"] = len(drw)
+            row["changes_off_keys"] = off[:8]
+            good = not off
         elif bt == "hold":
             row["max_change_in_hold"] = max([chg_[g] for g in frames] or [0])
             good = row["max_change_in_hold"] <= 1e-6
@@ -282,7 +294,9 @@ R["contact"] = {"stand_max_foot_height_m": round(max(heights), 4), "stand_max_sl
 # ================================================================== 4. coverage (ID masks, FX hidden)
 cov = {}
 # v4.2 (main window): single-frame exception, listed with the cut exemptions in checks.md
-COVER_EXEMPT_FRAMES = {519: "B04 翻越最高点的 1 帧，实测 9.9%，比门槛低 0.1 个百分点；起因是 527 离胸甲 ≥ 1 cm 的修正改了翻越路线；"
+COVER_EXEMPT_FRAMES = {**{f: "B12 823-830: the cracks insert (v5, brief 5) - the slab only, nobody in it" for f in range(823, 831)},
+                       **{f: "B16 1042-1055: the camera goes up after the axe (v5) - they leave the frame on purpose" for f in range(1042, 1056)},
+                       519: "B04 翻越最高点的 1 帧，实测 9.9%，比门槛低 0.1 个百分点；起因是 527 离胸甲 ≥ 1 cm 的修正改了翻越路线；"
                             "v4.1 是 10.1%；B04 其余帧都 ≥ 10%"}
 for c in T.CUTS:
     if c[5] is None:
