@@ -203,13 +203,13 @@
    ]
   },
   "B07": {
-   "min": 0.983,
-   "median": 1.0,
+   "min": 0.678,
+   "median": 0.856,
    "below_40pct": []
   },
   "B08a": {
-   "min": 0.867,
-   "median": 0.9359999999999999,
+   "min": 0.617,
+   "median": 0.7975,
    "below_40pct": []
   },
   "B08b": {
@@ -635,8 +635,8 @@
   "B01": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
   "B02": "------------------------------------------------",
   "B06": "------------------------",
-  "B07": "LLLLLLLLLLLLLLLLLLLLLLLL",
-  "B08a": "LLLLLLLL--------",
+  "B07": "RRRRRRRRRRRRRRRRRLLLLLLL",
+  "B08a": "LLLLLLLLLLLLLLLL",
   "B08b": "----------",
   "B08c": "----------------------",
   "B09": "------------------------------------------------",
@@ -726,17 +726,17 @@
    "why": "helmet close-up, slow push through the silence"
   },
   "B07": {
-   "eye_path_m": 0.83,
-   "max_turn_deg_s": 422.2,
-   "moving_frames_frac": 0.83,
+   "eye_path_m": 3.67,
+   "max_turn_deg_s": 716.0,
+   "moving_frames_frac": 0.87,
    "pelvis_jitter_between_drawings_max": 0.0,
    "why": "her head and shoulders; shake on the hit, frozen hit-stop, follows her out 2f late"
   },
   "B08a": {
-   "eye_path_m": 2.76,
-   "max_turn_deg_s": 1595.1,
-   "moving_frames_frac": 0.53,
-   "pelvis_jitter_between_drawings_max": 0.0003,
+   "eye_path_m": 1.28,
+   "max_turn_deg_s": 746.2,
+   "moving_frames_frac": 0.8,
+   "pelvis_jitter_between_drawings_max": 0.0007,
    "why": "tethered on her flight, then low beside the pillar for the hit"
   },
   "B08b": {
@@ -1001,10 +1001,10 @@
   "470": 0.99,
   "498": 0.84,
   "505": 0.73,
-  "509": 0.8,
+  "509": 0.81,
   "510": 0.99,
   "562": 0.76,
-  "606": 0.69,
+  "606": 0.81,
   "632": 1.0,
   "1038": 0.97,
   "1040": 0.98

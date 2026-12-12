@@ -168,22 +168,22 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 9.045,
+   "floor": 9.067,
    "groups": {
     "2s0": [
-     0.125,
+     0.121,
      0.5
     ],
     "2s1": [
-     -0.143,
-     0.25
+     -0.137,
+     0.5
     ],
     "3s0": [
-     0.051,
+     0.048,
      0.33
     ],
     "3s1": [
-     -0.023,
+     -0.019,
      0.5
     ],
     "3s2": [
@@ -201,26 +201,26 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 10.948,
+   "floor": 11.466,
    "groups": {
     "2s0": [
-     0.048,
-     0.5
-    ],
-    "2s1": [
-     -0.051,
+     -0.183,
      0.25
     ],
+    "2s1": [
+     0.154,
+     0.5
+    ],
     "3s0": [
-     0.054,
-     0.67
+     -0.134,
+     0.33
     ],
     "3s1": [
-     -0.114,
-     0.0
+     0.225,
+     0.5
     ],
     "3s2": [
-     0.029,
+     -0.156,
      0.5
     ]
    },
@@ -234,9 +234,9 @@
    "measured": "hold",
    "match": true,
    "off_grid_changes": [],
-   "floor": 2.063,
+   "floor": 2.182,
    "method": "spikes",
-   "threshold": 4.014,
+   "threshold": 4.227,
    "changed": 0
   },
   {
@@ -246,7 +246,7 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 18.661,
+   "floor": 18.68,
    "groups": {
     "2s0": [
      -0.01,
@@ -257,16 +257,16 @@
      0.6
     ],
     "3s0": [
-     0.131,
+     0.13,
      0.57
     ],
     "3s1": [
-     -0.124,
+     -0.117,
      0.33
     ],
     "3s2": [
-     -0.015,
-     0.67
+     -0.017,
+     0.5
     ]
    },
    "method": "contrast",
@@ -279,14 +279,14 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 15.618,
+   "floor": 15.603,
    "groups": {
     "2s0": [
-     0.157,
+     0.156,
      0.5
     ],
     "2s1": [
-     -0.187,
+     -0.185,
      1.0
     ]
    },
@@ -309,9 +309,9 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 1.981,
+   "floor": 1.982,
    "method": "spikes",
-   "threshold": 3.866,
+   "threshold": 3.867,
    "changed": 4,
    "phase": 0
   },
@@ -344,7 +344,7 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 5.054,
+   "floor": 6.876,
    "method": "contrast",
    "contrast": 0.0
   },
@@ -355,7 +355,7 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 5.495,
+   "floor": 9.973,
    "method": "contrast",
    "contrast": 0.0
   },
@@ -375,27 +375,27 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 6.471,
+   "floor": 17.435,
    "groups": {
     "2s0": [
-     -0.146,
+     -0.265,
      0.38
     ],
     "2s1": [
-     0.128,
-     0.71
+     0.21,
+     0.43
     ],
     "3s0": [
-     0.017,
-     0.6
-    ],
-    "3s1": [
-     0.11,
+     0.224,
      0.4
     ],
+    "3s1": [
+     0.021,
+     0.2
+    ],
     "3s2": [
-     -0.291,
-     0.5
+     -0.022,
+     0.25
     ]
    },
    "method": "contrast",
@@ -408,31 +408,31 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 4.084,
+   "floor": 4.085,
    "groups": {
     "2s0": [
-     0.147,
+     0.148,
      0.75
     ],
     "2s1": [
-     -0.172,
-     0.67
+     -0.174,
+     1.0
     ],
     "3s0": [
-     0.096,
+     0.08,
      1.0
     ],
     "3s1": [
-     -0.066,
+     -0.053,
      0.5
     ],
     "3s2": [
-     -0.172,
+     -0.18,
      0.5
     ]
    },
    "method": "contrast",
-   "contrast": 0.096
+   "contrast": 0.08
   },
   {
    "cut": "B08",
@@ -441,9 +441,9 @@
    "measured": "hold",
    "match": true,
    "off_grid_changes": [],
-   "floor": 2.233,
+   "floor": 2.258,
    "method": "spikes",
-   "threshold": 4.319,
+   "threshold": 4.364,
    "changed": 0
   },
   {
@@ -453,9 +453,9 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 1.03,
+   "floor": 1.039,
    "method": "spikes",
-   "threshold": 2.154,
+   "threshold": 2.169,
    "changed": 5,
    "phase": 0
   },
@@ -468,9 +468,9 @@
    "off_grid_changes": [
     650
    ],
-   "floor": 1.149,
+   "floor": 1.139,
    "method": "spikes",
-   "threshold": 2.369,
+   "threshold": 2.35,
    "changed": 1,
    "phase": 2
   },
@@ -490,9 +490,9 @@
     685,
     691
    ],
-   "floor": 0.547,
+   "floor": 0.543,
    "method": "spikes",
-   "threshold": 1.285,
+   "threshold": 1.277,
    "changed": 14,
    "phase": 0
   },
@@ -522,9 +522,9 @@
     768,
     771
    ],
-   "floor": 0.476,
+   "floor": 0.487,
    "method": "spikes",
-   "threshold": 1.157,
+   "threshold": 1.176,
    "changed": 18,
    "phase": 0
   },
@@ -548,10 +548,10 @@
    "measured": 1,
    "match": true,
    "off_grid_changes": [],
-   "floor": 0.633,
+   "floor": 1.978,
    "method": "spikes",
-   "threshold": 1.439,
-   "changed": 5,
+   "threshold": 3.861,
+   "changed": 7,
    "phase": 0
   },
   {
@@ -561,9 +561,9 @@
    "measured": 3,
    "match": false,
    "off_grid_changes": [],
-   "floor": 1.099,
+   "floor": 1.376,
    "method": "spikes",
-   "threshold": 2.279,
+   "threshold": 2.776,
    "changed": 1,
    "phase": 2
   },
@@ -574,9 +574,9 @@
    "measured": "hold",
    "match": true,
    "off_grid_changes": [],
-   "floor": 1.206,
+   "floor": 1.47,
    "method": "spikes",
-   "threshold": 2.471,
+   "threshold": 2.946,
    "changed": 0
   },
   {
@@ -586,9 +586,9 @@
    "measured": 3,
    "match": true,
    "off_grid_changes": [],
-   "floor": 0.462,
+   "floor": 0.456,
    "method": "spikes",
-   "threshold": 1.132,
+   "threshold": 1.12,
    "changed": 15,
    "phase": 0
   },
@@ -599,9 +599,9 @@
    "measured": "hold",
    "match": true,
    "off_grid_changes": [],
-   "floor": 0.425,
+   "floor": 0.433,
    "method": "spikes",
-   "threshold": 1.065,
+   "threshold": 1.079,
    "changed": 0
   },
   {
@@ -611,9 +611,9 @@
    "measured": 3,
    "match": true,
    "off_grid_changes": [],
-   "floor": 0.492,
+   "floor": 0.487,
    "method": "spikes",
-   "threshold": 1.185,
+   "threshold": 1.176,
    "changed": 10,
    "phase": 0
   },

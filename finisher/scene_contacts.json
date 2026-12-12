@@ -7,86 +7,12 @@
   "everything else": "0"
  },
  "status_counts": {
-  "已改": 126,
+  "已改": 128,
   "设计接触（限内）": 12,
   "看不见，不影响": 29,
-  "看得见，未改": 2,
   "斩击": 2
  },
- "visible_not_fixed": [
-  {
-   "her": "hero_l_foot",
-   "scene": "MUTE",
-   "kind": "other",
-   "limit_mm": 0.0,
-   "before": {
-    "frames": [
-     [
-      501,
-      509
-     ]
-    ],
-    "max_mm": 66.3,
-    "over_limit_frames": 9,
-    "visible_over_limit_frames": 0
-   },
-   "now": {
-    "frames": [
-     [
-      501,
-      509
-     ]
-    ],
-    "max_mm": 12.2,
-    "over_limit_frames": 9,
-    "visible_over_limit_frames": 1,
-    "visible_over_limit": [
-     [
-      501,
-      501
-     ]
-    ]
-   },
-   "status": "visible, not fixed",
-   "label": "看得见，未改"
-  },
-  {
-   "her": "hero_l_shin",
-   "scene": "MUTE",
-   "kind": "other",
-   "limit_mm": 0.0,
-   "before": {
-    "frames": [
-     [
-      501,
-      509
-     ]
-    ],
-    "max_mm": 38.2,
-    "over_limit_frames": 9,
-    "visible_over_limit_frames": 0
-   },
-   "now": {
-    "frames": [
-     [
-      508,
-      509
-     ]
-    ],
-    "max_mm": 13.9,
-    "over_limit_frames": 2,
-    "visible_over_limit_frames": 2,
-    "visible_over_limit": [
-     [
-      508,
-      509
-     ]
-    ]
-   },
-   "status": "visible, not fixed",
-   "label": "看得见，未改"
-  }
- ],
+ "visible_not_fixed": [],
  "feet_offset_px_per_cut": {
   "A01": {
    "px_1920": 0.0,
@@ -2126,25 +2052,8 @@
     "over_limit_frames": 9,
     "visible_over_limit_frames": 0
    },
-   "now": {
-    "frames": [
-     [
-      501,
-      509
-     ]
-    ],
-    "max_mm": 12.2,
-    "over_limit_frames": 9,
-    "visible_over_limit_frames": 1,
-    "visible_over_limit": [
-     [
-      501,
-      501
-     ]
-    ]
-   },
-   "status": "visible, not fixed",
-   "label": "看得见，未改"
+   "status": "fixed",
+   "label": "已改"
   },
   {
    "her": "hero_l_foot",
@@ -2624,25 +2533,8 @@
     "over_limit_frames": 9,
     "visible_over_limit_frames": 0
    },
-   "now": {
-    "frames": [
-     [
-      508,
-      509
-     ]
-    ],
-    "max_mm": 13.9,
-    "over_limit_frames": 2,
-    "visible_over_limit_frames": 2,
-    "visible_over_limit": [
-     [
-      508,
-      509
-     ]
-    ]
-   },
-   "status": "visible, not fixed",
-   "label": "看得见，未改"
+   "status": "fixed",
+   "label": "已改"
   },
   {
    "her": "hero_l_shin",

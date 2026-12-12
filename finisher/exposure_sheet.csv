@@ -1748,7 +1748,7 @@ frame,time_s,timecode,cut,act,beat,beat_enemy,sample_frame,enemy_sample_frame,ti
 1746,72.7500,01:12+18,C15,急 Kyu: the finisher,3,3,1746,1746,RUN,shrine,,,32,clean_act3,666,,3,yes
 1747,72.7917,01:12+19,C15,急 Kyu: the finisher,3,3,1746,1746,RUN,shrine,,,32,clean_act3,667,,3,yes
 1748,72.8333,01:12+20,C15,急 Kyu: the finisher,3,3,1746,1746,RUN,shrine,,,32,clean_act3,668,,3,yes
-1749,72.8750,01:12+21,C15,急 Kyu: the finisher,3,3,1749,1749,RUN,shrine,,,32,clean_act3,669,,3,yes
+1749,72.8750,01:12+21,C15,急 Kyu: the finisher,3,3,1749,1749,RUN,shrine,,C15_steps,32,clean_act3,669,,3,yes
 1750,72.9167,01:12+22,C15,急 Kyu: the finisher,3,3,1749,1749,RUN,shrine,,,32,clean_act3,670,,3,yes
 1751,72.9583,01:12+23,C15,急 Kyu: the finisher,3,3,1749,1749,RUN,shrine,,,32,clean_act3,671,,3,yes
 1752,73.0000,01:13+00,C16,急 Kyu: the finisher,3,3,1752,1752,RUN,shrine,dust settled; last light point shrinks,,85,clean_act3,672,,1,no

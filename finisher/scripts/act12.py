@@ -1566,13 +1566,14 @@ def v5_camera_act2(g):
             ctr = hd0
         else:
             hd = _her(max(611, t - (1 if t < 617 else 2)), "hero_head")
-            ctr = hd0.lerp(hd, ease(_lin(t, 611, 616), "io"))
+            ctr = hd0.lerp(hd, ease(_lin(t, 615, 621), "io"))    # the orbit centre stays put until 615: it passes clear of the haiden pillar
         th = math.radians(104.0 + 116.0 * k)                             # NNW of her -> SW of her
         rr = (1.75 - 0.08 * _lin(t, 600, 606)) if t < 611 else 1.67 + 0.55 * k
         eye = V((ctr.x + rr * math.cos(th), ctr.y + rr * math.sin(th), ctr.z + 0.04 + 0.22 * k))
         pel = _her(max(611, t - 2)) if t >= 611 else hd
         aim = (hd + V((0, 0, 0.05))).lerp(pel, ease(_lin(t, 616, 622), "io"))    # head (ears in) until 616, then her body and tail
-        cc = anim.look(eye, aim, 32)
+        lens = 32.0 - 8.0 * ease(_lin(t, 610, 613), "io") + 8.0 * ease(_lin(t, 618, 622), "io")   # 24 mm while she flies at the camera
+        cc = anim.look(eye, aim, lens)
         hx, hy = anim.handheld(t, 0.002)
     elif cid == "B08":
         if t < 632:             # B08a: tethered on her flight (her size held), from the south-west of her path
