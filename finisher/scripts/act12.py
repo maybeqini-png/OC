@@ -686,7 +686,8 @@ def b04(g, raw=False):
         # brought down onto it (feet_on_haft) - a flat sole had its toe 6 mm in; more tilt puts the ankle out of reach
         p["rf"] = (rf.x / HERO.k, rf.y / HERO.k, rf.z / HERO.k, -6)
         p["rf_pitch"] = B04_RF_PITCH * math.degrees(math.atan2(up.z, math.hypot(up.x, up.y)))
-        lf = inv @ (foot + up * (0.32 + 0.20 * k) + V((0.0, 0.0, 0.05 + B04_FOOT_LIFT[1] - B04_FOOT_LIFT[0])))
+        lw = foot + up * (0.32 + 0.20 * k) + V((0.0, 0.0, 0.05 + B04_FOOT_LIFT[1] - B04_FOOT_LIFT[0]))
+        lf = inv @ lw
         p["lf"] = (lf.x / HERO.k, lf.y / HERO.k, lf.z / HERO.k, 10)
         return p if raw else feet_on_haft(p, g)
     return b04_air(g, a, b, foot, up, yaw_run, run0)
@@ -1168,12 +1169,12 @@ FACE_S = 180.0
 GEDAN = hand_pose(pel=(0, -0.02, 0.70), spine=(-14, 0, 0), head=(10, 0, 0), lf=(-0.14, -0.20, 0, 15), rf=(0.13, 0.22, 0, -6),
                   lh_on_hilt=0, lh=(-0.28, 0.06, 0.72), lh_dir=(0, 0.4, -0.9), rh=(0.20, 0.30, 0.68), rh_dir=(0.05, 0.75, -0.66),
                   rh_up=(0, 0, 1))                                        # gedan: kojiri low between them, knees bent
-KOTE_ANTIC = dict(GEDAN, pel=(0, -0.06, 0.60), spine=(-20, 0, 12), head=(16, 0, -6), rh=(0.22, 0.16, 0.58),
-                  rh_dir=(0.15, 0.55, -0.82), lf=(-0.15, -0.26, 0, 18), rf=(0.12, 0.30, 0, -4))   # coiled: wrist turned down
+KOTE_ANTIC = dict(GEDAN, pel=(0, -0.06, 0.60), spine=(-20, 0, 12), head=(16, 0, -6), rh=(0.22, 0.16, 0.62),
+                  rh_dir=(0.15, 0.80, -0.50), lf=(-0.15, -0.26, 0, 18), rf=(0.12, 0.30, 0, -4))   # coiled: wrist turned down (kojiri off the slab)
 THRUST_ANTIC = dict(CROUCH_A, pel=(0, -0.10, 0.48), spine=(-26, 0, 18), head=(22, 0, -10), rh=(0.26, -0.02, 0.62),
                     rh_dir=(0.05, 0.95, 0.10), rh_up=(0, 0, 1))          # tsuki: club drawn back along the hip
-WAKI = dict(CROUCH_A, pel=(0, -0.06, 0.46), spine=(-30, 0, -8), head=(28, 0, 4), rh=(0.28, -0.06, 0.66),
-            rh_dir=(0.35, -0.80, -0.48), rh_up=(0, 0, 1), lh=(-0.30, 0.12, 0.60))   # waki-gamae: kojiri behind her right hip
+WAKI = dict(CROUCH_A, pel=(0, -0.06, 0.46), spine=(-30, 0, -8), head=(28, 0, 4), rh=(0.28, -0.06, 0.70),
+            rh_dir=(0.35, -0.90, -0.22), rh_up=(0, 0, 1), lh=(-0.30, 0.12, 0.60))   # waki-gamae: kojiri behind her right hip
 TSUGI_DRAW = dict(WAKI, pel=(0, -0.02, 0.52), lf=(-0.10, 0.02, 0, 10), rf=(0.12, 0.26, 0, -6))       # tsugi-ashi: rear foot drawn up
 TSUGI_STEP = dict(WAKI, pel=(0, 0.14, 0.50), spine=(-34, 0, -6), lf=(-0.14, -0.34, 0.04, 14), rf=(0.13, 0.46, 0, -6))
 BRACE = dict(WAKI, pel=(0, -0.04, 0.44), spine=(-24, 0, -20), head=(20, 0, 24))     # sideways out of the axe line, eyes on it
@@ -1215,7 +1216,7 @@ def v5_hero_keys():
     yk = yaw_to(pw, pk)
     c = eseg(462)["pelvis"].translation
     away = V((pk.x - c.x, pk.y - c.y, 0.0)).normalized()
-    pr = pk + away * 0.28                                                  # okuri-ashi back after the knee: one step out
+    pr = pk + V((0.10, -0.26, 0.0))                                        # okuri-ashi back after the knee, south-east (off the lantern)
     K = {}
     K[444] = hb(GEDAN, h0, y0)
     K[448] = hb(dict(GEDAN, rf=(0.13, 0.30, 0, -6)), h0.lerp(pw, 0.22), y0)          # okuri-ashi: front foot slides
@@ -1223,13 +1224,20 @@ def v5_hero_keys():
     K[453] = hb(KOTE_ANTIC, h0.lerp(pw, 0.70), y0 + 0.8 * (k1["yaw"] - y0))         # coiled, wrist turned down (held 2f)
     K[455] = mix(K[453], k1, 0.35)
     K[456] = k1                                                            # contact (held 456-458: hit-stop)
-    K[459] = dict(k1, spine=tuple(a + b for a, b in zip(k1["spine"], (-4, 0, 0))), head=tuple(a + b for a, b in zip(k1["head"], (6, 0, 0))))
-    K[462] = hb(dict(GEDAN, pel=(0, 0.04, 0.62)), b03_arc(pw, pk, 0.30), yaw_to(b03_arc(pw, pk, 0.30), pk))   # hiraki-ashi round it
-    K[464] = hb(dict(GEDAN, pel=(0, 0.02, 0.58)), b03_arc(pw, pk, 0.62), yaw_to(b03_arc(pw, pk, 0.62), pk))
-    K[466] = hb(THRUST_ANTIC, b03_arc(pw, pk, 0.86), yaw_to(b03_arc(pw, pk, 0.86), pk))   # tsuki drawn back (held 2f)
-    K[468] = mix(K[466], k2, 0.35)
+    fw1 = V((-math.sin(math.radians(k1["yaw"])), math.cos(math.radians(k1["yaw"])), 0.0))
+    rd = V(k1["rh_dir"]).normalized()
+    K[459] = dict(k1, base=tuple(V(k1["base"]) + fw1 * 0.12), spine=tuple(a + b for a, b in zip(k1["spine"], (-6, 0, -18))),
+                  head=tuple(a + b for a, b in zip(k1["head"], (8, 0, -10))), rh=tuple(a + b for a, b in zip(k1["rh"], (0.0, 0.04, 0.12))),
+                  rh_dir=tuple((rd + V((0, 0, 0.8))).normalized()))       # nuke: she passes through, the club carries on up
+    east = V((0.15, 0.0, 0.0))                                             # the arc kept off the west stone lantern's base
+    K[462] = hb(dict(GEDAN, pel=(0, 0.04, 0.62)), b03_arc(pw, pk, 0.30) + east, yaw_to(b03_arc(pw, pk, 0.30), pk))   # hiraki-ashi round it
+    K[464] = hb(dict(GEDAN, pel=(0, 0.02, 0.58)), b03_arc(pw, pk, 0.62) + east, yaw_to(b03_arc(pw, pk, 0.62), pk))
+    K[466] = hb(THRUST_ANTIC, b03_arc(pw, pk, 0.86) + east * 0.6, yaw_to(b03_arc(pw, pk, 0.86), pk))   # tsuki drawn back (held 2f)
+    K[468] = mix(K[466], k2, 0.25)
     K[470] = k2                                                            # contact (held 470-472)
-    K[473] = dict(k2, head=tuple(a + b for a, b in zip(k2["head"], (-8, 0, 0))))      # zanshin: eyes up to the helmet
+    helm = eseg(470)["head"].translation
+    K[473] = hb(dict(GEDAN, pel=(0, -0.02, 0.66), rh=(0.20, 0.30, 0.86), rh_dir=(0.05, 0.80, 0.60), head=(-6, 0, 0)),
+                pk + V((0.06, -0.12, 0.0)), yaw_to(pk, helm))                # zanshin: half a step out, kojiri up at the helmet
     K[476] = hb(dict(WAKI, pel=(0, -0.04, 0.50)), pk.lerp(pr, 0.75), yk)             # okuri-ashi back, sinking
     K[478] = hb(WAKI, pr, yk)                                              # deep knee bend (held 2f) while it raises the axe
     yf = yaw_to(pr, P_FRONT)
@@ -1353,7 +1361,8 @@ def _cam_t(g):
     return g
 
 
-V5_ROOT_HOLD = [(453, 455), (456, 459), (466, 468), (470, 473)]   # anticipation / hit-stop: the root holds too
+V5_ROOT_HOLD = [(453, 455), (456, 459), (466, 468), (470, 473),   # anticipation / hit-stop: the root holds too
+                (459, 462), (473, 476), (490, 492)]                   # last drawing before a cut: no travel into the next shot
 
 
 def root_continuous(g):
@@ -1366,9 +1375,12 @@ def root_continuous(g):
 def smooth_hero(g, part="hero_pelvis", w=2):
     """The camera follows her root (x, y: continuous on 1s) at her pelvis height, low-passed over +-w frames."""
     acc, ws = V((0, 0, 0)), 0.0
+    cuts = (444, 462, 476, 492, 540, 576)                  # the window stays inside the shot (no drift across a cut)
+    lo = max(c for c in cuts if c <= g)
+    hi = min(c for c in cuts if c > g) - 1
     for d in range(-w, w + 1):
         k = w + 1 - abs(d)
-        st, meta = char_state(min(max(g + d, 444), 575))
+        st, meta = char_state(min(max(g + d, lo), hi))
         b = meta["hero_pose"]["base"]
         acc += V((b[0], b[1], st[part].translation.z)) * k
         ws += k
@@ -1389,9 +1401,9 @@ def _hand(g, amp):
 
 
 def cam_b03a_at(pel, g):
-    """B03a (444-461): 50 mm from her right-front (east), eye 0.75 m; slow push-in 444-455."""
+    """B03a (444-461): 50 mm from the south-south-east, low; slow push-in 444-455."""
     e = min(1.0, max(0.0, (g - 444) / 11.0))
-    d = V((3.75, -1.10, 0.0)) * (1.0 - 0.08 * e)
+    d = V((0.75, -3.80, 0.0)) * (1.0 - 0.08 * e)                          # SSE: the kote contact is not hidden by its left hand
     wrist = V((-0.14, 3.97, 1.37))
     tgt = V((pel.x, pel.y, 0.62)).lerp(wrist, 0.30)                      # feet in frame: the okuri-ashi is part of the cut
     return anim.look(V((pel.x, pel.y, 0.0)) + d + V((0, 0, 0.62)), tgt, 50)
@@ -1408,20 +1420,30 @@ def cam_b04(t):
     pel = smooth_hero(t)
     if t <= 500:
         ang, r, dz = -28.0, 2.885, 0.05
-    elif t <= 510:
+    elif t <= 510:      # round to her right-front (ENE) up the haft: her left leg and MUTE's right hand stay behind her
         k = _lin(t, 501, 510)
-        ang, r, dz = -28.0 + 14.0 * k, 2.885 - 0.185 * k, 0.05 + 0.20 * k
+        ang, r, dz = -28.0 + 40.0 * k, 2.885 - 0.185 * k, 0.05 + 0.90 * ease(k, "io")   # up over the stair block east of the haft
     elif t < 514:
-        ang, r, dz = -14.0, 2.70, 0.25
+        ang, r, dz = 12.0, 2.70, 0.95
     else:
         k = ease(_lin(t, 514, 539), "io")
-        ang = -14.0 - 178.0 * k
+        ang = 12.0 - 204.0 * k
         # close while she is tucked over its shoulder (k 0.15-0.42), then wide round the west stone lantern
         # (x -2.3..-1.7, y 2.9..3.5) and in again for the landing
         r = (2.70 - 0.8 * _lin(k, 0.0, 0.15) + 0.55 * _lin(k, 0.42, 0.55) - 0.05 * _lin(k, 0.78, 1.0))
-        dz = 0.25 + 0.55 * math.sin(math.pi * k) - 0.45 * k
+        dz = 0.95 + 0.55 * math.sin(math.pi * k) - 1.15 * k
     a = math.radians(ang)
     eye = V((pel.x, pel.y, pel.z + dz)) + V((math.cos(a) * r, math.sin(a) * r, 0.0))
+    # south-west of her the west stone lantern (x -2.47..-1.51, y 2.77..3.63, top 1.92 m) stands between camera and her:
+    # through that sector the camera rises over it (looking down on her descent), then comes down with her landing
+    if t < 528:          # rise 523-528 (she is still high: the camera is already about there), hold, come down 531-537
+        w = ease(_lin(t, 523, 528), "io")
+    elif t <= 531:
+        w = 1.0
+    else:
+        w = 1.0 - ease(_lin(t, 531, 537), "io")
+    if 514 <= t < 540 and w > 0.0:
+        eye.z = eye.z * (1.0 - w) + max(eye.z, 2.95) * w
     if 498 <= t < 500:                                                     # the axe bites the slab: camera dips 2f
         eye.z -= 0.03
     aim0 = V((pel.x, pel.y, 0.80)).lerp(V((0.0, 3.3, 1.2)), 0.30)         # her and the falling axe

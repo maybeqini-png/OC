@@ -32,7 +32,7 @@ SHOTS = [("B03a", 444, 462, "kote: slow push-in on her coil, 50 mm from her righ
          ("B04", 492, 540, "one move: low on the dodge, tethered up the haft, held on the tap, ~180 deg round the vault"),
          ("B05", 540, 576, "low, arcs ~15 deg from her right-back towards her side while she holds zanshin")]
 CONTACTS = {"kote": (456, 453), "knee": (470, 466), "men": (510, 505)}     # contact frame, anticipation drawing
-SIL = [("kote", 453, 456, 459), ("knee", 466, 470, 473), ("men", 505, 510, 514)]
+SIL = [("kote", 453, 456, 459), ("knee", 466, 470, 473), ("men", 505, 510, 518)]   # men: the vault is its follow-through
 BODY = ("hero_pelvis", "hero_chest", "hero_head", "hero_l_hand", "hero_r_hand", "hero_l_foot", "hero_r_foot", "hero_scabbard")
 EBODY = ("enemy_pelvis", "enemy_chest", "enemy_head", "enemy_l_hand", "enemy_r_hand", "enemy_r_shin", "enemy_axe")
 
@@ -51,7 +51,7 @@ def kojiri(g):
     return A.char_state(g)[0]["hero_scabbard"] @ V((0, 0, 0.75))
 
 
-def main(m_old, m_new, ev_path, id_dir=None):
+def main(m_old, m_new, ev_path, id_dir=None, idframe=None):
     R = {}
     Mo, no = mats(m_old)
     Mn, nn = mats(m_new)
@@ -80,7 +80,13 @@ def main(m_old, m_new, ev_path, id_dir=None):
         low = [(g, ev[g]["her_h"]) for g in range(a0, b0) if ev[g]["her_h"] < 0.40]
         size[sid] = {"min": min(hs), "median": float(np.median(hs)), "below_40pct": low}
         side[sid] = {"her_left_of_mute": sum(ev[g]["her_x"] < ev[g]["mute_x"] for g in range(a0, b0)), "frames": b0 - a0}
-    R["her_size"] = size
+    R["her_size_projected"] = size
+    if idframe and os.path.exists(idframe):                 # her visible rows on the 480x270 id renders (the measure)
+        idf = {int(k): v for k, v in json.load(open(idframe)).items()}
+        R["her_size"] = {sid: {"min": min(idf[g].get("her_h", 0) for g in range(a0, b0)),
+                               "median": float(np.median([idf[g].get("her_h", 0) for g in range(a0, b0)])),
+                               "below_40pct": [(g, idf[g].get("her_h", 0)) for g in range(a0, b0) if idf[g].get("her_h", 0) < 0.40]}
+                         for sid, a0, b0, why in SHOTS}
     R["axis"] = side
 
     # 2 camera motion per shot (authored camera) + jitter of her pelvis on screen between drawings (tsuke-PAN)
@@ -89,8 +95,12 @@ def main(m_old, m_new, ev_path, id_dir=None):
         path = sum((V(ev[g]["eye"]) - V(ev[g - 1]["eye"])).length for g in range(a0 + 1, b0))
         angs = [ev[g].get("ang_speed", 0.0) for g in range(a0 + 1, b0)]
         moving = sum((ev[g].get("eye_speed", 0) > 0.05 or ev[g].get("ang_speed", 0) > 2.0) for g in range(a0 + 1, b0))
-        jit = [abs(ev[g]["her_x"] - ev[g - 1]["her_x"]) for g in range(a0 + 1, b0)
-               if T.sample_frame(g) == T.sample_frame(g - 1)]          # frames where her drawing does not change
+        # tsuke-PAN: between two drawings her pelvis must glide on screen (no half-step shake): deviation of each
+        # held-drawing frame from the midpoint of its neighbours, in frame widths
+        def bx(g):          # her screen x without the hit shake and the handheld layer (both intended camera shake)
+            return ev[g]["her_x"] - A._shake(g)[0] - anim.handheld(A._cam_t(g), 0.002)[0]
+        jit = [abs(bx(g) - 0.5 * (bx(g - 1) + bx(g + 1))) for g in range(a0 + 1, b0 - 1)
+               if T.sample_frame(g - 1) == T.sample_frame(g) == T.sample_frame(g + 1)]
         cam[sid] = {"eye_path_m": round(path, 2), "max_turn_deg_s": round(max(angs), 1), "moving_frames_frac": round(moving / (b0 - a0 - 1), 2),
                     "pelvis_jitter_between_drawings_max": round(max(jit), 4) if jit else 0.0, "why": why}
     R["camera"] = cam

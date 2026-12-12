@@ -1,0 +1,283 @@
+{
+ "locked_frames": {
+  "changed_frames": [
+   444,
+   579
+  ],
+  "changed_outside_444_579": [],
+  "pass": true
+ },
+ "locked_audio": {
+  "act1": true,
+  "act3": true,
+  "pass_": true
+ },
+ "her_size_projected": {
+  "B03a": {
+   "min": 0.753,
+   "median": 0.799,
+   "below_40pct": []
+  },
+  "B03b": {
+   "min": 0.625,
+   "median": 0.6795,
+   "below_40pct": []
+  },
+  "B03c": {
+   "min": 0.444,
+   "median": 0.4875,
+   "below_40pct": []
+  },
+  "B04": {
+   "min": 0.239,
+   "median": 0.4675,
+   "below_40pct": [
+    [
+     521,
+     0.29
+    ],
+    [
+     522,
+     0.239
+    ],
+    [
+     525,
+     0.285
+    ],
+    [
+     526,
+     0.379
+    ],
+    [
+     531,
+     0.386
+    ],
+    [
+     532,
+     0.383
+    ]
+   ]
+  },
+  "B05": {
+   "min": 0.461,
+   "median": 0.679,
+   "below_40pct": []
+  }
+ },
+ "her_size": {
+  "B03a": {
+   "min": 0.77,
+   "median": 0.837,
+   "below_40pct": []
+  },
+  "B03b": {
+   "min": 0.733,
+   "median": 0.8,
+   "below_40pct": []
+  },
+  "B03c": {
+   "min": 0.404,
+   "median": 0.507,
+   "below_40pct": []
+  },
+  "B04": {
+   "min": 0.533,
+   "median": 0.624,
+   "below_40pct": []
+  },
+  "B05": {
+   "min": 0.563,
+   "median": 0.8185,
+   "below_40pct": []
+  }
+ },
+ "axis": {
+  "B03a": {
+   "her_left_of_mute": 18,
+   "frames": 18
+  },
+  "B03b": {
+   "her_left_of_mute": 14,
+   "frames": 14
+  },
+  "B03c": {
+   "her_left_of_mute": 16,
+   "frames": 16
+  },
+  "B04": {
+   "her_left_of_mute": 46,
+   "frames": 48
+  },
+  "B05": {
+   "her_left_of_mute": 36,
+   "frames": 36
+  }
+ },
+ "camera": {
+  "B03a": {
+   "eye_path_m": 1.43,
+   "max_turn_deg_s": 5.3,
+   "moving_frames_frac": 0.88,
+   "pelvis_jitter_between_drawings_max": 0.0009,
+   "why": "kote: slow push-in on her coil, 50 mm from her right-front"
+  },
+  "B03b": {
+   "eye_path_m": 1.35,
+   "max_turn_deg_s": 27.6,
+   "moving_frames_frac": 0.85,
+   "pelvis_jitter_between_drawings_max": 0.0007,
+   "why": "knee: trucks with her hiraki-ashi at knee height"
+  },
+  "B03c": {
+   "eye_path_m": 1.74,
+   "max_turn_deg_s": 4.4,
+   "moving_frames_frac": 0.93,
+   "pelvis_jitter_between_drawings_max": 0.0009,
+   "why": "crane up with MUTE's raised axe while she closes in with tsugi-ashi"
+  },
+  "B04": {
+   "eye_path_m": 14.85,
+   "max_turn_deg_s": 352.2,
+   "moving_frames_frac": 0.94,
+   "pelvis_jitter_between_drawings_max": 0.0001,
+   "why": "one move: low on the dodge, tethered up the haft, held on the tap, ~180 deg round the vault"
+  },
+  "B05": {
+   "eye_path_m": 0.81,
+   "max_turn_deg_s": 10.5,
+   "moving_frames_frac": 0.91,
+   "pelvis_jitter_between_drawings_max": 0.0006,
+   "why": "low, arcs ~15 deg from her right-back towards her side while she holds zanshin"
+  }
+ },
+ "shake": {
+  "456": {
+   "amp": 0.003,
+   "frames": 3
+  },
+  "470": {
+   "amp": 0.006,
+   "frames": 4
+  },
+  "498": {
+   "amp": 0.008,
+   "frames": 4
+  },
+  "510": {
+   "amp": 0.004,
+   "frames": 3
+  }
+ },
+ "handheld": {
+  "peak_frac_width": 0.0032,
+  "rms": 0.0023,
+  "shortest_period_frames": 4.6,
+  "B10": "not in the sample (unchanged, no handheld)"
+ },
+ "reactions": {
+  "kote_456": {
+   "r_hand_moved_m_by_462": 0.398
+  },
+  "knee_470": {
+   "pelvis_drop_m_by_476": 0.059
+  },
+  "men_510": {
+   "helmet_turn_deg_by_516": 8.0
+  }
+ },
+ "stillness": {
+  "both_still_runs_over_6f": [
+   [
+    545,
+    551
+   ],
+   [
+    559,
+    575
+   ]
+  ],
+  "nothing_moves_runs_12f_or_more": []
+ },
+ "tsume": {
+  "kote": {
+   "contact": 456,
+   "anticipation": 453,
+   "total_m": 1.511,
+   "last2_m": 1.511,
+   "ratio": 1.0
+  },
+  "knee": {
+   "contact": 470,
+   "anticipation": 466,
+   "total_m": 0.34,
+   "last2_m": 0.222,
+   "ratio": 0.65
+  },
+  "men": {
+   "contact": 510,
+   "anticipation": 505,
+   "total_m": 0.633,
+   "last2_m": 0.666,
+   "ratio": 1.05
+  }
+ },
+ "sound_anchors": {
+  "scabbard_wrist_contact": [
+   456
+  ],
+  "scabbard_knee_contact": [
+   470
+  ],
+  "kojiri_helmet_contact": [
+   510
+  ],
+  "foot_steps_B03": [
+   448,
+   453,
+   456,
+   459,
+   462,
+   466,
+   470,
+   473,
+   476,
+   480,
+   483,
+   486,
+   492,
+   500
+  ],
+  "axe_slab_contact_B04": [
+   498
+  ],
+  "landing_B05": [
+   534
+  ],
+  "designed": {
+   "kote": 456,
+   "knee": 470,
+   "men": 510
+  }
+ },
+ "club_self_clip": {
+  "frames": [],
+  "pass": true
+ },
+ "silhouette_iou": {
+  "kote": {
+   "antic_contact": 0.57,
+   "contact_zanshin": 0.63,
+   "antic_zanshin": 0.48
+  },
+  "knee": {
+   "antic_contact": 0.4,
+   "contact_zanshin": 0.42,
+   "antic_zanshin": 0.33
+  },
+  "men": {
+   "antic_contact": 0.3,
+   "contact_zanshin": 0.17,
+   "antic_zanshin": 0.18
+  }
+ }
+}
