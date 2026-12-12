@@ -123,7 +123,7 @@ def main():
         m = measure()
         m["trim_iterations"] = old.get("trim_iterations")
         m["codec"] = old.get("codec")
-        m["mix"] = {"reused": "a4b4e64 mix, not remixed", "md5": hashlib.md5(open(WAV, "rb").read()).hexdigest()}
+        m["mix"] = {"reused": "a4b4e64 mix for acts 1 and 3 (sample-identical); act 2 (360-1080) spliced in from the v5 mix (tools/v5_audio_splice.py)", "md5": hashlib.md5(open(WAV, "rb").read()).hexdigest()}
         conv = lambda o: o.item() if hasattr(o, "item") else str(o)
         json.dump(m, open(os.path.join(O, "audio_mp4_report.json"), "w"), indent=1, default=conv)
         print(json.dumps(m["pass"], default=conv))

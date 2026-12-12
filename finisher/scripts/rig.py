@@ -307,7 +307,7 @@ def sheathed_sword_matrix(cd, p, k):
 # 1920 x 1080 (feet_px.json, measured on the unlifted build) the soles are raised, in those cuts only, by as
 # much as the foot mesh is in the ground (<= 6.4 mm; plaza top z = 0).
 SOLE_LIFT = 0.0064
-SOLE_LIFT_CUTS = ("A02", "B03", "B04", "B05", "C04", "C09", "C12", "C15")   # v5: B05 (the low camera shows her feet)
+SOLE_LIFT_CUTS = ("A02", "B03", "B04", "B05", "B08", "B12", "C04", "C09", "C12", "C15")   # v5: B05 (the low camera shows her feet)
 SOLE_LIFT_SKIP = ((501, 509),)      # B04 feet on the haft: placed by their own measured depth (act12.feet_on_haft)
 
 

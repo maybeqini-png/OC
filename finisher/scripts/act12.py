@@ -171,6 +171,9 @@ def hero_pose_g(g):
         return form(p, g), ("sheath", 0.0), "waist"
     if g < 444:                                     # B02: glance at the lantern, back, smile
         p = hb(dict(TILT_A, head=(-6, 0, -45 if 405 <= g < 423 else 10)), H_A06, north)     # blinks 396-404, 414-422
+        if V5 and g >= 438:                         # v5: the shoulders drop - the cut into B03 is on this move
+            p["spine"] = (p["spine"][0] - 8, p["spine"][1], p["spine"][2])
+            p["head"] = (p["head"][0] + 6, p["head"][1], p["head"][2])
         return form(p, g), ("sheath", 0.0), "waist"
     if g < 492:                                     # B03: sheathed sword as a club - wrist (456), knee (470)
         if V5:
@@ -348,7 +351,12 @@ def enemy_pose_g(g):
     if g < 396:                                     # B01: steps in with the first sweep (right -> left): edge past her nose at 378,
         ang = track_scalar([(360, -25.0), (372, -20.0), (378, 96.0), (381, 162.0), (387, 190.0), (395, 195.0)], g)   # lantern at 381
         stp = track_scalar([(360, 0.0), (372, 0.0), (378, B01_STEP), (395, B01_STEP)], g)
-        return eb(e_sweep(ang, B01_H, B01_R), M_STAND + V((0, -stp, 0)), face_s), "hand"
+        p = eb(e_sweep(ang, B01_H, B01_R), M_STAND + V((0, -stp, 0)), face_s)
+        if V5:      # weight back before the sweep (360-377), carried on by the axe after it (382-395)
+            wb = track_scalar([(360, 0.0), (372, 1.0), (377, 1.0), (378, 0.0)], g)
+            co = track_scalar([(380, 0.0), (386, 1.0), (395, 0.6)], g)
+            p = _e(p, pel=(0, -0.06 * wb, -0.02 * wb), spine=(6 * wb, 0, 10 * co))
+        return p, "hand"
     if g < 444:                                     # B02: steps back (slowly, on 3s)
         stp = track_scalar([(396, B01_STEP), (432, 0.0)], g)
         return eb(e_sweep(195.0, B01_H, B01_R), M_STAND + V((0, -stp, 0)), face_s), "hand"
@@ -396,7 +404,8 @@ def enemy_pose_g(g):
         p = track([(852, eb(E_STRIKE, tgt, yaw0), "io"), (900, eb(E_STAND, tgt, yaw0), "io"), (948, eb(E_STAND, tgt, yaw1), "io")], g)
         return p, ("embed" if g < 870 else "hand")
     if g < 1038:                                    # B16: full swing (on 2s then 1s)
-        p = track([(1008, eb(E_FULL_WIND, M_B16, face_s), "io"), (1030, eb(E_FULL_WIND, M_B16, face_s), "io"),
+        w0 = _e(eb(E_FULL_WIND, M_B16, face_s), spine=(-4, 0, -12)) if V5 else eb(E_FULL_WIND, M_B16, face_s)   # v5: still winding
+        p = track([(1008, w0, "io"), (1030, eb(E_FULL_WIND, M_B16, face_s), "io"),
                    (1038, eb(e_sweep(72.0, 1.25), M_B16, face_s), "in")], g)
         return p, "hand"
     if g < 1080:                                    # B16-B17: the axe is gone, it loses its balance -> C01 start pose
@@ -687,8 +696,12 @@ def b04(g, raw=False):
         p["rf"] = (rf.x / HERO.k, rf.y / HERO.k, rf.z / HERO.k, -6)
         p["rf_pitch"] = B04_RF_PITCH * math.degrees(math.atan2(up.z, math.hypot(up.x, up.y)))
         lw = foot + up * (0.32 + 0.20 * k) + V((0.0, 0.0, 0.05 + B04_FOOT_LIFT[1] - B04_FOOT_LIFT[0]))
+        lf_yaw = 10.0
+        if V5:      # v5 (main window b): the run's end is his hands - her left foot is planted on the back of his right hand
+            lw = eseg(g)["r_hand"].translation - up * 0.05 + V((0.0, 0.0, 0.12))   # knuckle end: the shin stays off the forearm
+            lf_yaw = 75.0                                                  # the foot across his hand, not along the forearm
         lf = inv @ lw
-        p["lf"] = (lf.x / HERO.k, lf.y / HERO.k, lf.z / HERO.k, 10)
+        p["lf"] = (lf.x / HERO.k, lf.y / HERO.k, lf.z / HERO.k, lf_yaw if V5 else 10)
         return p if raw else feet_on_haft(p, g)
     return b04_air(g, a, b, foot, up, yaw_run, run0)
 
@@ -861,7 +874,10 @@ def b16(g):
     yaw = 0.0
     p0 = hb(STAND_B, H_B16, yaw)
     if g < 1030:
-        return hb(dict(CLUB_HOLD, sleeve=1.0), H_B16, yaw)
+        p = hb(dict(CLUB_HOLD, sleeve=1.0), H_B16, yaw)
+        if V5 and g >= 1024:            # v5 B16a': the hand closes on the scabbard
+            p["rh"] = (p["rh"][0], p["rh"][1] - 0.012, p["rh"][2] - 0.008)
+        return p
     hm = eseg(1038)["r_hand"]
     haft_pt = hm @ V((0, 0, 0.35))          # thinnest point of the haft, just above the grip
     pos = V((H_B16.x, H_B16.y + 0.55, 0.0))
@@ -876,6 +892,9 @@ def b16(g):
     recover["base"] = tuple(b0 + (back.normalized() * min(B16_RECOVER[0], back.length) if back.length > 1e-6 else V((0, 0, 0))))
     recover["pel"] = (lunge["pel"][0], lunge["pel"][1], lunge["pel"][2] + B16_RECOVER[1])
     recover["spine"] = (lunge["spine"][0] * B16_RECOVER[2], lunge["spine"][1], lunge["spine"][2])
+    if V5 and g < 1039:                 # v5: explicit drawings - coil 1032 (held), one breakdown 1036, contact 1038
+        coil = hb(dict(CLUB_HOLD, pel=(0, -0.06, 0.72), spine=(-14, 0, 14), head=(10, 0, -8)), H_B16, yaw)
+        return {1030: hb(CLUB_HOLD, H_B16, yaw), 1032: coil, 1036: mix(coil, lunge, 0.30), 1038: lunge}[max(f for f in (1030, 1032, 1036, 1038) if f <= g)]
     return track([(1030, hb(CLUB_HOLD, H_B16, yaw), "io"), (1036, hb(LUNGE_B, pos.lerp(H_B16, 0.4), yaw), "in"), (1038, lunge, "out"),
                   (1050, recover, "out")], g)        # fast off the haft, then settles (keeps moving at 0.01x in the hit-stop)
 
@@ -1078,6 +1097,10 @@ def hero_at(g, part="hero_chest", off=(0, 0, 0)):
 def camera_state(g):
     if V5 and 444 <= g < 576:
         return v5_camera(g)
+    if V5 and 360 <= g < 1080 and not (984 <= g < 1008):
+        c = v5_camera_act2(g)
+        if c is not None:
+            return c
     cid = T.cut_of(g)[0]
     c = T.cut_of(g)
     t = (g - c[1]) / float(max(1, c[2] - c[1] - 1))
@@ -1226,9 +1249,9 @@ def v5_hero_keys():
     K[456] = k1                                                            # contact (held 456-458: hit-stop)
     fw1 = V((-math.sin(math.radians(k1["yaw"])), math.cos(math.radians(k1["yaw"])), 0.0))
     rd = V(k1["rh_dir"]).normalized()
-    K[459] = dict(k1, base=tuple(V(k1["base"]) + fw1 * 0.12), spine=tuple(a + b for a, b in zip(k1["spine"], (-6, 0, -18))),
-                  head=tuple(a + b for a, b in zip(k1["head"], (8, 0, -10))), rh=tuple(a + b for a, b in zip(k1["rh"], (0.0, 0.04, 0.12))),
-                  rh_dir=tuple((rd + V((0, 0, 0.8))).normalized()))       # nuke: she passes through, the club carries on up
+    K[459] = dict(k1, base=tuple(V(k1["base"]) + fw1 * 0.22), spine=tuple(a + b for a, b in zip(k1["spine"], (-14, 0, -32))),
+                  head=tuple(a + b for a, b in zip(k1["head"], (10, 0, -16))), rh=tuple(a + b for a, b in zip(k1["rh"], (0.06, 0.06, 0.22))),
+                  rh_dir=tuple((rd + V((0, 0, 1.4))).normalized()), lf=(-0.18, -0.36, 0.0, 22), rf=(0.16, 0.38, 0.0, -10))       # nuke: she passes through, the club carries on up
     east = V((0.15, 0.0, 0.0))                                             # the arc kept off the west stone lantern's base
     K[462] = hb(dict(GEDAN, pel=(0, 0.04, 0.62)), b03_arc(pw, pk, 0.30) + east, yaw_to(b03_arc(pw, pk, 0.30), pk))   # hiraki-ashi round it
     K[464] = hb(dict(GEDAN, pel=(0, 0.02, 0.58)), b03_arc(pw, pk, 0.62) + east, yaw_to(b03_arc(pw, pk, 0.62), pk))
@@ -1264,9 +1287,9 @@ def v5_hero_keys():
     K[542] = hb(LAND_ZAN, pl + sl * 0.14, y5)
     K[544] = hb(LAND_ZAN, pl + sl * 0.15, y5)                              # low zanshin, held 544-551 (ears / tail move)
     base5 = pl + sl * 0.15
-    K[552] = hb(dict(CROUCH_A, pel=(0, -0.04, 0.56)), base5, y5)           # rises on 3s, club back to the B05 hold
-    K[555] = mix(hb(CROUCH_A, base5, y5), hb(CLUB_HOLD, base5, y5), 0.6)
-    K[558] = hb(LOOKBACK, base5, y5)
+    K[552] = hb(dict(CROUCH_A, pel=(0, -0.04, 0.56)), base5.lerp(H_B05, 0.4), y5)   # rises on 3s and takes the half step back
+    K[555] = mix(hb(CROUCH_A, base5.lerp(H_B05, 0.8), y5), hb(CLUB_HOLD, base5.lerp(H_B05, 0.8), y5), 0.6)
+    K[558] = hb(LOOKBACK, H_B05, y5)                                       # = B07's verified start (H_B05)
     _V5H.update(K)
     return _V5H
 
@@ -1350,8 +1373,9 @@ def v5_nod(g, p):
 
 
 # ---- cameras: one camera move per drawing frame (on 1s); the characters stay on their drawings
-V5_HITS = {456: (0.003, 3), 470: (0.006, 4), 498: (0.008, 4), 510: (0.004, 3)}    # shake from the hit frame: amp (frame width), frames
-V5_FREEZE = [(456, 459), (470, 473), (510, 514)]                                   # hit-stops: the camera holds with them
+V5_HITS = {456: (0.003, 3), 470: (0.006, 4), 498: (0.008, 4), 510: (0.004, 3),
+           606: (0.020, 6), 632: (0.008, 4), 822: (0.006, 4), 1039: (0.010, 8)}    # shake from the hit frame: amp (frame width), frames
+V5_FREEZE = [(456, 459), (470, 473), (510, 514), (608, 611), (632, 635), (1039, 1042)]                                   # hit-stops: the camera holds with them
 
 
 def _cam_t(g):
@@ -1403,10 +1427,10 @@ def _hand(g, amp):
 def cam_b03a_at(pel, g):
     """B03a (444-461): 50 mm from the south-south-east, low; slow push-in 444-455."""
     e = min(1.0, max(0.0, (g - 444) / 11.0))
-    d = V((0.75, -3.80, 0.0)) * (1.0 - 0.08 * e)                          # SSE: the kote contact is not hidden by its left hand
+    d = V((0.75, -3.80, 0.0)) * (0.95 - 0.08 * e)                          # SSE: the kote contact is not hidden by its left hand
     wrist = V((-0.14, 3.97, 1.37))
     tgt = V((pel.x, pel.y, 0.62)).lerp(wrist, 0.30)                      # feet in frame: the okuri-ashi is part of the cut
-    return anim.look(V((pel.x, pel.y, 0.0)) + d + V((0, 0, 0.62)), tgt, 50)
+    return anim.look(V((pel.x, pel.y, 0.0)) + d + V((0, 0, 2.05)), tgt, 45)   # v5 full: high, her outline on the slab
 
 
 def _lin(x, a, b):
@@ -1480,7 +1504,7 @@ def v5_camera(g):
         k = min(1.0, max(0.0, (t - 540) / 32.0))
         mute = V((0.0, 4.4, 1.3))
         d = V((pel.x - mute.x, pel.y - mute.y, 0.0)).normalized()
-        a = math.radians(15 + 15 * k)      # her screen-left of MUTE (as at the end of B04); the west lantern stays out of the line to MUTE
+        a = math.radians(30 + 16 * k)      # her screen-left of MUTE; MUTE further right of her; the west lantern stays under the line to MUTE
         r = V((d.x * math.cos(a) - d.y * math.sin(a), d.x * math.sin(a) + d.y * math.cos(a), 0.0))
         tgt = V((pel.x, pel.y, 0.62)).lerp(mute, 0.18)                    # her whole figure, feet in
         c = anim.look(V((pel.x, pel.y, 0.0)) + r * 3.1 + V((0, 0, 0.50)), tgt, 35)
@@ -1494,3 +1518,120 @@ if V5:      # v5: the club solve windows follow the new drawings (B03 taps uncha
     CLUB_WINDOWS["B03"] = (444, 492, lambda h: form(v5_hero(h), h), {456: {"r_forearm"}, 470: {"r_shin", "r_thigh"}})
     CLUB_WINDOWS["B04"] = (492, 510, lambda h: form(v5_hero(h) if h <= 500 else b04(h), h), {}, True)
     CLUB_WINDOWS["B05"] = (535, 576, lambda h: form(v5_hero(h), h), {})
+
+
+
+# ---- v5: cameras of the rest of act 2 (brief v5 section 5); None = the v4.2b camera
+def _her(g, part="hero_pelvis"):
+    return char_state(g)[0][part].translation
+
+
+def v5_camera_act2(g):
+    cid = T.cut_of(g)[0]
+    c = T.cut_of(g)
+    t = _cam_t(g)
+    u = (t - c[1]) / float(max(1, c[2] - c[1] - 1))
+    sx, sy = _shake(g)
+    hx = hy = 0.0
+    if cid == "B01":            # from the east (x > 0: same side as B02/B03); push, whip with the edge to the lantern, drift
+        mid = V((0.12, 3.25, 1.30))
+        lant = V((2.0, 3.2, 1.35))
+        aim = mid.lerp(lant, 0.38 * ease(_lin(t, 377, 381), "io") * (1.0 - 0.6 * _lin(t, 383, 395)))
+        eye = V((3.6, 0.6, 1.0)).lerp(V((0.12, 3.25, 1.0)), 0.10 * _lin(t, 360, 377) + 0.03 * _lin(t, 383, 395))
+        cc = anim.look(eye, aim, 35)
+    elif cid == "B02":          # close-up, slow push 0.03 w/s
+        hd = hero_at(g, "hero_head", (0, 0.05, 0.12))
+        cc = anim.look(hd + V((0.45, 0.75, 0.05)) * (1.0 - 0.07 * u), hd, 60)
+    elif cid == "B06":          # helmet close-up: slow push (the silence holds, the frame does not)
+        hd = char_state(g)[0]["enemy_head"] @ V((0, 0.10, 0.20))
+        cc = anim.look(hd + V((-0.95, 0.75, 0.05)) * (1.0 - 0.07 * u), hd, 85)
+    elif cid == "B07":          # her head and shoulders (>= 60 %); shake on 606, frozen 608-610, follows her out 2f late
+        hd0 = _her(600, "hero_head")
+        if t < 611:
+            eye = hd0 + V((-1.55, -1.05, 0.10)) * (1.0 - 0.05 * _lin(t, 600, 606))
+            cc = anim.look(eye, hd0 + V((0.10, 0.05, -0.18)), 35)
+        else:
+            k = ease(_lin(t, 611, 623), "io")
+            fp = _her(max(611, t - 2))
+            eye = hd0 + V((-1.55, -1.05, 0.10)) * 0.95 + V((-0.6, -0.4, 0.15)) * k
+            mute = V((0.0, 4.4, 1.6))
+            cc = anim.look(eye, fp.lerp(mute, 0.35 * _lin(t, 616, 623)), 35)
+        hx, hy = anim.handheld(t, 0.002)
+    elif cid == "B08":
+        if t < 632:             # B08a: tethered on her flight (her size held), from the south-west of her path
+            p = smooth_hero(t) if False else _her(t)
+            cc = anim.look(p + V((-0.9, -2.1, 0.25)), p + V((0, 0, 0.05)), 32)
+            hx, hy = anim.handheld(t, 0.002)
+        elif t < 640:           # the pillar: low, beside it (hit-stop 632-634 frozen)
+            p = _her(632)
+            cc = anim.look(V((PILLAR.x + 1.25, PILLAR.y - 1.55, 0.45)), p + V((0, 0, 0.15)), 28)
+        elif t < 656:           # B08b: MUTE swung round by its own blow comes back, slow and heavy (insert)
+            ch = char_state(t)[0]["enemy_chest"].translation
+            k = _lin(t, 640, 655)
+            cc = anim.look(ch + V((-1.3, -1.6, -0.9)) * (1.0 - 0.05 * k), ch + V((0, 0, 0.35)), 40)
+        else:                   # B08c: she slides down the pillar; the camera tilts down with her, then holds and drifts
+            k = ease(_lin(t, 656, 664), "io")
+            p = _her(t)
+            eye = V((PILLAR.x + 1.6, PILLAR.y - 2.1, 0.85 - 0.35 * k)) + V((0.12, 0.0, 0.0)) * _lin(t, 664, 671)
+            cc = anim.look(eye, V((p.x, p.y, 0.95 - 0.55 * k)), 35)
+    elif cid == "B09":          # the bead: follows the fragment's second bounce (680, 691), 0.1 w/s
+        p0 = FRAG_REST[0]
+        st = char_state(t)[0]
+        fp = st["fx_frag_0"].translation if "fx_frag_0" in st else p0
+        aim = p0.lerp(V(fp), 0.35) + V((0, 0, 0.03))
+        cc = anim.look(aim + V((0.42, -0.55, 0.20)), aim, 100)
+    elif cid == "B10":          # POV push (as v4.2b) + her breathing (0.3 % of the frame height, ~23f); no handheld
+        cc = dict(camera_state_v42(g))
+        cc["shift_y"] += 0.0017 * math.sin(2 * math.pi * (g - 720) / 23.0)
+        return cc
+    elif cid == "B11":          # micro push
+        cc = dict(camera_state_v42(g))
+        cc["eye"] = cc["target"] + (cc["eye"] - cc["target"]) * (1.0 - 0.05 * u)
+    elif cid == "B12":          # top-down; the blade bites the slab (822): dip 2f + shake; 823-830 the result: cracks, close
+        if 823 <= t <= 830:
+            ah = axe_world(822) @ V((0, 0, 1.0))
+            ah = V((ah.x, ah.y, 0.02))
+            cc = anim.look(ah + V((0.55, -0.70, 0.30)), ah, 50)
+        else:
+            cc = dict(camera_state_v42(g))
+            if 822 <= t < 824:
+                cc["eye"] = cc["eye"] + V((0, 0, -0.07))
+            if t > 830:         # the hold breathes: a very slow pull-out (she stays at the frame edge, in)
+                cc["lens"] = cc["lens"] - 2.0 * _lin(t, 831, 851)
+    elif cid == "B13":          # the slowest shot: a very slow drift round her
+        cc = dict(camera_state_v42(g))
+        cc["eye"] = cc["eye"] + V((0.18, -0.10, 0.0)) * u
+    elif cid == "B14":          # the eyes: push 0.02 w/s
+        cc = dict(camera_state_v42(g))
+        cc["eye"] = cc["target"] + (cc["eye"] - cc["target"]) * (1.0 - 0.10 * u)
+    elif cid == "B16":
+        if t < 1020:            # B16a: over her right shoulder at MUTE's full wind-up, pushing in 0.05 w/s
+            hb_ = V((H_B16.x, H_B16.y, 0.0))
+            k = _lin(t, 1008, 1019)
+            eye = hb_ + V((0.55, -1.30, 1.35)) + V((-0.10, 0.25, 0.0)) * k
+            cc = anim.look(eye, V((0.0, 1.2, 1.85)), 35)
+        elif t < 1028:          # B16a': her hand closes on the scabbard (insert)
+            hm = char_state(t)[0]["hero_r_hand"].translation
+            cc = anim.look(hm + V((0.32, -0.30, 0.08)), hm, 85)
+        else:                   # B16b: side medium; the interception at 1038; then up after the axe
+            k = ease(_lin(t, 1042, 1055), "io")
+            ax = axe_world(min(t, 1055)).translation
+            aim = V((0.15, 0.20, 1.20)).lerp(V((ax.x * 0.3, 0.2, max(1.2, min(ax.z, 4.0)))), 0.6 * k)
+            cc = anim.look(V((2.7, 0.15, 1.20)), aim, 35)
+            hx, hy = anim.handheld(t, 0.002)
+    else:
+        return None
+    cc["shift_x"] += sx + hx
+    cc["shift_y"] += sy + hy
+    return cc
+
+
+def camera_state_v42(g):
+    """The v4.2b camera of g (for the shots that keep it and only add a push / drift / breath)."""
+    global V5
+    old = V5
+    V5 = False
+    try:
+        return camera_state(g)
+    finally:
+        V5 = old
