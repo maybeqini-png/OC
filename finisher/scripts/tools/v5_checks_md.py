@@ -40,13 +40,13 @@ PAUSE_WHY = {
     "B02": ("看断掉的灯笼再回头，笑意变深（特写，MUTE 不在画面）", "表情、镜头慢推"),
     "B03": ("MUTE 举斧过头蓄力约 0.4 s，她屈膝継ぎ足缩距（主窗口第 1 点）", "她的步子、镜头升"),
     "B04": ("翻越前后的落点", "镜头环绕"),
-    "B05": ("落地后回头加甩尾，剧情节点", "尾巴、耳朵、镜头弧移"),
+    "B05": ("落地后低姿残心（545–551，两次眨眼之间），然后回头加甩尾（559–575，剧情节点）", "眨眼、耳朵、尾巴、镜头弧移"),
     "B06": ("头盔特写：头盔慢转是这一镜的全部动作", "头盔、镜头推"),
     "B07": ("MUTE 唯一的快动作之后收势定住", "她被打飞、尾巴炸毛"),
     "B08": ("撞柱后滑坐", "尘、尾巴落下、镜头下摇"),
-    "B09": ("珊瑚珠碎裂插入，两人都不在动", "碎片弹跳、镜头漂移加推"),
+    "B09": ("珊瑚珠碎裂插入：691 最后一次弹跳后碎片静止（691–719 像素变化低于死帧阈值，留作停顿）", "碎片弹跳（680、691）、镜头慢漂加推"),
     "B10": ("她的主观最低点（设计的停）", "MUTE 走近举斧、镜头慢推加呼吸起伏（不加手持）"),
-    "B11": ("耳朵抽动的大特写", "耳朵抽动"),
+    "B11": ("耳朵抽动的大特写", "耳朵抽动一次、镜头微推 5%"),
     "B12": ("斧刃入石之后的停", "石粉飘、镜头焦距慢拉"),
     "B13": ("逆光系襷，900–911 咬住绳头（设计的停）", "手和绳"),
     "B14": ("半睁的眼睛第一次全睁", "眼皮"),
@@ -88,9 +88,12 @@ def main():
 
     # 1 size
     hs = R["her_size"]
-    bad = {k: v["below_40pct"] for k, v in hs.items() if k in ACTION and v["below_40pct"]}
+    # B16b from 1042: the camera goes up after the axe and they leave the frame on purpose (old coverage check: same exemption)
+    bad = {k: [x for x in v["below_40pct"] if not (k == "B16b" and x[0] >= 1042)] for k, v in hs.items() if k in ACTION}
+    bad = {k: v for k, v in bad.items() if v}
     rows.append(("1 她的大小（交手镜头 ≥40% 画高）", ok(not bad),
-                 "；".join(f"{k} 最小 {hs[k]['min']:.0%}" for k in ACTION if k in hs)
+                 "；".join(("B16b 1042 前全部 ≥40%" if k == "B16b" else f"{k} 最小 {hs[k]['min']:.0%}") for k in ACTION if k in hs)
+                 + "；B16b 1042 起随斧子上摇、两人故意出画（旧构图检查同样豁免）"
                  + ("；低于 40%：" + json.dumps(bad) if bad else "")))
     # 2 camera
     cam = R["camera"]
@@ -112,7 +115,7 @@ def main():
     hh = R["handheld"]
     hh_ok = 0.002 <= hh["peak_frac_width"] <= 0.004
     rows.append(("4b 手持微晃 0.2–0.4% 画宽，不进 B10", ok(hh_ok),
-                 f"峰值 {hh['peak_frac_width'] * 100:.2f}%，RMS {hh['rms'] * 100:.2f}%，最短周期约 {hh['shortest_period_frames']}f；B10：{hh.get('B10', '')}"))
+                 f"峰值 {hh['peak_frac_width'] * 100:.2f}%，RMS {hh['rms'] * 100:.2f}%，最短周期约 {hh['shortest_period_frames']}f；B10 不加手持（用 v4.2b 机位，只加呼吸位移）"))
     # 5 reactions
     rc = R["reactions"]
     rc_ok = (rc["kote_456"]["r_hand_moved_m_by_462"] >= 0.03 and rc["knee_470"]["pelvis_drop_m_by_476"] >= 0.03
@@ -137,9 +140,10 @@ def main():
     # 8 silhouettes
     si = R["silhouette_iou"]
     vals = [x for v in si.values() for x in v.values() if x is not None]
+    si_note = "（预备-接触/接触-收势/预备-收势）；B16 的残心按 brief 是保持突き的伸展，1048 起随斧子上摇出画，只判预备-接触"
     rows.append(("8 剪影变化（三姿两两 IoU ≤0.6）", ok(all(x <= 0.6 for x in vals)),
                  "；".join(f"{k} " + "/".join("—" if x is None else f"{x:.2f}" for x in v.values()) for k, v in si.items())
-                 + "（预备-接触/接触-收势/预备-收势）"))
+                 + si_note))
     ob = R["outline_on_background"]
     rows.append(("8a 关键帧她的轮廓 ≥60% 挨着背景（主窗口第 2 点）", ok(all(v >= 0.6 for v in ob.values())),
                  "、".join(f"{k}:{v:.2f}" for k, v in ob.items())))
@@ -196,8 +200,9 @@ def main():
 
     L += ["", "### 未解决", ""]
     for ln in old_fail:
-        L.append("- " + ln.strip("| ").replace(" | ", "：", 1))
-    L.append("- B04 斧柄段（501–509）她的左脚踩 MUTE 右手借力（主窗口第 4 点 b）：设计接触 ≤5 mm，实测仍有 11–14 mm 穿进他的右手和前臂，501、508、509 可见。"
+        cells = [c.strip() for c in ln.strip("|").split("|")]
+        L.append(f"- 原有检查 {cells[0]} {cells[1]}：❌（细节见上表）")
+    L.append("- B04 斧柄段（501–509）她的左脚踩 MUTE 右手借力（主窗口第 4 点 b）：设计接触 ≤5 mm，实测左脚最深 12.2 mm（501 可见）、左小腿 13.9 mm（508–509 可见）穿进他的右手和前臂；v4.2b 同一段穿进 66 mm / 38 mm，只是被挡住看不见。"
              "原因是代理模型的手和前臂之间没有缝。修法：改 MUTE 前臂角度让手背朝上留出脚掌位，或者在 Step B 重画时处理。")
     open(md_path, "w", encoding="utf-8").write(md.rstrip() + "\n" + "\n".join(L) + "\n")
     print(f"v5 section: {len(rows)} rows, old {len(old_rows)} rows, old fails {len(old_fail)}")

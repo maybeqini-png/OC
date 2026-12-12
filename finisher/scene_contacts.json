@@ -7,12 +7,86 @@
   "everything else": "0"
  },
  "status_counts": {
-  "已改": 127,
+  "已改": 126,
   "设计接触（限内）": 12,
   "看不见，不影响": 29,
+  "看得见，未改": 2,
   "斩击": 2
  },
- "visible_not_fixed": [],
+ "visible_not_fixed": [
+  {
+   "her": "hero_l_foot",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 66.3,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 12.2,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 1,
+    "visible_over_limit": [
+     [
+      501,
+      501
+     ]
+    ]
+   },
+   "status": "visible, not fixed",
+   "label": "看得见，未改"
+  },
+  {
+   "her": "hero_l_shin",
+   "scene": "MUTE",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "before": {
+    "frames": [
+     [
+      501,
+      509
+     ]
+    ],
+    "max_mm": 38.2,
+    "over_limit_frames": 9,
+    "visible_over_limit_frames": 0
+   },
+   "now": {
+    "frames": [
+     [
+      508,
+      509
+     ]
+    ],
+    "max_mm": 13.9,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 2,
+    "visible_over_limit": [
+     [
+      508,
+      509
+     ]
+    ]
+   },
+   "status": "visible, not fixed",
+   "label": "看得见，未改"
+  }
+ ],
  "feet_offset_px_per_cut": {
   "A01": {
    "px_1920": 0.0,
@@ -69,22 +143,22 @@
    "lifted_mm": 0.0
   },
   "B03": {
-   "px_1920": 3.67,
-   "px_960": 1.83,
-   "frame": 450,
+   "px_1920": 5.59,
+   "px_960": 2.79,
+   "frame": 462,
    "lifted_mm": 6.4
   },
   "B04": {
-   "px_1920": 3.09,
-   "px_960": 1.54,
+   "px_1920": 4.71,
+   "px_960": 2.35,
    "frame": 539,
    "lifted_mm": 6.4
   },
   "B05": {
-   "px_1920": 0.0,
-   "px_960": 0.0,
-   "frame": null,
-   "lifted_mm": 0.0
+   "px_1920": 4.82,
+   "px_960": 2.41,
+   "frame": 553,
+   "lifted_mm": 6.4
   },
   "B06": {
    "px_1920": 0.0,
@@ -99,10 +173,10 @@
    "lifted_mm": 0.0
   },
   "B08": {
-   "px_1920": 1.73,
-   "px_960": 0.87,
-   "frame": 647,
-   "lifted_mm": 0.0
+   "px_1920": 6.88,
+   "px_960": 3.44,
+   "frame": 660,
+   "lifted_mm": 6.4
   },
   "B09": {
    "px_1920": 0.0,
@@ -126,7 +200,7 @@
    "px_1920": 0.86,
    "px_960": 0.43,
    "frame": 821,
-   "lifted_mm": 0.0
+   "lifted_mm": 6.4
   },
   "B13": {
    "px_1920": 0.0,
@@ -2059,13 +2133,18 @@
       509
      ]
     ],
-    "max_mm": 59.1,
+    "max_mm": 12.2,
     "over_limit_frames": 9,
-    "visible_over_limit_frames": 0,
-    "visible_over_limit": []
+    "visible_over_limit_frames": 1,
+    "visible_over_limit": [
+     [
+      501,
+      501
+     ]
+    ]
    },
-   "status": "hidden, no effect",
-   "label": "看不见，不影响"
+   "status": "visible, not fixed",
+   "label": "看得见，未改"
   },
   {
    "her": "hero_l_foot",
@@ -2200,12 +2279,16 @@
       443
      ],
      [
-      540,
+      576,
       605
      ],
      [
-      647,
-      1034
+      672,
+      815
+     ],
+     [
+      817,
+      1037
      ],
      [
       1077,
@@ -2377,12 +2460,16 @@
       443
      ],
      [
-      540,
+      576,
       605
      ],
      [
-      647,
-      1034
+      672,
+      815
+     ],
+     [
+      817,
+      1037
      ],
      [
       1077,
@@ -2537,8 +2624,25 @@
     "over_limit_frames": 9,
     "visible_over_limit_frames": 0
    },
-   "status": "fixed",
-   "label": "已改"
+   "now": {
+    "frames": [
+     [
+      508,
+      509
+     ]
+    ],
+    "max_mm": 13.9,
+    "over_limit_frames": 2,
+    "visible_over_limit_frames": 2,
+    "visible_over_limit": [
+     [
+      508,
+      509
+     ]
+    ]
+   },
+   "status": "visible, not fixed",
+   "label": "看得见，未改"
   },
   {
    "her": "hero_l_shin",
@@ -2628,6 +2732,26 @@
    },
    "status": "fixed",
    "label": "已改"
+  },
+  {
+   "her": "hero_l_sleeve",
+   "scene": "enemy_axe",
+   "kind": "other",
+   "limit_mm": 0.0,
+   "now": {
+    "frames": [
+     [
+      499,
+      499
+     ]
+    ],
+    "max_mm": 14.2,
+    "over_limit_frames": 1,
+    "visible_over_limit_frames": 0,
+    "visible_over_limit": []
+   },
+   "status": "hidden, no effect",
+   "label": "看不见，不影响"
   },
   {
    "her": "hero_l_sleeve",
@@ -3224,11 +3348,15 @@
       443
      ],
      [
-      540,
+      576,
       605
      ],
      [
-      647,
+      672,
+      815
+     ],
+     [
+      852,
       1139
      ],
      [
@@ -3389,11 +3517,15 @@
       443
      ],
      [
-      540,
+      576,
       605
      ],
      [
-      647,
+      672,
+      815
+     ],
+     [
+      852,
       1139
      ],
      [

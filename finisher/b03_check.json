@@ -4,87 +4,81 @@
    "part": "enemy_r_forearm",
    "gap_mm": 4.8,
    "contact_px": [
-    480,
-    123
+    519,
+    31
    ],
    "first_hit_from_camera": "enemy_r_forearm",
    "window_px": "15x15",
-   "scabbard_and_her_px": 45,
+   "scabbard_and_her_px": 54,
    "sword_px": 0,
-   "mute_px": 180,
+   "mute_px": 171,
    "seen": true,
-   "coverage_pct": 18.9,
+   "coverage_pct": 22.2,
    "coverage_pass": true
   },
   "470": {
-   "part": "enemy_r_shin",
-   "gap_mm": 5.0,
+   "part": "enemy_r_thigh",
+   "gap_mm": 4.1,
    "contact_px": [
-    552,
-    325
+    664,
+    278
    ],
-   "first_hit_from_camera": null,
+   "first_hit_from_camera": "enemy_r_thigh",
    "window_px": "15x15",
-   "scabbard_and_her_px": 59,
+   "scabbard_and_her_px": 50,
    "sword_px": 0,
-   "mute_px": 108,
+   "mute_px": 134,
    "seen": true,
-   "coverage_pct": 25.8,
+   "coverage_pct": 33.7,
    "coverage_pass": true
   }
  },
  "sides": {
   "443": {
-   "her_x": 388,
-   "mute_x": -1932,
+   "her_x": 345,
+   "mute_x": -1846,
    "both_in_frame": false,
    "she_is": "n/a"
   },
   "444": {
-   "her_x": 462,
-   "mute_x": 494,
+   "her_x": 483,
+   "mute_x": 523,
    "both_in_frame": true,
    "she_is": "left"
   },
   "456": {
-   "her_x": 411,
-   "mute_x": 541,
+   "her_x": 433,
+   "mute_x": 597,
    "both_in_frame": true,
    "she_is": "left"
   },
   "462": {
-   "her_x": 328,
-   "mute_x": 617,
+   "her_x": 416,
+   "mute_x": 668,
    "both_in_frame": true,
    "she_is": "left"
   },
   "470": {
-   "her_x": 326,
-   "mute_x": 654,
+   "her_x": 339,
+   "mute_x": 780,
    "both_in_frame": true,
    "she_is": "left"
   },
   "491": {
-   "her_x": 364,
-   "mute_x": 596,
+   "her_x": 467,
+   "mute_x": 594,
    "both_in_frame": true,
    "she_is": "left"
   },
   "492": {
-   "her_x": -446,
-   "mute_x": 677,
-   "both_in_frame": false,
-   "she_is": "n/a"
-  },
-  "495": {
-   "her_x": 10,
-   "mute_x": 628,
+   "her_x": 427,
+   "mute_x": 730,
    "both_in_frame": true,
    "she_is": "left"
   }
  },
  "b02_last_both_in_frame": null,
- "b04_first_both_in_frame": 495,
+ "b04_first_both_in_frame": 492,
  "same_side_B02_B03_B04": true,
  "pass": true
 }

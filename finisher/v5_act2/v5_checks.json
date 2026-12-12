@@ -1,0 +1,1082 @@
+{
+ "locked_frames": {
+  "changed_frames": [
+   360,
+   1055
+  ],
+  "changed_outside_act2_or_in_card": [],
+  "pass": true
+ },
+ "locked_audio": {
+  "act1": true,
+  "act3": true,
+  "pass_": true
+ },
+ "her_size_projected": {
+  "B03a": {
+   "min": 0.675,
+   "median": 0.7135,
+   "below_40pct": []
+  },
+  "B03b": {
+   "min": 0.625,
+   "median": 0.6795,
+   "below_40pct": []
+  },
+  "B03c": {
+   "min": 0.444,
+   "median": 0.4875,
+   "below_40pct": []
+  },
+  "B04": {
+   "min": 0.277,
+   "median": 0.476,
+   "below_40pct": [
+    [
+     521,
+     0.374
+    ],
+    [
+     522,
+     0.277
+    ],
+    [
+     525,
+     0.28
+    ],
+    [
+     526,
+     0.399
+    ],
+    [
+     531,
+     0.386
+    ],
+    [
+     532,
+     0.383
+    ]
+   ]
+  },
+  "B05": {
+   "min": 0.518,
+   "median": 0.763,
+   "below_40pct": []
+  }
+ },
+ "her_size": {
+  "B03a": {
+   "min": 0.672,
+   "median": 0.722,
+   "below_40pct": []
+  },
+  "B03b": {
+   "min": 0.733,
+   "median": 0.8,
+   "below_40pct": []
+  },
+  "B03c": {
+   "min": 0.406,
+   "median": 0.503,
+   "below_40pct": []
+  },
+  "B04": {
+   "min": 0.522,
+   "median": 0.6385000000000001,
+   "below_40pct": []
+  },
+  "B05": {
+   "min": 0.633,
+   "median": 0.9305,
+   "below_40pct": []
+  },
+  "B01": {
+   "min": 0.528,
+   "median": 0.594,
+   "below_40pct": []
+  },
+  "B02": {
+   "min": 1.0,
+   "median": 1.0,
+   "below_40pct": []
+  },
+  "B06": {
+   "min": 0,
+   "median": 0.0,
+   "below_40pct": [
+    [
+     576,
+     0
+    ],
+    [
+     577,
+     0
+    ],
+    [
+     578,
+     0
+    ],
+    [
+     579,
+     0
+    ],
+    [
+     580,
+     0
+    ],
+    [
+     581,
+     0
+    ],
+    [
+     582,
+     0
+    ],
+    [
+     583,
+     0
+    ],
+    [
+     584,
+     0
+    ],
+    [
+     585,
+     0
+    ],
+    [
+     586,
+     0
+    ],
+    [
+     587,
+     0
+    ],
+    [
+     588,
+     0
+    ],
+    [
+     589,
+     0
+    ],
+    [
+     590,
+     0
+    ],
+    [
+     591,
+     0
+    ],
+    [
+     592,
+     0
+    ],
+    [
+     593,
+     0
+    ],
+    [
+     594,
+     0
+    ],
+    [
+     595,
+     0
+    ],
+    [
+     596,
+     0
+    ],
+    [
+     597,
+     0
+    ],
+    [
+     598,
+     0
+    ],
+    [
+     599,
+     0
+    ]
+   ]
+  },
+  "B07": {
+   "min": 0.983,
+   "median": 1.0,
+   "below_40pct": []
+  },
+  "B08a": {
+   "min": 0.867,
+   "median": 0.9359999999999999,
+   "below_40pct": []
+  },
+  "B08b": {
+   "min": 0,
+   "median": 0.0,
+   "below_40pct": [
+    [
+     640,
+     0
+    ],
+    [
+     641,
+     0
+    ],
+    [
+     642,
+     0
+    ],
+    [
+     643,
+     0
+    ],
+    [
+     644,
+     0
+    ],
+    [
+     645,
+     0
+    ],
+    [
+     646,
+     0
+    ],
+    [
+     647,
+     0
+    ],
+    [
+     648,
+     0
+    ],
+    [
+     649,
+     0
+    ]
+   ]
+  },
+  "B08c": {
+   "min": 0.85,
+   "median": 0.983,
+   "below_40pct": []
+  },
+  "B09": {
+   "min": 0.833,
+   "median": 0.889,
+   "below_40pct": []
+  },
+  "B12": {
+   "min": 0,
+   "median": 0.244,
+   "below_40pct": [
+    [
+     816,
+     0.167
+    ],
+    [
+     817,
+     0.25
+    ],
+    [
+     818,
+     0.272
+    ],
+    [
+     819,
+     0.272
+    ],
+    [
+     820,
+     0.267
+    ],
+    [
+     821,
+     0.272
+    ],
+    [
+     822,
+     0.278
+    ],
+    [
+     823,
+     0
+    ],
+    [
+     824,
+     0
+    ],
+    [
+     825,
+     0
+    ],
+    [
+     826,
+     0
+    ],
+    [
+     827,
+     0
+    ],
+    [
+     828,
+     0
+    ],
+    [
+     829,
+     0
+    ],
+    [
+     830,
+     0
+    ],
+    [
+     831,
+     0.256
+    ],
+    [
+     832,
+     0.256
+    ],
+    [
+     833,
+     0.256
+    ],
+    [
+     834,
+     0.256
+    ],
+    [
+     835,
+     0.25
+    ],
+    [
+     836,
+     0.256
+    ],
+    [
+     837,
+     0.25
+    ],
+    [
+     838,
+     0.244
+    ],
+    [
+     839,
+     0.244
+    ],
+    [
+     840,
+     0.244
+    ],
+    [
+     841,
+     0.244
+    ],
+    [
+     842,
+     0.244
+    ],
+    [
+     843,
+     0.244
+    ],
+    [
+     844,
+     0.244
+    ],
+    [
+     845,
+     0.239
+    ],
+    [
+     846,
+     0.239
+    ],
+    [
+     847,
+     0.233
+    ],
+    [
+     848,
+     0.233
+    ],
+    [
+     849,
+     0.233
+    ],
+    [
+     850,
+     0.233
+    ],
+    [
+     851,
+     0.233
+    ]
+   ]
+  },
+  "B16a": {
+   "min": 0.389,
+   "median": 0.389,
+   "below_40pct": [
+    [
+     1008,
+     0.389
+    ],
+    [
+     1009,
+     0.389
+    ],
+    [
+     1010,
+     0.389
+    ],
+    [
+     1011,
+     0.389
+    ],
+    [
+     1012,
+     0.389
+    ],
+    [
+     1013,
+     0.389
+    ],
+    [
+     1014,
+     0.389
+    ],
+    [
+     1015,
+     0.389
+    ],
+    [
+     1016,
+     0.389
+    ],
+    [
+     1017,
+     0.389
+    ],
+    [
+     1018,
+     0.389
+    ],
+    [
+     1019,
+     0.389
+    ]
+   ]
+  },
+  "B16a'": {
+   "min": 1.0,
+   "median": 1.0,
+   "below_40pct": []
+  },
+  "B16b": {
+   "min": 0,
+   "median": 0.575,
+   "below_40pct": [
+    [
+     1046,
+     0.333
+    ],
+    [
+     1047,
+     0.217
+    ],
+    [
+     1048,
+     0.1
+    ],
+    [
+     1049,
+     0
+    ],
+    [
+     1050,
+     0
+    ],
+    [
+     1051,
+     0
+    ],
+    [
+     1052,
+     0
+    ],
+    [
+     1053,
+     0
+    ],
+    [
+     1054,
+     0
+    ],
+    [
+     1055,
+     0
+    ]
+   ]
+  },
+  "B17": {
+   "min": 0,
+   "median": 0.0,
+   "below_40pct": [
+    [
+     1056,
+     0
+    ],
+    [
+     1057,
+     0
+    ],
+    [
+     1058,
+     0
+    ],
+    [
+     1059,
+     0
+    ],
+    [
+     1060,
+     0
+    ],
+    [
+     1061,
+     0
+    ],
+    [
+     1062,
+     0
+    ],
+    [
+     1063,
+     0
+    ],
+    [
+     1064,
+     0
+    ],
+    [
+     1065,
+     0
+    ],
+    [
+     1066,
+     0
+    ],
+    [
+     1067,
+     0
+    ],
+    [
+     1068,
+     0
+    ],
+    [
+     1069,
+     0
+    ],
+    [
+     1070,
+     0
+    ],
+    [
+     1071,
+     0
+    ],
+    [
+     1072,
+     0
+    ],
+    [
+     1073,
+     0
+    ],
+    [
+     1074,
+     0
+    ],
+    [
+     1075,
+     0
+    ],
+    [
+     1076,
+     0
+    ],
+    [
+     1077,
+     0
+    ],
+    [
+     1078,
+     0
+    ],
+    [
+     1079,
+     0
+    ]
+   ]
+  }
+ },
+ "axis_id": {
+  "B03a": "LLLLLLLLLLLLLLLLLL",
+  "B03b": "LLLLLLLLLLLLLL",
+  "B03c": "LLLLLLLLLLLLLLLL",
+  "B04": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL--LLLLLLLLLLLLLL",
+  "B05": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "B01": "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "B02": "------------------------------------------------",
+  "B06": "------------------------",
+  "B07": "LLLLLLLLLLLLLLLLLLLLLLLL",
+  "B08a": "LLLLLLLL--------",
+  "B08b": "----------",
+  "B08c": "----------------------",
+  "B09": "------------------------------------------------",
+  "B12": "RRRRRRR--------RRRRRRRRRRRRRRRRRRRRR",
+  "B16a": "LLLLLLLLLLLL",
+  "B16a'": "--------",
+  "B16b": "LLLLLLLLLLLLLLLLLLLLL-------",
+  "B17": "------------------------"
+ },
+ "axis": {
+  "B03a": {
+   "her_left_of_mute": 18,
+   "frames": 18
+  },
+  "B03b": {
+   "her_left_of_mute": 14,
+   "frames": 14
+  },
+  "B03c": {
+   "her_left_of_mute": 16,
+   "frames": 16
+  },
+  "B04": {
+   "her_left_of_mute": 46,
+   "frames": 48
+  },
+  "B05": {
+   "her_left_of_mute": 36,
+   "frames": 36
+  }
+ },
+ "camera": {
+  "B03a": {
+   "eye_path_m": 1.53,
+   "max_turn_deg_s": 7.8,
+   "moving_frames_frac": 0.88,
+   "pelvis_jitter_between_drawings_max": 0.0009,
+   "why": "kote: slow push-in on her coil, 50 mm from her right-front"
+  },
+  "B03b": {
+   "eye_path_m": 1.35,
+   "max_turn_deg_s": 27.6,
+   "moving_frames_frac": 0.85,
+   "pelvis_jitter_between_drawings_max": 0.0007,
+   "why": "knee: trucks with her hiraki-ashi at knee height"
+  },
+  "B03c": {
+   "eye_path_m": 1.74,
+   "max_turn_deg_s": 4.4,
+   "moving_frames_frac": 0.93,
+   "pelvis_jitter_between_drawings_max": 0.0009,
+   "why": "crane up with MUTE's raised axe while she closes in with tsugi-ashi"
+  },
+  "B04": {
+   "eye_path_m": 14.86,
+   "max_turn_deg_s": 352.2,
+   "moving_frames_frac": 0.94,
+   "pelvis_jitter_between_drawings_max": 0.0004,
+   "why": "one move: low on the dodge, tethered up the haft, held on the tap, ~180 deg round the vault"
+  },
+  "B05": {
+   "eye_path_m": 0.87,
+   "max_turn_deg_s": 12.4,
+   "moving_frames_frac": 0.91,
+   "pelvis_jitter_between_drawings_max": 0.0007,
+   "why": "low, arcs ~15 deg from her right-back towards her side while she holds zanshin"
+  },
+  "B01": {
+   "eye_path_m": 0.57,
+   "max_turn_deg_s": 61.8,
+   "moving_frames_frac": 0.94,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "from the east: push in, whip with the edge to the lantern (381), drift"
+  },
+  "B02": {
+   "eye_path_m": 0.24,
+   "max_turn_deg_s": 0.0,
+   "moving_frames_frac": 0.06,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "close-up, slow push; the cut on her shoulder drop"
+  },
+  "B06": {
+   "eye_path_m": 0.16,
+   "max_turn_deg_s": 0.0,
+   "moving_frames_frac": 1.0,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "helmet close-up, slow push through the silence"
+  },
+  "B07": {
+   "eye_path_m": 0.83,
+   "max_turn_deg_s": 422.2,
+   "moving_frames_frac": 0.83,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "her head and shoulders; shake on the hit, frozen hit-stop, follows her out 2f late"
+  },
+  "B08a": {
+   "eye_path_m": 2.76,
+   "max_turn_deg_s": 1595.1,
+   "moving_frames_frac": 0.53,
+   "pelvis_jitter_between_drawings_max": 0.0003,
+   "why": "tethered on her flight, then low beside the pillar for the hit"
+  },
+  "B08b": {
+   "eye_path_m": 0.11,
+   "max_turn_deg_s": 1.1,
+   "moving_frames_frac": 1.0,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "insert: MUTE carried round by its own blow comes back"
+  },
+  "B08c": {
+   "eye_path_m": 0.42,
+   "max_turn_deg_s": 11.7,
+   "moving_frames_frac": 1.0,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "tilts down with her slide and the tail landing, holds and drifts"
+  },
+  "B09": {
+   "eye_path_m": 0.16,
+   "max_turn_deg_s": 2.9,
+   "moving_frames_frac": 1.0,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "follows the bead fragment's bounces"
+  },
+  "B12": {
+   "eye_path_m": 13.39,
+   "max_turn_deg_s": 1710.0,
+   "moving_frames_frac": 0.09,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "top-down; dip + shake on the bite, cracks insert 823-830, drift on the hold"
+  },
+  "B16a": {
+   "eye_path_m": 0.27,
+   "max_turn_deg_s": 2.1,
+   "moving_frames_frac": 1.0,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "over her shoulder at the full wind-up, pushing in"
+  },
+  "B16a'": {
+   "eye_path_m": 0.01,
+   "max_turn_deg_s": 0.0,
+   "moving_frames_frac": 0.14,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "insert: her hand closes on the scabbard"
+  },
+  "B16b": {
+   "eye_path_m": 0.0,
+   "max_turn_deg_s": 93.4,
+   "moving_frames_frac": 0.48,
+   "pelvis_jitter_between_drawings_max": 0.0004,
+   "why": "side medium on the interception, then up after the axe"
+  },
+  "B17": {
+   "eye_path_m": 0.0,
+   "max_turn_deg_s": 18.6,
+   "moving_frames_frac": 0.91,
+   "pelvis_jitter_between_drawings_max": 0.0,
+   "why": "worm's-eye: the axe spins up (as v4.2b)"
+  }
+ },
+ "shake": {
+  "456": {
+   "amp": 0.003,
+   "frames": 4
+  },
+  "470": {
+   "amp": 0.006,
+   "frames": 4
+  },
+  "498": {
+   "amp": 0.008,
+   "frames": 4
+  },
+  "510": {
+   "amp": 0.004,
+   "frames": 4
+  },
+  "606": {
+   "amp": 0.02,
+   "frames": 6
+  },
+  "632": {
+   "amp": 0.008,
+   "frames": 4
+  },
+  "822": {
+   "amp": 0.006,
+   "frames": 4
+  },
+  "1039": {
+   "amp": 0.01,
+   "frames": 8
+  }
+ },
+ "handheld": {
+  "peak_frac_width": 0.0032,
+  "rms": 0.0023,
+  "shortest_period_frames": 4.6,
+  "B10": "not in the sample (unchanged, no handheld)"
+ },
+ "reactions": {
+  "kote_456": {
+   "r_hand_moved_m_by_462": 0.398
+  },
+  "knee_470": {
+   "pelvis_drop_m_by_476": 0.059
+  },
+  "men_510": {
+   "helmet_turn_deg_by_516": 8.0
+  }
+ },
+ "stillness": {
+  "both_still_runs_over_6f": [
+   [
+    545,
+    551
+   ],
+   [
+    559,
+    575
+   ],
+   [
+    577,
+    599
+   ],
+   [
+    652,
+    671
+   ],
+   [
+    673,
+    719
+   ],
+   [
+    775,
+    815
+   ],
+   [
+    829,
+    851
+   ],
+   [
+    949,
+    1007
+   ]
+  ],
+  "nothing_moves_runs_12f_or_more": [
+   [
+    777,
+    791
+   ],
+   [
+    793,
+    815
+   ],
+   [
+    832,
+    851
+   ],
+   [
+    985,
+    1007
+   ]
+  ]
+ },
+ "tsume": {
+  "kote": {
+   "contact": 456,
+   "anticipation": 453,
+   "total_m": 1.511,
+   "last2_m": 1.511,
+   "ratio": 1.0
+  },
+  "knee": {
+   "contact": 470,
+   "anticipation": 466,
+   "total_m": 0.34,
+   "last2_m": 0.222,
+   "ratio": 0.65
+  },
+  "men": {
+   "contact": 510,
+   "anticipation": 505,
+   "total_m": 0.633,
+   "last2_m": 0.666,
+   "ratio": 1.05
+  },
+  "haft_1038": {
+   "contact": 1038,
+   "anticipation": 1032,
+   "total_m": 0.812,
+   "last2_m": 0.504,
+   "ratio": 0.62
+  }
+ },
+ "sound_anchors": {
+  "scabbard_wrist_contact": [
+   456
+  ],
+  "scabbard_knee_contact": [
+   470
+  ],
+  "kojiri_helmet_contact": [
+   510
+  ],
+  "foot_steps_B03": [
+   448,
+   453,
+   456,
+   459,
+   462,
+   466,
+   470,
+   473,
+   476,
+   480,
+   483,
+   486,
+   492,
+   500
+  ],
+  "axe_slab_contact_B04": [
+   498
+  ],
+  "landing_B05": [
+   534
+  ],
+  "designed": {
+   "kote": 456,
+   "knee": 470,
+   "men": 510
+  }
+ },
+ "club_self_clip": {
+  "frames": [],
+  "pass": true
+ },
+ "silhouette_iou": {
+  "kote": {
+   "antic_contact": 0.55,
+   "contact_zanshin": 0.56,
+   "antic_zanshin": 0.33
+  },
+  "knee": {
+   "antic_contact": 0.4,
+   "contact_zanshin": 0.42,
+   "antic_zanshin": 0.34
+  },
+  "men": {
+   "antic_contact": 0.33,
+   "contact_zanshin": 0.18,
+   "antic_zanshin": 0.23
+  },
+  "haft_1038": {
+   "antic_contact": 0.09,
+   "contact_zanshin": null,
+   "antic_zanshin": null
+  }
+ },
+ "outline_on_background": {
+  "378": 0.99,
+  "456": 0.72,
+  "470": 0.99,
+  "498": 0.84,
+  "505": 0.73,
+  "509": 0.8,
+  "510": 0.99,
+  "562": 0.76,
+  "606": 0.69,
+  "632": 1.0,
+  "1038": 0.97,
+  "1040": 0.98
+ },
+ "dead_frames": {
+  "v4.2b": {
+   "runs_ge_0.5s": [
+    [
+     360,
+     372
+    ],
+    [
+     423,
+     443
+    ],
+    [
+     558,
+     575
+    ],
+    [
+     624,
+     650
+    ],
+    [
+     651,
+     671
+    ],
+    [
+     691,
+     719
+    ],
+    [
+     774,
+     791
+    ],
+    [
+     825,
+     851
+    ],
+    [
+     894,
+     911
+    ],
+    [
+     963,
+     983
+    ],
+    [
+     1008,
+     1031
+    ]
+   ],
+   "dead_s": 9.88,
+   "share": 0.341
+  },
+  "v5": {
+   "runs_ge_0.5s": [
+    [
+     691,
+     719
+    ],
+    [
+     774,
+     791
+    ],
+    [
+     900,
+     911
+    ]
+   ],
+   "dead_s": 2.46,
+   "share": 0.085
+  }
+ }
+}

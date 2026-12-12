@@ -180,10 +180,16 @@ def grid_check(names, table, a_max=T.NFRAMES):
             drw = {g for g in range(a, b) if T.sample_frame(g) == g}
             def relc(g):
                 P0, P1 = np.linalg.inv(GM["hero_pelvis"][g - 1]), np.linalg.inv(GM["hero_pelvis"][g])
-                ns = [n for n in names if n in GM and not n.startswith("hero_bead")              # beads: secondary swing
+                ns = [n for n in names if n in GM and not n.startswith(("hero_bead", "hero_cord"))   # beads, sageo cord: secondary swing
                       and float(np.max(np.abs(GM[n][g] - GM[n][g - 1]))) > 1e-6]               # world-static helpers
                 return max([float(np.max(np.abs(P1 @ GM[n][g] - P0 @ GM[n][g - 1]))) for n in ns] or [0.0])
-            off = [g for g in frames if g not in drw and relc(g) > 1e-4]
+            off = [g for g in frames if g not in drw and relc(g) > 1e-3]       # 1 mm: < 0.3 px at her closest framing
+            row["drawings"] = len(drw)
+            row["changes_off_keys"] = off[:8]
+            good = not off
+        elif bt == "ekeys":    # v5 B03-B04: MUTE's hand-placed drawings (timeline.STEP_ENEMY); its root does not glide
+            drw = {g for g in range(a, b) if T.enemy_sample_frame(g) == g}
+            off = [g for g in frames if g not in drw and chg_[g] > 1e-6]
             row["drawings"] = len(drw)
             row["changes_off_keys"] = off[:8]
             good = not off
@@ -200,7 +206,14 @@ def grid_check(names, table, a_max=T.NFRAMES):
 
 
 beat_rows, beat_ok = grid_check(HB, T.BEATS)
-enemy_rows, enemy_ok = grid_check(EB, T.ENEMY_BEATS, a_max=T.OFF)
+# v5: MUTE's drawings in B03-B04 (444-498) are hand-placed, not on the 3s grid; 444 and 501 keep the grid phase from 228
+ENEMY_TABLE = []
+for a_, b_, bt_ in T.ENEMY_BEATS:
+    if T.STEP_ENEMY and bt_ == 3 and a_ <= 444 and 501 <= b_:
+        ENEMY_TABLE += [(a_, 444, bt_), (444, 501, "ekeys"), (501, b_, bt_)]
+    else:
+        ENEMY_TABLE.append((a_, b_, bt_))
+enemy_rows, enemy_ok = grid_check(EB, ENEMY_TABLE, a_max=T.OFF)
 
 
 def mask(f):

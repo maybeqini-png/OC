@@ -201,6 +201,13 @@ def measure(S):
 if __name__ == "__main__":
     bpy.ops.wm.open_mainfile(filepath=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "finisher_previs.blend"))
     A = measure(K.Sampler(bpy))
+    # v5: act 3 is locked - its audio is the v4.2b mix sample for sample, so its anchors stay the v4.2b ones
+    # (C15's last step 1749 is in that mix; the re-measure drops it)
+    base = os.path.join(os.path.dirname(OUT), "v5_baseline", "audio_anchors_v42b.json")
+    if os.path.exists(base):
+        for k, v in json.load(open(base)).items():
+            if v and all(x >= 1080 for x in v):
+                A[k] = v
     json.dump(A, open(OUT, "w"), indent=1)
     for k, v in A.items():
         print(f"{k:26s} {v}")

@@ -28,10 +28,10 @@
   391
  ],
  "scabbard_wrist_contact": [
-  455
+  456
  ],
  "scabbard_knee_contact": [
-  467
+  470
  ],
  "kojiri_helmet_contact": [
   510
@@ -49,16 +49,35 @@
   534
  ],
  "pillar_slide_start": [
-  633
+  635
  ],
  "bead_shatter": [
   672
  ],
  "bead_bounce_1": [
-  680
+  681
  ],
  "bead_bounce_2": [
   691
+ ],
+ "foot_steps_B03": [
+  448,
+  453,
+  456,
+  459,
+  462,
+  466,
+  470,
+  473,
+  476,
+  480,
+  483,
+  486,
+  492,
+  500
+ ],
+ "axe_slab_contact_B04": [
+  498
  ],
  "axe_slab_contact": [
   819

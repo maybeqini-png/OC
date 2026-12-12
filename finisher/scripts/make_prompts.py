@@ -149,7 +149,7 @@ CUTS = {
                 act=[f"{HERO_A}：踩着斧柄跑上去，用鞘尾在头盔上一点，翻到它身后；最高点停 4 帧；袖子跟随，尾巴抬到接近水平帮她平衡，翻身时晚身体 2–4 帧跟过去。", f"{ENEMY}：斧头砸在地上，被她踩着。"],
                 board="仰拍，半环绕，24 mm。", drawings={492: "斧头砸地，她起跑", 539: "她在它身后落地"}),
     "B05": dict(kind="swap", expr="E2 → E1", time="同一黄昏", story="挑衅。",
-                act=[f"{HERO_A}：背对它落地，先眨一下（543–551），侧目回看，头随后转过来，尾尖挑衅地一甩（尾巴＝回答）。"], board="中景，40 mm。",
+                act=[f"{HERO_A}：背对它落地，先低头眨一下（540–543），544 转头到残心；再眨一下（547–550），552 侧目回看，头随后转过来，尾尖挑衅地一甩（尾巴＝回答）。"], board="中景，40 mm。",
                 drawings={540: "背对它落地", 552: "侧目回看（E2）", 564: "尾尖一甩（E1）"}),
     "B06": dict(kind="swap", expr="（反打 E3，可选）", time="同一黄昏，完全无声", story="它转过头来。",
                 act=[f"{ENEMY}：头盔慢慢转过来——下面没有脸。"], board="头盔特写，85 mm。",
@@ -325,7 +325,7 @@ def write_cut(cid, c):
                 L += [f"### 段 {sid}（全局 {a}–{b - 1} 帧）", "",
                       f"输入：`seedance_refs/{sid}_ref.mp4`（{lsrc}）＋首尾两张重绘关键帧 g{a:04d} / g{b - 1:04d}；与相邻段共用的那一帧是停住的帧，接缝处不动。", ""]
                 bl = [f"眨眼是表演：{f0}–{f0 + (12 if k == 'slow' else 9) - 1} 先眨一下（半→闭→半，一拍三，闭眼线在眼睛下方 1/5），眨完才{then}。"
-                      for bc, f0, k, then in BLINKS if bc == cid and a <= f0 < b and lay != "enemy"]
+                      for bc, f0, k, then, *_ in BLINKS if bc == cid and a <= f0 < b and lay != "enemy"]
                 L += six(cid, c, a, b, acts=[f"{who}：{action}。"] + bl + ["本段只做这一个动作；画面里的其他人物保持参考视频里的样子，不另加动作。"])
         for f, what in c["drawings"].items():
             layer = "bg" if c["kind"] == "video-bg" else "char"
@@ -380,18 +380,20 @@ def write_index(n_draw, n_video):
 # de-AI pass: acting blinks (mirrors act12.BLINKS12 / anim.BLINKS3; checks_deai measures them in the scene).
 # (cut, first frame, kind, what comes right after)
 BLINKS = [("A04", 171, "slow", "视线抬起（186）"), ("A07", 327, "norm", "侧目（336）"), ("B02", 396, "norm", "瞥向碎灯笼（405）"),
-          ("B02", 414, "norm", "看回来（423）"), ("B05", 543, "norm", "侧目回看（552），头随后转（555）"),
+          ("B02", 414, "norm", "看回来（423）"), ("B05", 540, "norm", "转头到残心（544）", 1), ("B05", 547, "norm", "侧目回看，头随后转（552）", 1),
           ("B13", 852, "norm", "抬头（864）"), ("B13", 870, "norm", "转头（882）"), ("B13", 912, "norm", "转头（924）"),
           ("C15", 1692, "norm", "头放松低下（1704）")]
 
 
 def write_blinks():
     rows = []
-    for cid, f0, kind, after in BLINKS:
+    for row in BLINKS:
+        cid, f0, kind, after = row[:4]
+        bt = row[4] if len(row) > 4 else 3          # v5 B05: blinks on 1s (one beat each, between the stepped drawings)
         video = CUTS[cid]["kind"] in ("video", "video-bg")
         seq = "半→闭→闭（停一拍）→半" if kind == "slow" else "半→闭→半"
-        rows.append(dict(cut=cid, first_frame=f0, last_frame=f0 + (12 if kind == "slow" else 9) - 1, kind="慢眨" if kind == "slow" else "普通眨眼",
-                         drawings=seq + "，一拍三；闭眼线在眼睛下方 1/5", then=after,
+        rows.append(dict(cut=cid, first_frame=f0, last_frame=f0 + (4 if kind == "slow" else 3) * bt - 1, kind="慢眨" if kind == "slow" else "普通眨眼",
+                         drawings=seq + ("，一拍三" if bt == 3 else f"，一拍{bt}") + "；闭眼线在眼睛下方 1/5", then=after,
                          how="视频生成（提示词写明时间点）" if video else "眼部换画 3 张（半、闭、半；身体原画不变）"))
     with open(os.path.join(OUT, "stepB_blinks.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))

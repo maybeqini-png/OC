@@ -892,7 +892,7 @@ def b16(g):
     recover["base"] = tuple(b0 + (back.normalized() * min(B16_RECOVER[0], back.length) if back.length > 1e-6 else V((0, 0, 0))))
     recover["pel"] = (lunge["pel"][0], lunge["pel"][1], lunge["pel"][2] + B16_RECOVER[1])
     recover["spine"] = (lunge["spine"][0] * B16_RECOVER[2], lunge["spine"][1], lunge["spine"][2])
-    if V5 and g < 1039:                 # v5: explicit drawings - coil 1032 (held), one breakdown 1036, contact 1038
+    if V5 and g <= 1038:                # v5: explicit drawings (not the 0.01x hit-stop times 1038.01..) - coil 1032 (held), one breakdown 1036, contact 1038
         coil = hb(dict(CLUB_HOLD, pel=(0, -0.06, 0.72), spine=(-14, 0, 14), head=(10, 0, -8)), H_B16, yaw)
         return {1030: hb(CLUB_HOLD, H_B16, yaw), 1032: coil, 1036: mix(coil, lunge, 0.30), 1038: lunge}[max(f for f in (1030, 1032, 1036, 1038) if f <= g)]
     return track([(1030, hb(CLUB_HOLD, H_B16, yaw), "io"), (1036, hb(LUNGE_B, pos.lerp(H_B16, 0.4), yaw), "in"), (1038, lunge, "out"),
