@@ -19,6 +19,9 @@ B04_ka3,,,B04,kojiri_helmet_contact,stick-fall1,0.0,onset,0.18,-4,0,2,,third ka
 B04_ka3_layer,,,B04,kojiri_helmet_contact,hyoushigi1,0.0,onset,0.12,-12,0,2,,
 B04_flip_cloth,,,B04,flip_start,rustling-of-clothes1,0.1,onset,0.5,-20,0,4,,
 B05_land,,,B05,landing_B05,walk-leather-shoes1,1.4,onset,0.4,-12,0,3,,
+B03_steps,444,501,B03-B04,foot_steps_B03,walk-leather-shoes1,0.7,onset,0.35,-18,0,3,,v5: okuri-ashi scuffs / tsugi-ashi steps on the slab (round-robin onsets)
+B04_slab_crack,,,B04,axe_slab_contact_B04+4,rock-crack1,0.0,onset,0.9,-16,0,10,,v5: the 498 chop is silent; the slab answers 4 frames later (as B12)
+B05_slide_cloth,,,B05,landing_B05+3,rustling-of-clothes2,0.0,onset,0.4,-22,0,4,,v5: cloth as she slides on after the landing
 SILENCE_B07,600,624,B07,,,,,,,,,,all tracks muted (heartbeat too)
 B08_dust,640,,B08,pillar_slide_start,building-collapse-little2,0.0,onset,1.6,-16,0,8,,impact swallowed; only dust
 B08_trickle,650,,B08,,cliff-stone-falls1,1.0,start,1.2,-24,0,12,,

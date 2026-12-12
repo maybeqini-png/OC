@@ -23,6 +23,24 @@ def drawings(a, b):
     return [f for f in range(a, b) if T.sample_frame(f) == f]
 
 
+def foot_steps(S, a, b, min_move=0.04, gap=2):
+    """v5: drawings where a foot lands somewhere new (moved >= 4 cm since the previous drawing, sole on the slab).
+    With the root travelling on 1s between drawings (tsuke-PAN) a planted foot also slides, so a plant cannot be told
+    by 'stays until the next drawing'; the step is the drawing that puts the foot down in a new place."""
+    dr = drawings(a, b)
+    out = []
+    for side in "lr":
+        for f0, f1 in zip(dr, dr[1:]):
+            p0, p1 = S.M(f"hero_{side}_foot", f0)[:3, 3], S.M(f"hero_{side}_foot", f1)[:3, 3]
+            if np.linalg.norm(p1 - p0) >= min_move and S.wv(f"hero_{side}_foot", f1)[:, 2].min() <= 0.02:
+                out.append(f1)
+    keep = []
+    for f in sorted(set(out)):
+        if not keep or f - keep[-1] > gap:
+            keep.append(f)
+    return keep
+
+
 def foot_plants(S, a, b, ground=None, tol_move=0.004):
     """Frames where a foot arrives and then stays: moved since the previous drawing, same place at the next drawing.
     ground: optional callable(point) -> distance to the support surface (must be <= 1.5 cm at the plant)."""
@@ -89,7 +107,7 @@ def measure(S):
             t = S.bvh("enemy_axe", f)
             dist[f] = min(t.find_nearest(Vector(p))[3] for p in S.wv(f"hero_{side}_foot", f)[::2])
         for f0, f1 in zip(dr, dr[1:]):
-            if dist[f1] <= 0.015 and dist[f0] > 0.03:       # arrives on the haft
+            if dist[f1] <= 0.04 and dist[f0] > 0.06:        # arrives on the haft (v5: the boot sole sits ~3 cm off this foot mesh)
                 haft.append(f1)
     A["foot_contacts_on_haft"] = sorted(set(haft))[:2]
     # B04: the flip starts (pelvis leaves the tap pose)
@@ -107,6 +125,9 @@ def measure(S):
     fz = [(f, S.M("fx_frag_0", f)[2, 3]) for f in range(672, 720)]
     mins = [fz[i][0] for i in range(1, len(fz) - 1) if fz[i][1] < fz[i - 1][1] - 1e-5 and fz[i][1] <= fz[i + 1][1] + 1e-9]
     A["bead_bounce_1"], A["bead_bounce_2"] = [mins[0]], [mins[1] if len(mins) > 1 else mins[0]]
+    # v5: B03-B04 footwork (okuri-ashi / tsugi-ashi / hiraki-ashi) and the 498 chop reaching the slab
+    A["foot_steps_B03"] = foot_steps(S, 444, 501)
+    A["axe_slab_contact_B04"] = [next((f for f in range(488, 501) if S.wv("enemy_axe", f)[:, 2].min() <= 0.01), 498)]
     # B12: the axe blade reaches the slab (+4 applied by the mixer)
     A["axe_slab_contact"] = [next(f for f in range(816, 852) if S.wv("enemy_axe", f)[:, 2].min() <= 0.01)]
     # B13: cord pulls = the three fastest drawings of her hands while tying

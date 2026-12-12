@@ -151,12 +151,39 @@ def beat_of(g):
     return _run(BEATS, g)[2]
 
 
+# v5 (brief v5, R5): B03-B05 drawn as explicit drawings (keys + hand-spaced breakdowns), each held until the next one
+V5 = __import__("os").environ.get("V5", "1") == "1"
+STEP_HERO = [(444, 501, [444, 448, 450, 453, 455, 456, 459, 462, 464, 466, 468, 470, 473, 476, 478, 480, 483, 486, 488, 490,
+                         492, 494, 496, 498, 499, 500]),
+             (535, 576, [535, 537, 539, 540, 542, 544, 552, 555, 558] + list(range(561, 571)) + [573])] if V5 else []
+STEP_ENEMY = [(444, 499, [444, 447, 450, 453, 456, 459, 462, 465, 473, 476, 479, 482, 485, 486, 491, 493, 495, 496, 497, 498])] if V5 else []
+
+
+def next_drawing(g):
+    """v5: the first hero drawing after g inside a stepped range (else g + 1)."""
+    for a, b, fr in STEP_HERO:
+        if a <= g < b:
+            later = [f for f in fr if f > g]
+            return later[0] if later else None
+    return None
+
+
+def _step(table, g):
+    for a, b, fr in table:
+        if a <= g < b:
+            return max(f for f in fr if f <= g)
+    return None
+
+
 def sample_frame(g):
     """Hero drawing frame (on the beat grid)."""
     if g >= OFF:
         return OFF + C.sample_frame(g - OFF)
     if B16_STOP[0] <= g < B16_CATCH:
         return hitstop_time(g)
+    st = _step(STEP_HERO, g)
+    if st is not None:
+        return st
     s0, s1, bt = _run(ACT12_BEATS, g)
     if bt in ("hold",):
         return s0
@@ -170,6 +197,9 @@ def enemy_sample_frame(g):
         return OFF + C.sample_frame(g - OFF)
     if B16_STOP[0] <= g < B16_CATCH:
         return hitstop_time(g)
+    st = _step(STEP_ENEMY, g)
+    if st is not None:
+        return st
     s0, s1, bt = _run(ENEMY_BEATS, g)
     if bt == "card":
         return g

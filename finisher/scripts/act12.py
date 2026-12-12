@@ -173,6 +173,8 @@ def hero_pose_g(g):
         p = hb(dict(TILT_A, head=(-6, 0, -45 if 405 <= g < 423 else 10)), H_A06, north)     # blinks 396-404, 414-422
         return form(p, g), ("sheath", 0.0), "waist"
     if g < 492:                                     # B03: sheathed sword as a club - wrist (456), knee (470)
+        if V5:
+            return club_fixed("B03", g, form(v5_hero(g), g)), ("hand",), "club"
         p = b03(g)
         if g in B03_FOOT:                           # v4.2 (contact scan): mid-arc the left foot clipped a stone block corner
             key, off = B03_FOOT[g]
@@ -182,6 +184,10 @@ def hero_pose_g(g):
             p[key] = (loc.x / HERO.k, loc.y / HERO.k, loc.z / HERO.k) + tuple(p[key][3:])
         return club_fixed("B03", g, form(p, g)), ("hand",), "club"
     if g < 540:                                     # B04: runs up the haft, kojiri on the helmet (510, held 4 frames), flips over
+        if V5 and g <= 500:                         # v5: the dodge under the 498 chop and the run-in
+            return club_fixed("B04", g, form(v5_hero(g), g)), ("hand",), "club"
+        if V5 and g >= 535:                         # v5: landing absorbed, slides on
+            return club_fixed("B05", g, form(v5_hero(g), g)), ("hand",), "club"
         p = b04(g)
         if g < 510:
             return club_fixed("B04", g, form(p, g)), ("hand",), "club"
@@ -189,6 +195,8 @@ def hero_pose_g(g):
             return club_fixed("B04F", g, form(p, g)), ("hand",), "club"
         return form(p, g), ("hand",), "club"
     if g < 600:                                     # B05-B06: lands with her back to it, looks back, tail flick
+        if V5 and g < 576:
+            return club_fixed("B05", g, form(v5_hero(g), g)), ("hand",), "club"
         y = yaw_to(M_STAND, H_B05) + 180.0
         p = track([(540, hb(CROUCH_A, H_B05, y), "io"), (552, hb(CLUB_HOLD, H_B05, y), "io"), (558, hb(LOOKBACK, H_B05, y), "io")], g)
         if B05_RH_DIR is not None:
@@ -345,6 +353,8 @@ def enemy_pose_g(g):
         stp = track_scalar([(396, B01_STEP), (432, 0.0)], g)
         return eb(e_sweep(195.0, B01_H, B01_R), M_STAND + V((0, -stp, 0)), face_s), "hand"
     if g < 492:                                     # B03: raises the axe for a chop
+        if V5:
+            return v5_enemy(g), "hand"
         orig = [(444, eb(e_sweep(195.0, B01_H, B01_R), M_STAND, face_s), "io"), (480, eb(E_RAISE, M_STAND, face_s), "io")]
         if B03_CHOP[0] < g < B03_CHOP[1]:            # v4.2 (main window, option B): the kojiri cuts the wrist mid-chop
             keys = [(B03_CHOP[0], track(orig, B03_CHOP[0]), "io")]
@@ -354,13 +364,15 @@ def enemy_pose_g(g):
             return track(keys, g), "hand"
         return track(orig, g), "hand"
     if g < 540:                                     # B04: chop lands at 498, held while she runs up the haft
+        if V5 and g < 498:
+            return v5_enemy(g), "hand"
         p = track([(492, eb(E_RAISE, M_STAND, face_s), "in"), (498, eb(E_CHOP, M_STAND, face_s), "out"), (528, eb(E_CHOP, M_STAND, face_s), "io"),
                    (539, eb(E_STAND_HEAD, M_STAND, face_s), "io")], g)
-        return p, "hand"
+        return v5_nod(g, p), "hand"
     if g < 600:                                     # B05-B06: the helmet turns slowly towards her
         p = eb(E_STAND, M_STAND, face_s)
         p["head"] = (0, 0, -min(1.0, (g - 576) / 21.0) * 70.0) if g >= 576 else (0, 0, 0)
-        return p, "hand"
+        return v5_nod(g, p), "hand"
     if g < 624:                                     # B07: the one fast move, 6 frames on 1s
         p = track([(600, eb(E_BACK_WIND, M_STAND, face_s), "io"), (606, eb(E_BACK_END, M_STAND, face_s), "out")], g)
         return p, "hand"
@@ -997,10 +1009,18 @@ def char_state(g):
     """Characters at global frame g < 1080 -> (dict name -> Matrix, meta)."""
     sh = T.sample_frame(g)
     lift = sole_lift(g)
-    key = (sh, T.enemy_sample_frame(g), lift)
+    cont = V5 and root_continuous(g) and sh != g and T.next_drawing(g) is not None
+    key = (sh, T.enemy_sample_frame(g), lift, g if cont else None)
     if key in _CS:
         return _CS[key]
     hpose, sw, mode = hero_pose_g(sh)
+    if cont:                                        # v5 (tsuke-PAN): the root travels on 1s, the drawing (pose) holds
+        nx = T.next_drawing(g)
+        p1 = hero_pose_g(nx)[0]
+        t = (g - sh) / float(nx - sh)
+        b0, b1 = V(hpose["base"]), V(p1["base"])
+        dy = (p1["yaw"] - hpose["yaw"] + 180.0) % 360.0 - 180.0
+        hpose = dict(hpose, base=tuple(b0.lerp(b1, t)), yaw=hpose["yaw"] + dy * t)
     if lift:
         hpose = dict(hpose, sole_lift=lift)
     hpose = moving_hold(g, hpose)
@@ -1055,6 +1075,8 @@ def hero_at(g, part="hero_chest", off=(0, 0, 0)):
 
 
 def camera_state(g):
+    if V5 and 444 <= g < 576:
+        return v5_camera(g)
     cid = T.cut_of(g)[0]
     c = T.cut_of(g)
     t = (g - c[1]) / float(max(1, c[2] - c[1] - 1))
@@ -1133,3 +1155,320 @@ def camera_state(g):
         return look((3.3, 0.35, 1.30), (0.15, 0.35, 1.30), 35)
     # B17: worm's-eye from behind MUTE (backlit): MUTE staggering in the foreground, the axe a spinning speck high above
     return look((-0.9, 1.9, 0.30), V((0.15, 0.2, 2.0)).lerp(V((0.2, 0.1, 3.0)), ease(t)), 18)
+
+
+# ============================================================================= v5 action pass (brief v5): B03-B05
+# Every drawing is placed by hand (stepped keys on explicit drawing frames, timeline.STEP_*), no eased in-betweens:
+# anticipation (held 2-8f) -> one or two drawings cover most of the distance (tsume) -> contact -> hit-stop 3f ->
+# zanshin. MUTE: weight back before every swing, carried on by the axe after it, slow recovery.
+V5 = os.environ.get("V5", "1") == "1"
+FACE_S = 180.0
+
+# her poses (body frame: +y forward, +x right; club = sheathed sword in the right hand, kojiri = its tip)
+GEDAN = hand_pose(pel=(0, -0.02, 0.70), spine=(-14, 0, 0), head=(10, 0, 0), lf=(-0.14, -0.20, 0, 15), rf=(0.13, 0.22, 0, -6),
+                  lh_on_hilt=0, lh=(-0.28, 0.06, 0.72), lh_dir=(0, 0.4, -0.9), rh=(0.20, 0.30, 0.68), rh_dir=(0.05, 0.75, -0.66),
+                  rh_up=(0, 0, 1))                                        # gedan: kojiri low between them, knees bent
+KOTE_ANTIC = dict(GEDAN, pel=(0, -0.06, 0.60), spine=(-20, 0, 12), head=(16, 0, -6), rh=(0.22, 0.16, 0.58),
+                  rh_dir=(0.15, 0.55, -0.82), lf=(-0.15, -0.26, 0, 18), rf=(0.12, 0.30, 0, -4))   # coiled: wrist turned down
+THRUST_ANTIC = dict(CROUCH_A, pel=(0, -0.10, 0.48), spine=(-26, 0, 18), head=(22, 0, -10), rh=(0.26, -0.02, 0.62),
+                    rh_dir=(0.05, 0.95, 0.10), rh_up=(0, 0, 1))          # tsuki: club drawn back along the hip
+WAKI = dict(CROUCH_A, pel=(0, -0.06, 0.46), spine=(-30, 0, -8), head=(28, 0, 4), rh=(0.28, -0.06, 0.66),
+            rh_dir=(0.35, -0.80, -0.48), rh_up=(0, 0, 1), lh=(-0.30, 0.12, 0.60))   # waki-gamae: kojiri behind her right hip
+TSUGI_DRAW = dict(WAKI, pel=(0, -0.02, 0.52), lf=(-0.10, 0.02, 0, 10), rf=(0.12, 0.26, 0, -6))       # tsugi-ashi: rear foot drawn up
+TSUGI_STEP = dict(WAKI, pel=(0, 0.14, 0.50), spine=(-34, 0, -6), lf=(-0.14, -0.34, 0.04, 14), rf=(0.13, 0.46, 0, -6))
+BRACE = dict(WAKI, pel=(0, -0.04, 0.44), spine=(-24, 0, -20), head=(20, 0, 24))     # sideways out of the axe line, eyes on it
+LAND_LOW = dict(CROUCH_A, pel=(0, -0.08, 0.36), spine=(-40, 0, 0), head=(34, 0, 0), lf=(-0.22, -0.20, 0, 22), rf=(0.18, 0.34, 0, -8))
+LAND_ZAN = dict(LAND_LOW, pel=(0, -0.06, 0.40), spine=(-34, 0, 14), head=(30, 0, 30), rh=(0.30, 0.04, 0.58),
+                rh_dir=(0.30, -0.86, 0.40), rh_up=(0, 0, 1))             # club reversed under the right arm, at MUTE behind her
+P_FRONT = V((-0.22, 2.62, 0.0))          # in front of MUTE (it faces south), where the 498 chop comes down
+P_ASIDE = V((0.32, 2.52, 0.0))           # one hiraki-ashi step east of the axe line (axe head lands at x ~ 0, y 2.94)
+
+
+def _v5_k1():
+    wrist = eseg(456)["r_forearm"] @ V((0, 0, -ENEMY.forearm * 0.85))
+    pos_w = V((wrist.x + 0.55, wrist.y - 0.85, 0.0))
+    return tap_pose("r_forearm", 456, (0, 0, -ENEMY.forearm * 0.85), pos_w,
+                    dict(CLUB_HOLD, pel=(0, 0.10, 0.74), spine=(-18, 0, -20), head=(15, -30, 0)),
+                    phis=range(-180, 180, 10), ts=(1.0, 0.85, 1.15, 0.7, 0.55, 0.4, 0.3),
+                    view=(lambda pel: anim.cam_matrix(anim.look(pel + V((0.6, -3.0, 0.70)), pel.lerp(V((0, 4.4, 1.2)), 0.45), 32)),
+                          32, 30))      # the v4.2b solve (verified 4.8 mm); its visibility in the v5 B03a camera is checked separately
+
+
+def _v5_k2():
+    knee = eseg(470)["r_thigh"] @ V((0, 0, -ENEMY.thigh * 0.95))
+    pos_k = V((knee.x + 0.55, knee.y - 0.80, 0.0))
+    return tap_pose("r_shin", 470, (0, 0, -ENEMY.shin * 0.12), pos_k, dict(CROUCH_A, rh_on_hilt=0), ts=(1.0, 1.5, 2.0, 2.5, 0.8, 3.0),
+                    also=("r_thigh",), phis=range(-180, 180, 10))
+
+
+_V5H = {}
+
+
+def v5_hero_keys():
+    """{drawing frame: pose} for 444-500 (B03 + B04 run-in) and 535-575 (landing + B05)."""
+    if _V5H:
+        return _V5H
+    k1, k2 = _v5_k1(), _v5_k2()
+    pw, pk = V(k1["base"][:2] + (0.0,)), V(k2["base"][:2] + (0.0,))
+    h0 = H_A06
+    y0 = 0.0
+    yk = yaw_to(pw, pk)
+    c = eseg(462)["pelvis"].translation
+    away = V((pk.x - c.x, pk.y - c.y, 0.0)).normalized()
+    pr = pk + away * 0.28                                                  # okuri-ashi back after the knee: one step out
+    K = {}
+    K[444] = hb(GEDAN, h0, y0)
+    K[448] = hb(dict(GEDAN, rf=(0.13, 0.30, 0, -6)), h0.lerp(pw, 0.22), y0)          # okuri-ashi: front foot slides
+    K[450] = hb(GEDAN, h0.lerp(pw, 0.42), y0 + 0.4 * (k1["yaw"] - y0))              # ... the rear foot follows
+    K[453] = hb(KOTE_ANTIC, h0.lerp(pw, 0.70), y0 + 0.8 * (k1["yaw"] - y0))         # coiled, wrist turned down (held 2f)
+    K[455] = mix(K[453], k1, 0.35)
+    K[456] = k1                                                            # contact (held 456-458: hit-stop)
+    K[459] = dict(k1, spine=tuple(a + b for a, b in zip(k1["spine"], (-4, 0, 0))), head=tuple(a + b for a, b in zip(k1["head"], (6, 0, 0))))
+    K[462] = hb(dict(GEDAN, pel=(0, 0.04, 0.62)), b03_arc(pw, pk, 0.30), yaw_to(b03_arc(pw, pk, 0.30), pk))   # hiraki-ashi round it
+    K[464] = hb(dict(GEDAN, pel=(0, 0.02, 0.58)), b03_arc(pw, pk, 0.62), yaw_to(b03_arc(pw, pk, 0.62), pk))
+    K[466] = hb(THRUST_ANTIC, b03_arc(pw, pk, 0.86), yaw_to(b03_arc(pw, pk, 0.86), pk))   # tsuki drawn back (held 2f)
+    K[468] = mix(K[466], k2, 0.35)
+    K[470] = k2                                                            # contact (held 470-472)
+    K[473] = dict(k2, head=tuple(a + b for a, b in zip(k2["head"], (-8, 0, 0))))      # zanshin: eyes up to the helmet
+    K[476] = hb(dict(WAKI, pel=(0, -0.04, 0.50)), pk.lerp(pr, 0.75), yk)             # okuri-ashi back, sinking
+    K[478] = hb(WAKI, pr, yk)                                              # deep knee bend (held 2f) while it raises the axe
+    yf = yaw_to(pr, P_FRONT)
+    K[480] = hb(TSUGI_DRAW, pr.lerp(P_FRONT, 0.12), yf)                    # tsugi-ashi: rear foot drawn up
+    K[483] = hb(TSUGI_STEP, pr.lerp(P_FRONT, 0.55), yf)                    # ... long step under the raised axe
+    K[486] = hb(TSUGI_DRAW, pr.lerp(P_FRONT, 0.82), yf + 0.5 * (0.0 - yf))
+    K[488] = hb(WAKI, P_FRONT, 0.0)                                        # in front of it, low, waiting for the chop
+    K[490] = hb(dict(WAKI, pel=(-0.05, -0.04, 0.46)), P_FRONT, 0.0)        # weight on the left foot (anticipation)
+    K[492] = hb(dict(BRACE, lf=(-0.20, -0.10, 0, 20)), P_FRONT.lerp(P_ASIDE, 0.72), -12.0)   # hiraki-ashi: out of the axe line
+    K[494] = hb(BRACE, P_ASIDE, -18.0)
+    K[496] = hb(dict(BRACE, pel=(0, -0.05, 0.42)), P_ASIDE, -18.0)        # braced as the axe comes down beside her
+    K[498] = K[496]
+    p500 = b04(500)
+    K[499] = mix(K[498], p500, 0.5)
+    K[500] = p500
+    # landing (534 in b04_air) -> absorb + slide on (momentum of the vault), club reversed at MUTE behind her
+    y5 = yaw_to(M_STAND, H_B05) + 180.0
+    sl = (H_B05 - V((M_STAND.x, M_STAND.y, 0.0))).normalized()
+    pl = V(b04(534)["base"][:2] + (0.0,))
+    K[535] = hb(dict(CROUCH_A, pel=(0, -0.06, 0.42)), pl, y5)
+    K[537] = hb(LAND_LOW, pl + sl * 0.05, y5)
+    K[539] = hb(LAND_LOW, pl + sl * 0.09, y5)
+    K[540] = hb(LAND_LOW, pl + sl * 0.12, y5)
+    K[542] = hb(LAND_ZAN, pl + sl * 0.14, y5)
+    K[544] = hb(LAND_ZAN, pl + sl * 0.15, y5)                              # low zanshin, held 544-551 (ears / tail move)
+    base5 = pl + sl * 0.15
+    K[552] = hb(dict(CROUCH_A, pel=(0, -0.04, 0.56)), base5, y5)           # rises on 3s, club back to the B05 hold
+    K[555] = mix(hb(CROUCH_A, base5, y5), hb(CLUB_HOLD, base5, y5), 0.6)
+    K[558] = hb(LOOKBACK, base5, y5)
+    _V5H.update(K)
+    return _V5H
+
+
+def v5_hero(g):
+    """Hero pose at drawing frame g (444-500, 535-575)."""
+    K = v5_hero_keys()
+    fs = sorted(K)
+    f = max(x for x in fs if x <= g) if g >= fs[0] else fs[0]
+    p = dict(K[f])
+    if 535 <= g < 576:
+        if B05_RH_DIR is not None and g >= 555:
+            p["rh_dir"] = B05_RH_DIR
+        p["tail_amp"] = 35.0 if 561 <= g < 570 else (14.0 if 544 <= g < 552 else 8.0)
+        p["tail_ph"] = 1.6 if 561 <= g < 564 else (-1.4 if 564 <= g < 570 else 0.0)
+        if 545 <= g < 552:                                     # ears turn back to MUTE while she holds low
+            p["ear_l"] = p["ear_r"] = 25.0
+    return p
+
+
+# MUTE: weight back -> swing -> carried on -> knee gives -> raise again -> gravity chop (498)
+def _e(p, pel=(0, 0, 0), spine=(0, 0, 0), head=(0, 0, 0)):
+    q = dict(p)
+    q["pel"] = tuple(a + b for a, b in zip(p["pel"], pel))
+    q["spine"] = tuple(a + b for a, b in zip(p["spine"], spine))
+    q["head"] = tuple(a + b for a, b in zip(p["head"], head))
+    return q
+
+
+_V5E = {}
+
+
+def v5_enemy_keys():
+    if _V5E:
+        return _V5E
+    orig = [(444, eb(e_sweep(195.0, B01_H, B01_R), M_STAND, FACE_S), "io"), (480, eb(E_RAISE, M_STAND, FACE_S), "io")]
+    arms = dict(B03_CHOP_ARMS)
+    p450 = _e(dict(track(orig, 450), **arms[450]), pel=(0, -0.06, -0.02), spine=(6, 0, 0))     # shouldered, weight back
+    p456 = dict(track(orig, 456), **arms[456])                                                 # the kote contact pose (as v4.2b)
+    p462 = _e(dict(track(orig, 462), **arms[462]), pel=(0.05, 0, 0), spine=(0, 0, -12))        # deflected: the axe takes it
+    p465 = _e(p462, pel=(0.03, 0.02, -0.03), spine=(-4, 0, -6))                                # carried on, weight on the right leg
+    buckle = _e(p465, pel=(0, 0.02, -0.07), spine=(-6, 0, 0), head=(6, 0, 0))                 # the struck knee gives
+    top = _e(eb(E_RAISE_HIGH, M_STAND, FACE_S), pel=(0, -0.08, 0), spine=(8, 0, 0))            # axe overhead, weight back
+    chop = eb(E_CHOP, M_STAND, FACE_S)
+    K = {444: track(orig, 444)}
+    K[447] = mix(K[444], p450, 0.5)
+    K[450] = p450
+    K[453] = mix(p450, p456, 0.30)
+    K[456] = p456
+    K[459] = mix(p456, p462, 0.55)
+    K[462] = p462
+    K[465] = p465
+    K[473] = mix(p465, buckle, 0.35)                                                           # reacts 3f late, on 3s
+    K[476] = mix(p465, buckle, 0.85)
+    K[479] = mix(buckle, top, 0.25)
+    K[482] = mix(buckle, top, 0.55)
+    K[485] = mix(buckle, top, 0.85)
+    K[486] = top                                                                               # held 486-490
+    for f, t in ((491, 0.08), (493, 0.22), (495, 0.45), (496, 0.62), (497, 0.82)):            # gravity: slow, then fast
+        K[f] = mix(top, chop, t)
+    K[498] = chop
+    _V5E.update(K)
+    return _V5E
+
+
+def v5_enemy(g):
+    K = v5_enemy_keys()
+    f = max(x for x in K if x <= g) if g >= 444 else 444
+    return dict(K[f])
+
+
+V5_NOD = [(511, 0.0), (514, 5.0), (517, 9.0), (530, 10.0), (539, 7.0), (545, 2.0), (549, 0.0)]   # helmet bows 2f after the tap
+
+
+def v5_nod(g, p):
+    if not (V5 and 511 <= g < 549):
+        return p
+    q = dict(p)
+    q["head"] = (p["head"][0] + track_scalar(V5_NOD, g), p["head"][1], p["head"][2])
+    return q
+
+
+# ---- cameras: one camera move per drawing frame (on 1s); the characters stay on their drawings
+V5_HITS = {456: (0.003, 3), 470: (0.006, 4), 498: (0.008, 4), 510: (0.004, 3)}    # shake from the hit frame: amp (frame width), frames
+V5_FREEZE = [(456, 459), (470, 473), (510, 514)]                                   # hit-stops: the camera holds with them
+
+
+def _cam_t(g):
+    for a, b in V5_FREEZE:
+        if a <= g < b:
+            return a
+    return g
+
+
+V5_ROOT_HOLD = [(453, 455), (456, 459), (466, 468), (470, 473)]   # anticipation / hit-stop: the root holds too
+
+
+def root_continuous(g):
+    """v5 (main window, tsuke-PAN): in the followed shots her root moves on 1s between drawings."""
+    if not (444 <= g < 501 or 535 <= g < 576):
+        return False
+    return not any(a <= g < b for a, b in V5_ROOT_HOLD)
+
+
+def smooth_hero(g, part="hero_pelvis", w=2):
+    """The camera follows her root (x, y: continuous on 1s) at her pelvis height, low-passed over +-w frames."""
+    acc, ws = V((0, 0, 0)), 0.0
+    for d in range(-w, w + 1):
+        k = w + 1 - abs(d)
+        st, meta = char_state(min(max(g + d, 444), 575))
+        b = meta["hero_pose"]["base"]
+        acc += V((b[0], b[1], st[part].translation.z)) * k
+        ws += k
+    return acc / ws
+
+
+def _shake(g):
+    sx = sy = 0.0
+    for f0, (amp, n) in V5_HITS.items():
+        a, b = anim.shake(g, f0, amp, n)
+        sx, sy = sx + a, sy + b
+    return sx, sy
+
+
+def _hand(g, amp):
+    a, b = anim.handheld(g, amp)
+    return a, b
+
+
+def cam_b03a_at(pel, g):
+    """B03a (444-461): 50 mm from her right-front (east), eye 0.75 m; slow push-in 444-455."""
+    e = min(1.0, max(0.0, (g - 444) / 11.0))
+    d = V((3.75, -1.10, 0.0)) * (1.0 - 0.08 * e)
+    wrist = V((-0.14, 3.97, 1.37))
+    tgt = V((pel.x, pel.y, 0.62)).lerp(wrist, 0.30)                      # feet in frame: the okuri-ashi is part of the cut
+    return anim.look(V((pel.x, pel.y, 0.0)) + d + V((0, 0, 0.62)), tgt, 50)
+
+
+def _lin(x, a, b):
+    return min(1.0, max(0.0, (x - a) / float(b - a)))
+
+
+def cam_b04(t):
+    """B04 as one shot: low from the east while she dodges the chop (492-500), tethered up the haft (501-510, her
+    size held), held with the tap (510-513), then ~180 deg round her via the south through the vault (514-539).
+    Angle, radius, height and aim are continuous (no jump at 501 / 514)."""
+    pel = smooth_hero(t)
+    if t <= 500:
+        ang, r, dz = -28.0, 2.885, 0.05
+    elif t <= 510:
+        k = _lin(t, 501, 510)
+        ang, r, dz = -28.0 + 14.0 * k, 2.885 - 0.185 * k, 0.05 + 0.20 * k
+    elif t < 514:
+        ang, r, dz = -14.0, 2.70, 0.25
+    else:
+        k = ease(_lin(t, 514, 539), "io")
+        ang = -14.0 - 178.0 * k
+        # close while she is tucked over its shoulder (k 0.15-0.42), then wide round the west stone lantern
+        # (x -2.3..-1.7, y 2.9..3.5) and in again for the landing
+        r = (2.70 - 0.8 * _lin(k, 0.0, 0.15) + 0.55 * _lin(k, 0.42, 0.55) - 0.05 * _lin(k, 0.78, 1.0))
+        dz = 0.25 + 0.55 * math.sin(math.pi * k) - 0.45 * k
+    a = math.radians(ang)
+    eye = V((pel.x, pel.y, pel.z + dz)) + V((math.cos(a) * r, math.sin(a) * r, 0.0))
+    if 498 <= t < 500:                                                     # the axe bites the slab: camera dips 2f
+        eye.z -= 0.03
+    aim0 = V((pel.x, pel.y, 0.80)).lerp(V((0.0, 3.3, 1.2)), 0.30)         # her and the falling axe
+    aim1 = pel + V((0, 0, 0.12))
+    tgt = aim0.lerp(aim1, ease(_lin(t, 499, 505), "io"))
+    return anim.look(eye, tgt, 28)
+
+
+def v5_camera(g):
+    t = _cam_t(g)
+    sx, sy = _shake(g)
+    if g < 462:                                                            # B03a: kote
+        c = cam_b03a_at(smooth_hero(t), t)
+        hx, hy = _hand(t, 0.002)
+    elif g < 476:                                                          # B03b: knee, 35 mm, knee height, trucks with her
+        pel = smooth_hero(t)
+        knee = V((-0.40, 4.25, 0.50))
+        tgt = V((pel.x, pel.y, 0.60)).lerp(knee, 0.40)
+        c = anim.look(V((pel.x, pel.y, 0.0)) + V((0.55, -2.55, 0.40)), tgt, 35)
+        hx, hy = _hand(t, 0.002)
+    elif g < 492:                                                          # B03c: her left-back, crane up with the raised axe
+        e = min(1.0, max(0.0, (t - 476) / 13.0))
+        pel = smooth_hero(t)
+        # 20 mm low angle from her right-back (SE: she stays screen-left): she fills the lower half, the axe going up
+        # over MUTE's head stays in the top of the frame; the camera rises a little and tilts up with the axe
+        tgt = V((pel.x, pel.y, 1.00 + 0.30 * e))
+        c = anim.look(V((pel.x, pel.y, 0.0)) + V((0.75, -2.10, 0.35 + 0.20 * e)), tgt, 20)
+        hx, hy = _hand(t, 0.002)
+    elif g < 540:                                                          # B04: one continuous move 492-539
+        c = cam_b04(t)
+        hx, hy = _hand(t, 0.002)
+    else:                                                                  # B05: low, 40 mm, arcs ~15 deg from her right-back to her side
+        pel = smooth_hero(t)
+        k = min(1.0, max(0.0, (t - 540) / 32.0))
+        mute = V((0.0, 4.4, 1.3))
+        d = V((pel.x - mute.x, pel.y - mute.y, 0.0)).normalized()
+        a = math.radians(15 + 15 * k)      # her screen-left of MUTE (as at the end of B04); the west lantern stays out of the line to MUTE
+        r = V((d.x * math.cos(a) - d.y * math.sin(a), d.x * math.sin(a) + d.y * math.cos(a), 0.0))
+        tgt = V((pel.x, pel.y, 0.62)).lerp(mute, 0.18)                    # her whole figure, feet in
+        c = anim.look(V((pel.x, pel.y, 0.0)) + r * 3.1 + V((0, 0, 0.50)), tgt, 35)
+        hx, hy = _hand(t, 0.002)
+    c["shift_x"] += sx + hx
+    c["shift_y"] += sy + hy
+    return c
+
+
+if V5:      # v5: the club solve windows follow the new drawings (B03 taps unchanged; B05 keeps the reversed club off her)
+    CLUB_WINDOWS["B03"] = (444, 492, lambda h: form(v5_hero(h), h), {456: {"r_forearm"}, 470: {"r_shin", "r_thigh"}})
+    CLUB_WINDOWS["B04"] = (492, 510, lambda h: form(v5_hero(h) if h <= 500 else b04(h), h), {}, True)
+    CLUB_WINDOWS["B05"] = (535, 576, lambda h: form(v5_hero(h), h), {})
