@@ -92,6 +92,9 @@ def all_mats():
     mats["bead"] = make_mat("bead", GRAYS["bead"], rough=0.25)
     mats["bead_glint"] = make_mat("bead_glint", 0.9, emit=1.5, rough=0.1)
     mats["enemy_crack"] = make_mat("enemy_crack", 1.0, emit=4.0)          # MUTE's chest crack: white emission (magenta in the art)
+    mats["slab_crack"] = make_mat("slab_crack", 0.05)                     # v5.1 B12: groove floor (dark)
+    mats["slab_lip"] = make_mat("slab_lip", 0.92, emit=0.8)               # chipped lips catch the light
+    mats["slab_chip"] = make_mat("slab_chip", 0.80, emit=0.35)            # square chips
     return mats
 
 
@@ -497,6 +500,9 @@ def main():
     for j in range(anim.N_ARC):                                           # v4.1 enso: one stroke of stone dust
         objs[f"fx_arc{j:02d}"] = mesh_obj(f"fx_arc{j:02d}", DG.enso_seg(j, anim.ENSO_R, anim.ENSO_THETA0), mats, smooth=False, coll=cols["Domain"])
     objs["fx_probe"] = mesh_obj("fx_probe", [(*ellipsoid(0.02, 0.02, 0.02), "chrome")], mats, coll=cols["Domain"])
+    import slab_crack                                                     # v5.1 (main window): B12 slab cracks + chips
+    for nm, parts in slab_crack.meshes():
+        objs[nm] = mesh_obj(nm, parts, mats, smooth=False, coll=cols["FX"])
     for i in range(len(anim.HALO_R)):                                     # v4.1 halo: back of the mirror (naikou kamon)
         for side in (0, 1):
             for j in range(anim.n_shard(i)):

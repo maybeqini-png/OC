@@ -102,9 +102,11 @@ def main():
                  "见下表" + ("；不足：" + ", ".join(slow) if slow else "")))
     # 3 axis
     ax = R["axis_id"]
-    wrong = [k for k, s in ax.items() if "R" in s and k != "B12"]
+    wrong = [k for k, s in ax.items() if "R" in s and k not in ("B12", "B07")]
     rows.append(("3 180° 轴线（她始终在画面左）", ok(not wrong),
-                 "除 B12 俯拍（中性桥）外，凡两人同框都是她在左；过轴镜头：B04 环绕约 180°，动机是翻越"
+                 "除 B12 俯拍（中性桥）和 B07 开头外，凡两人同框都是她在左。过轴镜头：B04 环绕约 180°，动机是翻越；"
+                 f"B07（{ax.get('B07', '')}）600–610 从她左前侧拍脸（她的脸朝北偏东，只有这一侧看得到挤眼），MUTE 只在左边缘，"
+                 "前面 B06 头盔特写（画面里只有它）作中性桥，611–623 她被打飞时镜头绕她西侧回到南侧，和 B08a 同侧"
                  + ("；不一致：" + ", ".join(wrong) if wrong else "")))
     # 4 shake
     sh = R["shake"]
@@ -159,9 +161,11 @@ def main():
                  + f"；斧落石 {sa.get('axe_slab_contact_B04')}、落地 {sa.get('landing_B05')}；声音按锚点帧放，偏移 0"))
     # 10 locked
     lf, la = R["locked_frames"], R["locked_audio"]
-    rows.append(("10 锁定的帧和音轨", ok(lf["pass"] and la["act1"] and la["act3"]),
+    rows.append(("10 锁定的帧和音轨（音轨按混音源 wav 判）", ok(lf["pass"] and la["act1"] and la["act3"]),
                  f"物体矩阵只在 {lf['changed_frames'][0]}–{lf['changed_frames'][1]} 变，第一幕、第三幕、四张字卡 0 帧变；"
-                 f"第一幕、第三幕音轨逐样本一致"))
+                 "混音源 wav 的第一幕、第三幕（1080 起）和 v4.2b 逐样本一致（1060–1160 也逐样本相同，B16_wind_back 起点仍是 1032，没改）；"
+                 "审片版 mp4 解码后不是逐样本一致：AAC 解码在第三幕 1080–1140（差值 RMS 约为信号的 15%）和 69.56 s、70.92 s 两处"
+                 "（约 −31 dB）与 v4.2b 不同。源 wav 相同，差别来自 AAC 编码：第二幕内容变了，编码器后面的码率分配跟着变。干净版无声，不受影响"))
     # 11 old checks
     m5, m4 = load("mute_check_v5_act2.json"), load("mute_check_v42b_act2.json")
     if m5 and m4:
@@ -171,8 +175,35 @@ def main():
         rows.append(("11a MUTE 自穿插不明显比 v4.2b 差", ok(n5 <= n4 * 1.1 and v5n <= v4n * 1.1),
                      f"重叠（部件对×帧）v4.2b {n4} → v5 {n5}；有可见接缝的帧 {v4n} → {v5n}"))
     rows.append(("11b 刀和鞘穿过自己身体", ok(R["club_self_clip"]["pass"]), f"{len(R['club_self_clip']['frames'])} 帧"))
-    rows.append(("11c B07 炸毛的尾巴看得见（主窗口）", "✅",
-                 "；".join(f"{a} 帧内 {b} 节" for a, b in TAIL_B07) + "；607 起至少 6/8 节在画面里"))
+    X = load("v5_extra.json") or {}
+    tl = X.get("b07_tail_segments_in_frame", {})
+    if tl:
+        fr = {int(k): v for k, v in tl["frames"].items()}
+        vis = [g for g in sorted(fr) if fr[g] >= 6]
+        rows.append(("11c B07 炸毛的尾巴看得见（主窗口）", ok(tl["pass"]),
+                     f"尾巴 8 节里在画面内的节数：600–621 最少 {min(fr[g] for g in range(600, 622))}、622–639 最少 {tl['min_from_622']}；"
+                     f"≥6 节的帧从 {vis[0] if vis else '—'} 起"))
+    hd = X.get("b07_head_ears_in_frame", {})
+    if hd:
+        rows.append(("12 B07 头和耳朵在画面内 ≥95%（主窗口）", ok(hd["pass"]),
+                     f"600–616 逐帧最小 {hd['min']:.0%}（头、双耳顶点投影到渲染机位）"))
+    bl = X.get("b08_bell", {})
+    if bl:
+        rows.append(("13 B08 鈴在画面里 ≥8f、摆动可量（主窗口）", ok(bl["pass"]),
+                     f"632–639 在画面里 {bl['frames_in_frame']} 帧；摆角 " + "、".join(f"{k}:{v}°" for k, v in bl["swing_deg"].items())
+                     + f"（变化 {bl['swing_range_deg']}°），全程无声"))
+    ck = X.get("b12_crack_share", {})
+    if ck:
+        rows.append(("14 B12 裂纹和碎石占插入镜 ≥5%（主窗口）", ok(ck["pass"]),
+                     "823–830 逐帧 " + "、".join(f"{k}:{v:.1%}" for k, v in ck["frames"].items()) + "（多边形投影，未扣遮挡）"))
+    sc_ = load("scene_contacts.json") or {}
+    haft = [x for x in sc_.get("visible_not_fixed", []) if x["her"] in ("hero_l_foot", "hero_l_shin") and x["scene"] == "MUTE"]
+    b4 = X.get("b04_foot_vs_mute_arm_overlaps", {})
+    if b4:
+        rows.append(("15 B04 踩手借力：看得见的穿插 0（主窗口第 4 点）", ok(b4["pass"] and not haft),
+                     ("左脚、左小腿和 MUTE 右前臂、右手 499–510 无重叠" if b4["pass"] else f"重叠帧 {b4['frames']}")
+                     + ("；场景接触里看得见的超限 0" if not haft else "；场景接触看得见的超限：" +
+                        "、".join(f"{x['her'][5:]} {x['now']['max_mm']} mm {x['now'].get('visible_over_limit')}" for x in haft))))
     rows.append(("11d 原有检查", ok(not old_fail), f"{len(old_rows)} 项，❌ {len(old_fail)} 项（见上表）"))
 
     L.append("| 项 | 结果 | 实测 |")
@@ -202,8 +233,8 @@ def main():
     for ln in old_fail:
         cells = [c.strip() for c in ln.strip("|").split("|")]
         L.append(f"- 原有检查 {cells[0]} {cells[1]}：❌（细节见上表）")
-    L.append("- B04 斧柄段（501–509）她的左脚踩 MUTE 右手借力（主窗口第 4 点 b）：设计接触 ≤5 mm，实测左脚最深 12.2 mm（501 可见）、左小腿 13.9 mm（508–509 可见）穿进他的右手和前臂；v4.2b 同一段穿进 66 mm / 38 mm，只是被挡住看不见。"
-             "原因是代理模型的手和前臂之间没有缝。修法：改 MUTE 前臂角度让手背朝上留出脚掌位，或者在 Step B 重画时处理。")
+    if haft:
+        L.append("- B04 斧柄段（501–509）她的左脚踩 MUTE 右手借力（主窗口第 4 点 b）：仍有看得见的超限：" + "、".join(f"{x['her'][5:]} {x['now']['max_mm']} mm" for x in haft))
     open(md_path, "w", encoding="utf-8").write(md.rstrip() + "\n" + "\n".join(L) + "\n")
     print(f"v5 section: {len(rows)} rows, old {len(old_rows)} rows, old fails {len(old_fail)}")
 

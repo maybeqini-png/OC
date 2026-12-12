@@ -115,7 +115,8 @@ def e_sweep(angle_deg, h=1.30, r=0.95):
 E_RAISE = ep(pel=(0, 0, 1.22), spine=(10, 0, 0), head=(-10, 0, 0), lf=(-0.32, 0.1, 0, 6), rf=(0.32, -0.1, 0, -6),
              lh=(-0.25, 0.10, 2.05), lh_dir=(0.3, -0.5, 0.8), **axe_hand((0.20, 0.0, 2.15), (0.0, -0.6, 0.8), (0, 1, 0)))
 E_CHOP = ep(pel=(0, 0.15, 1.05), spine=(-28, 0, 0), head=(18, 0, 0), lf=(-0.32, 0.30, 0, 6), rf=(0.32, -0.25, 0, -6),
-            lh=(-0.12, 0.70, 0.95), lh_dir=(0.1, 0.8, -0.6), **axe_hand((0.05, 0.85, 0.95), (-0.05, 0.62, -0.78), (0, 1, 0)))
+            lh=(-0.12, 0.70, 0.95), lh_dir=(0.1, 0.8, -0.6),
+            **axe_hand((0.05, 0.85, 0.95), (-0.05, 0.62, -0.78), (0, 1, 0)))
 # B07 backhand: she is behind its right shoulder -> wind up across the body to the left-front, whip out to the right-back
 E_BACK_WIND = ep(pel=(0, 0, 1.20), spine=(-6, 0, 35), head=(0, 0, 25), lf=(-0.30, 0.10, 0, 6), rf=(0.32, -0.10, 0, -6),
                  lh=(-0.55, 0.20, 1.05), lh_dir=(0, 0.5, -0.8), **axe_hand((-0.45, 0.55, 1.35), (-0.5, 0.7, 0.4), (0, 0, 1)))
@@ -699,7 +700,8 @@ def b04(g, raw=False):
         lf_yaw = 10.0
         if V5:      # v5 (main window b): the run's end is his hands - her left foot is planted on the back of his right hand
             lw = eseg(g)["r_hand"].translation - up * 0.10 + V((0.0, 0.0, 0.13))   # knuckle end: the shin stays off the forearm
-            lf_yaw = 75.0                                                  # the foot across his hand, not along the forearm
+            lf_yaw = -40.0      # v5.1: toe to her right-front, away from MUTE's right forearm (75 put the toe into it)
+            p["lk_pole"] = (0.15, 0.55, 0.82)   # v5.1: knee up / forward (a crouch on his hand): the shin no longer lies across the forearm
         lf = inv @ lw
         p["lf"] = (lf.x / HERO.k, lf.y / HERO.k, lf.z / HERO.k, lf_yaw if V5 else 10)
         return p if raw else feet_on_haft(p, g)
@@ -772,6 +774,8 @@ def feet_on_haft(p, g):
     if _HAFT_RF["rf"] != 0.0:
         p = raised(p, "rf", _HAFT_RF["rf"])
     z = need(p, "lf", ("l_foot", "l_shin"))
+    if V5 and 501 <= g <= 509:      # v5.1: the depth model's forearm is slimmer than MUTE's armoured mesh - at "touching" by the
+        z += 0.028                  # model the scan measured 13 mm in; the forearm slopes ~50 deg, so ~2x that lift clears it
     if z > 0.0:
         p = raised(p, "lf", z)
     return p
@@ -983,6 +987,10 @@ def suzu_angle(g):
 def props(g, layer_off=None):
     """Lantern (split in B01) and bead fragments; follow the peel offset of their band during the domain."""
     out = {"prop_lantern_base": Matrix.Translation(LANTERN), "prop_lantern_top": lantern_top(g)}
+    if V5 and 822 <= g < 852:                       # v5.1: B12 slab cracks + chips round the blade's bite point
+        import slab_crack
+        bite = axe_world(822) @ V((0, 0, 1.0))
+        out.update(slab_crack.state(g, V((bite.x, bite.y, 0.0))))
     ax, ay = suzu_angle(g)
     out["prop_suzu"] = Matrix.Translation(SUZU_PIVOT) @ Matrix.Rotation(ax, 4, "X") @ Matrix.Rotation(ay, 4, "Y")
     out["prop_ema_haiden"] = Matrix.Translation(EMA_HAIDEN)
@@ -1546,26 +1554,37 @@ def v5_camera_act2(g):
     elif cid == "B06":          # helmet close-up: slow push (the silence holds, the frame does not)
         hd = char_state(g)[0]["enemy_head"] @ V((0, 0.10, 0.20))
         cc = anim.look(hd + V((-0.95, 0.75, 0.05)) * (1.0 - 0.07 * u), hd, 85)
-    elif cid == "B07":          # her head and shoulders (>= 60 %); shake on 606, frozen 608-610, follows her out 2f late
+    elif cid == "B07":
+        # v5.1 (main window): her head, ears and face stay in frame 600-616. Her face points north-north-east (away from the
+        # south side), so the camera starts at her left-front (NNW of her): MUTE's arm comes in from the left edge. As she
+        # is blown away (611-623) the camera swings round her west side back to the south (B08a's side): a visible,
+        # motivated cross back; B06 (the helmet alone) is the neutral bridge in front of it.
         hd0 = _her(600, "hero_head")
+        k = ease(_lin(t, 611, 623), "io")
         if t < 611:
-            eye = hd0 + V((-1.55, -1.05, 0.10)) * (1.0 - 0.05 * _lin(t, 600, 606))
-            cc = anim.look(eye, hd0 + V((0.10, 0.05, -0.18)), 35)
+            hd = _her(t, "hero_head")
+            ctr = hd0
         else:
-            k = ease(_lin(t, 611, 623), "io")
-            fp = _her(max(611, t - 2))
-            eye = hd0 + V((-1.55, -1.05, 0.10)) * 0.95 + V((-0.6, -0.4, 0.15)) * k
-            mute = V((0.0, 4.4, 1.6))
-            cc = anim.look(eye, fp.lerp(mute, 0.35 * _lin(t, 616, 623)), 35)
+            hd = _her(max(611, t - (1 if t < 617 else 2)), "hero_head")
+            ctr = hd0.lerp(hd, ease(_lin(t, 611, 616), "io"))
+        th = math.radians(104.0 + 116.0 * k)                             # NNW of her -> SW of her
+        rr = (1.75 - 0.08 * _lin(t, 600, 606)) if t < 611 else 1.67 + 0.55 * k
+        eye = V((ctr.x + rr * math.cos(th), ctr.y + rr * math.sin(th), ctr.z + 0.04 + 0.22 * k))
+        pel = _her(max(611, t - 2)) if t >= 611 else hd
+        aim = (hd + V((0, 0, 0.05))).lerp(pel, ease(_lin(t, 616, 622), "io"))    # head (ears in) until 616, then her body and tail
+        cc = anim.look(eye, aim, 32)
         hx, hy = anim.handheld(t, 0.002)
     elif cid == "B08":
         if t < 632:             # B08a: tethered on her flight (her size held), from the south-west of her path
             p = smooth_hero(t) if False else _her(t)
             cc = anim.look(p + V((-0.9, -2.1, 0.25)), p + V((0, 0, 0.05)), 32)
             hx, hy = anim.handheld(t, 0.002)
-        elif t < 640:           # the pillar: low, beside it (hit-stop 632-634 frozen)
-            p = _her(632)
-            cc = anim.look(V((PILLAR.x + 1.25, PILLAR.y - 1.55, 0.45)), p + V((0, 0, 0.15)), 28)
+        elif t < 640:           # v5.1 (main window): the pillar from her south-west, low, 18 mm: she is low left against the
+            # pillar, the bell (SUZU_PIVOT) high right swinging silently; MUTE far at the right edge (she stays screen-left);
+            # after the hit-stop the camera tilts up a little towards the bell
+            eye = V((-3.30, 4.30, 0.45))
+            az, el = math.radians(42.0), math.radians(14.0 + 3.0 * ease(_lin(t, 635, 639), "io"))
+            cc = anim.look(eye, eye + V((math.cos(az), math.sin(az), math.tan(el))), 18)
         elif t < 650:           # B08b: MUTE swung round by its own blow comes back, slow and heavy (insert)
             ch = char_state(t)[0]["enemy_chest"].translation
             k = _lin(t, 640, 649)
