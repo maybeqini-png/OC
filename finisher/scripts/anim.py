@@ -1432,6 +1432,24 @@ def camera_state(f):
             a = Vector(hero_c08(271)[0]["base"]) + Vector((0, 0, 0.8))
             tgt = a.lerp(b, 0.15 + 0.85 * ease(tt, "out3")) + Vector((over, over, 0))
         return look(eye, tgt, 38)
+    if cid == "C09" and C.V6:
+        # v6 (brief v6 section 5): the camera rides outside her arc, 38 deg ahead of her in her direction of travel (her
+        # right-back): she stays screen-left, the frozen giant screen-right. It follows her continuous path at the shown
+        # time, so it holds in the hit-stops, brakes on the R14 holds and catches up in the dashes; no handheld (time is
+        # stopped); a 4f shake from each hit-stop's first frame (R6)
+        te = C.sample_frame(f) if C.beat_range(f)[2] == "slow" else float(f)
+        hb = Vector(hero_c09(te)["base"])
+        a = math.atan2(hb.y - cc.y, hb.x - cc.x) + math.radians(38.0)
+        eye = Vector((cc.x + math.cos(a) * 3.2, cc.y + math.sin(a) * 3.2, 1.20))
+        tgt = (hb + Vector((0, 0, 0.85))).lerp(cc, 0.35)
+        hold = 1.0 if any(h + 4 <= f <= h + 5 for h in (300, 312, 324, 336)) else 0.0
+        sx = sy = 0.0
+        for i, h in enumerate((300, 312, 324, 336)):
+            if h + 1 <= f < h + 5:
+                k = f - h - 1
+                amp = 0.015 * (1.0 - k / 4.0) * (1 if k % 2 == 0 else -1)
+                sx, sy = amp * math.cos(math.radians(35 + 70 * i)), 0.6 * amp * math.sin(math.radians(35 + 70 * i))
+        return look(eye, tgt, 28 + 5 * hold, 0.0, sx, sy)
     if cid == "C09":
         # v4 item: the orbit only advances on non-hit-stop frames (attacker and camera stop together); 330 deg in total,
         # same first and last camera as v3

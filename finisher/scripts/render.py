@@ -56,7 +56,7 @@ def flat_material(kind):
     outn = nt.nodes.new("ShaderNodeOutputMaterial")
     em = nt.nodes.new("ShaderNodeEmission")
     em.inputs["Strength"].default_value = 1.0
-    if kind in ("id", "tailid"):
+    if kind in ("id", "tailid", "ghostid"):
         oi = nt.nodes.new("ShaderNodeObjectInfo")
         nt.links.new(oi.outputs["Color"], em.inputs["Color"])
     elif kind == "depth":
@@ -230,7 +230,7 @@ def setup(mode, w, h, spp):
     sc.cycles.use_denoising = False
     sc.cycles.samples = spp
     sc.cycles.max_bounces = 0
-    sc.render.filter_size = 0.01 if mode in ("id", "tailid") else 1.0
+    sc.render.filter_size = 0.01 if mode in ("id", "tailid", "ghostid") else 1.0
     sc.view_settings.view_transform = "Standard"
     sc.view_settings.look = "None"
     sc.world = None
@@ -239,8 +239,10 @@ def setup(mode, w, h, spp):
             ob.color = ID_COL[ob.get("idgroup", "env")]
             if ob.name.startswith("fx_"):
                 ob.color = ID_COL["env"]
-                if mode in ("id", "tailid"):
+                if mode in ("id", "tailid") or (mode == "ghostid" and not ob.name.startswith(("fx_ghost", "fx_dashghost"))):
                     ob.hide_render = True     # masks measure characters only (FX are compositing layers)
+            if mode == "ghostid":             # v6 (T2): the afterimages alone in magenta, everything else black
+                ob.color = (1, 0, 1, 1) if ob.name.startswith(("fx_ghost", "fx_dashghost")) else (0, 0, 0, 1)
             if mode == "tailid":
                 ob.color = (1, 1, 0, 1) if ob.name.startswith("hero_tail") else (0, 0, 0, 1)
     vl = sc.view_layers[0]

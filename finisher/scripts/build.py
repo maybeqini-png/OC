@@ -503,6 +503,10 @@ def main():
     import slab_crack                                                     # v5.1 (main window): B12 slab cracks + chips
     for nm, parts in slab_crack.meshes():
         objs[nm] = mesh_obj(nm, parts, mats, smooth=False, coll=cols["FX"])
+    if C.V6:
+        import act3_fx                                                    # v6: C09 armour chips (T3 / R16)
+        for nm, parts in act3_fx.meshes():
+            objs[nm] = mesh_obj(nm, parts, mats, smooth=False, coll=cols["FX"])
     for i in range(len(anim.HALO_R)):                                     # v4.1 halo: back of the mirror (naikou kamon)
         for side in (0, 1):
             for j in range(anim.n_shard(i)):
@@ -564,7 +568,7 @@ def main():
     del tstates
 
     # afterimages: merged hero meshes at the slash frames (grey, 33% alpha), frozen in the air
-    GHOSTS = {f"fx_ghost{k}": (h, h + 4) for k, (h, _, _) in enumerate(anim.SLASH_SLOTS)}
+    GHOSTS = {f"fx_ghost{k}": (h, h + (6 if C.V6 else 4)) for k, (h, _, _) in enumerate(anim.SLASH_SLOTS)}   # v6: after her R14 hold (T2)
     GHOSTS.update({f"fx_dashghost{k}": (f0, f0 + 1) for k, f0 in enumerate((267, 269, 271))})
     for gname, (gf, _) in GHOSTS.items():
         gst = dict(anim.char_state(C.sample_frame(gf))[0])
@@ -608,6 +612,9 @@ def main():
         st, meta, env, c, f, sf = scene.state(g)
         st = dict(st)
         st.update(TAIL[g])                           # v4.2 tail (tail42.solve)
+        if C.V6 and g >= T.OFF:                      # v6: C09 armour chips (act 3 local frames only)
+            import act3_fx
+            st.update(act3_fx.state(g - T.OFF))
         for gname, (gf, gon) in GHOSTS.items():
             st[gname] = Matrix.Identity(4) if gon <= f < 594 else Matrix.Diagonal((0, 0, 0, 1))
         for k in objs:

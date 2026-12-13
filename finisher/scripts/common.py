@@ -56,6 +56,15 @@ HALO_CLAP1 = 224               # first hyoshigi: halo spin halves
 COLLAPSE = (348, 384)
 CUT_F = 420
 HITS = [300, 312, 324, 336, 420]
+# v6 (brief v6): act 3 rework. C09: hand-placed drawings between the hit-stops (antic held 2f, two tsume breakdowns,
+# contact, the R14 follow-through held 2f, two dash drawings); the hit-stops stay 0.01x
+import os as _os
+V6 = _os.environ.get("V6", "1") == "1"
+C09_DRAWINGS = [288, 291, 294, 295, 296, 298, 299, 300, 304, 306, 307, 308, 310, 311, 312, 316, 318, 319, 320, 322, 323, 324,
+                328, 330, 331, 332, 334, 335, 336, 340, 343, 345, 347]
+if V6:
+    BEATS = [(a, b, "keys" if (288 <= a < 348 and bt == 1) else bt) for a, b, bt in BEATS]
+
 HITSTOP = {300: (301, 304), 312: (313, 316), 324: (325, 328), 336: (337, 340), 420: (421, 425)}
 HOLDS = list(range(480, 528)) + list(range(696, 720))
 IMPACT = [421, 422, 423, 424]          # impact-frame markers (review only; they sit on the 420 hit-stop)
@@ -105,6 +114,8 @@ def beat_of(f):
 def sample_frame(f):
     """(Possibly fractional) time whose continuous character pose is shown at frame f (stepped/held/slowed)."""
     a, b, bt = beat_range(f)
+    if bt == "keys":                                # v6 C09: the latest hand-placed drawing
+        return max(d for d in C09_DRAWINGS if d <= f)
     if bt == "hold":
         return a
     if bt == "card":
