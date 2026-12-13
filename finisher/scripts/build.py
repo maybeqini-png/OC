@@ -616,7 +616,8 @@ def main():
             import act3_fx
             st.update(act3_fx.state(g - T.OFF))
         for gname, (gf, gon) in GHOSTS.items():
-            st[gname] = Matrix.Identity(4) if gon <= f < 594 else Matrix.Diagonal((0, 0, 0, 1))
+            end = 288 if (C.V6 and gname.startswith("fx_dashghost")) else 594      # v6 (T2): C08's dash ghosts leave when C09 starts
+            st[gname] = Matrix.Identity(4) if gon <= f < end else Matrix.Diagonal((0, 0, 0, 1))
         for k in objs:
             if k == "fx_wavectrl":
                 per[k].append(trs(env["fx_wavectrl"]))

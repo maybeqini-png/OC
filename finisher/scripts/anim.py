@@ -316,7 +316,7 @@ STYLES = {
     "A": dict(w=((0.26, 0.08, 1.58), (0.25, -0.45, 0.85), (0, 1, 0), (4, 0, -26)),
               s=((0.24, 0.38, 1.48), (0.1, 0.6, 0.8), (0, 1, 0), (-6, 0, -14)),
               h=((0.05, 0.50, 1.15), None, (-0.6, 0.2, -0.8), (-18, 0, 8)),
-              f=((-0.30, 0.34, 0.66), (-0.6, 0.4, -0.7), (-0.7, 0, -0.6), (-24, 0, 20)), dz=0.25),
+              f=((-0.38, 0.28, 0.52), (-0.6, 0.4, -0.7), (-0.7, 0, -0.6), (-34, 0, 28)) if C.V6 else ((-0.30, 0.34, 0.66), (-0.6, 0.4, -0.7), (-0.7, 0, -0.6), (-24, 0, 20)), dz=0.25),   # v6: lower, more twisted follow-through (R10)
     "B": dict(w=((-0.40, 0.18, 1.16), (-0.8, -0.45, 0.25), (0, 1, 0), (-6, 0, 30)),
               s=((-0.22, 0.48, 1.16), (-0.3, 0.95, 0.05), (1, 0, 0), (-10, 0, 14)),
               h=((0.02, 0.55, 1.12), None, (1, 0, 0), (-14, 0, -4)),
@@ -328,7 +328,7 @@ STYLES = {
     "D": dict(w=((-0.26, 0.08, 1.58), (-0.25, -0.45, 0.85), (0, 1, 0), (4, 0, 26)),
               s=((-0.24, 0.38, 1.48), (-0.1, 0.6, 0.8), (0, 1, 0), (-6, 0, 14)),
               h=((-0.05, 0.50, 1.15), None, (0.6, 0.2, -0.8), (-18, 0, -8)),
-              f=((0.30, 0.34, 0.66), (0.6, 0.4, -0.7), (0.7, 0, -0.6), (-24, 0, -20)), dz=0.20),
+              f=((0.38, 0.28, 0.52), (0.6, 0.4, -0.7), (0.7, 0, -0.6), (-34, 0, -28)) if C.V6 else ((0.30, 0.34, 0.66), (0.6, 0.4, -0.7), (0.7, 0, -0.6), (-24, 0, -20)), dz=0.20),   # v6: lower, more twisted follow-through (R10)
 }
 SLASH_SLOTS = [(300, -118.0, "A"), (312, -22.0, "B"), (324, 78.0, "C"), (336, 172.0, "D")]
 SLOT_R = 1.12
@@ -1433,21 +1433,40 @@ def camera_state(f):
             tgt = a.lerp(b, 0.15 + 0.85 * ease(tt, "out3")) + Vector((over, over, 0))
         return look(eye, tgt, 38)
     if cid == "C09" and C.V6:
-        # v6 (brief v6 section 5): the camera rides outside her arc, 38 deg ahead of her in her direction of travel (her
-        # right-back): she stays screen-left, the frozen giant screen-right. It follows her continuous path at the shown
-        # time, so it holds in the hit-stops, brakes on the R14 holds and catches up in the dashes; no handheld (time is
-        # stopped); a 4f shake from each hit-stop's first frame (R6)
+        # v6 (brief v6 section 5): the camera rides outside her arc, 45 deg ahead of her slot in her direction of travel
+        # (her right-back): she stays screen-left, the frozen giant screen-right. Through each strike (h-3..h+4) it drifts
+        # round 1 deg/f (frozen in the hit-stop: it runs on the shown time); from her R14 hold it whips on to the next slot
+        # over 5 frames (h+4..h+9), ahead of her 2-frame dash, so she never crosses to the right; the aim moves between
+        # the slots with it, not with her stepped drawings. No handheld (time is stopped); 4f shake from each hit-stop (R6)
+        hits = (300, 312, 324, 336)
+        bs = [Vector(hero_c09(h)["base"]) for h in hits]
+        angs = []
+        for b in bs:
+            x = math.atan2(b.y - cc.y, b.x - cc.x)
+            while angs and x < angs[-1]:
+                x += 2 * math.pi
+            angs.append(x)
         te = C.sample_frame(f) if C.beat_range(f)[2] == "slow" else float(f)
-        hb = Vector(hero_c09(te)["base"])
-        a = math.atan2(hb.y - cc.y, hb.x - cc.x) + math.radians(38.0)
+        d1 = math.radians(1.0)
+        k, w = 0, 0.0
+        for i, h in enumerate(hits):
+            if te >= h - 3:
+                k = i
+        h = hits[k]
+        ang = angs[k] + d1 * (te - h)
+        if k + 1 < len(hits) and te > h + 4:
+            w = ease(min(1.0, (te - (h + 4)) / 5.0), "io")
+            ang = (angs[k] + d1 * (te - h)) * (1 - w) + (angs[k + 1] + d1 * (te - hits[k + 1])) * w
+        bb = bs[k].lerp(bs[k + 1], w) if k + 1 < len(hits) else bs[k]
+        a = ang + math.radians(45.0)
         eye = Vector((cc.x + math.cos(a) * 3.2, cc.y + math.sin(a) * 3.2, 1.20))
-        tgt = (hb + Vector((0, 0, 0.85))).lerp(cc, 0.35)
-        hold = 1.0 if any(h + 4 <= f <= h + 5 for h in (300, 312, 324, 336)) else 0.0
+        tgt = (bb + Vector((0, 0, 0.85))).lerp(cc, 0.35)
+        hold = 1.0 if any(h_ + 4 <= f <= h_ + 5 for h_ in hits) else 0.0
         sx = sy = 0.0
-        for i, h in enumerate((300, 312, 324, 336)):
-            if h + 1 <= f < h + 5:
-                k = f - h - 1
-                amp = 0.015 * (1.0 - k / 4.0) * (1 if k % 2 == 0 else -1)
+        for i, h_ in enumerate(hits):
+            if h_ + 1 <= f < h_ + 5:
+                kk = f - h_ - 1
+                amp = 0.015 * (1.0 - kk / 4.0) * (1 if kk % 2 == 0 else -1)
                 sx, sy = amp * math.cos(math.radians(35 + 70 * i)), 0.6 * amp * math.sin(math.radians(35 + 70 * i))
         return look(eye, tgt, 28 + 5 * hold, 0.0, sx, sy)
     if cid == "C09":
